@@ -22,7 +22,7 @@ Qt Test, and analysis dependencies (no vendored runtime or containers):
 ```bash
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends \
-  build-essential cmake ninja-build python3 \
+  build-essential cmake ninja-build python3 libssl-dev \
   qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools \
   extra-cmake-modules libkirigami-dev \
   qml6-module-org-kde-kirigami qml6-module-qtquick \
@@ -53,7 +53,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **38 CTest tests**, including
+The Release desktop suite currently contains **48 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -92,7 +92,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **33 CTests**, including the
+The full sanitizer suite currently contains **43 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -100,7 +100,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **26 CTests**) and `linux-sanitize-core-only` for **27**.
+C++ test (currently **36 CTests**) and `linux-sanitize-core-only` for **37**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -306,3 +306,54 @@ for the source contract, or add `--build-dir build/presets/linux-release` for
 configured model/navigation checks. The live GUI health regression also verifies
 Settings updates and the distinction between local IPC rejections and network
 denials. The existing strict QML and live network acceptance checks remain required.
+
+## M4.1 agent wire contract
+
+See [KSAP 1.0](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Protocol-M41). The offline protocol regression runs in
+all seven presets; M4.1 desktop inventories were 39/34 and core-only 27/28
+(normal/sanitized). No operational agent network traffic is introduced.
+
+## M4.2 identity foundation
+
+Install the system OpenSSL 3.5.x development package (`libssl-dev`). All
+seven presets execute `knetsentry_identity_contract`; M4.2 desktop counts
+were 40/35 and core-only 28/29 (normal/sanitized). No real keys, deployment,
+privileges or network access are needed for this regression. See the
+[M4.2 identity contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Identity-M42).
+
+## M4.3 mutual TLS
+
+The existing OpenSSL development package supplies both shared libraries. All
+seven presets run `knetsentry_tls_contract`; desktop counts are 41/36 and
+core-only 29/30 (normal/sanitized). See [transport contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Tls-Transport-M43).
+
+## M4.4 explicit enrollment
+
+Both `knetsentry_enrollment_contract` and `knetsentry_enrollment_admin` are
+mandatory in all seven presets. Desktop inventories: 43/38, core-only 31/32
+(normal/sanitized). See [explicit enrollment](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Enrollment-M44).
+No additional package, real endpoint, or privileged operation is needed.
+
+## M4.5 credential lifecycle
+
+`knetsentry_credential_lifecycle` is mandatory in all seven presets. Desktop
+inventories: 44/39, core-only 32/33 (normal/sanitized). The enrollment CLI
+regression also exercises rotation and revocation. See the
+[credential lifecycle contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Credential-Lifecycle-M45).
+
+## M4.6 agent heartbeat and health
+
+`knetsentry_agent_health_contract` is mandatory in all seven presets. Desktop
+inventories: 45/40, core-only 33/34 (normal/sanitized). See the
+[agent health contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Health-M46). No new dependencies or privileges.
+
+## M4.7 desktop enrollment roster
+
+Mandatory codec and real-manager roster tests run in all seven presets.
+Current inventories: desktop 47/42, core-only 35/36 (normal/sanitized).
+See [desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47).
+
+## M4.8 authentication and transport security regressions
+
+Run `knetsentry_authentication_transport_regression` in all seven presets.
+See the [M4.8 regression contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48).

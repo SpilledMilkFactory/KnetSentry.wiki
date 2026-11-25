@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** Accepted through M3.8; Ubuntu 26.04 AMD64. Seven mandatory build/test
-presets and nine hosted CI checks are active. Current CTest inventories are
-38 Release/Debug/Clazy/analysis, 33 full ASan/UBSan, 26 core-only and 27
-sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+**State:** M4.8 accepted; issue #40 remaining capabilities open; Ubuntu 26.04 AMD64.
+Seven mandatory build/test presets and nine hosted CI checks are active. Current
+CTest inventories are 48 Release/Debug/Clazy/analysis, 43 full ASan/UBSan,
+36 core-only and 37 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -260,3 +260,56 @@ for the source contract, or add `--build-dir build/presets/linux-release` for
 configured model/navigation checks. The live GUI health regression also verifies
 Settings updates and the distinction between local IPC rejections and network
 denials. The existing strict QML and live network acceptance checks remain required.
+
+## M4.1 protocol contract
+
+`knetsentry_agent_protocol_contract` is mandatory in all seven configurations,
+including both sanitizer presets. See [KSAP 1.0](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Protocol-M41) for
+wire limits, error handling, ordering and transport prerequisites.
+
+## M4.2 cryptographic identity contract
+
+`knetsentry_identity_contract` is mandatory in all seven presets, including
+both sanitizer builds. The offline regression generates ephemeral keys and
+certificates using the system shared OpenSSL 3.5.x libcrypto. See the
+[identity contract and dependency decision](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Identity-M42).
+
+## M4.3 mutual TLS transport
+
+`knetsentry_tls_contract` is mandatory across all seven presets, including
+both sanitizers. The actual encrypted exchange and negative peer fixtures
+need no network or credentials. Inventories: desktop 41/36, core-only 29/30
+(normal/sanitized). See [transport contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Tls-Transport-M43).
+
+## M4.4 explicit enrollment
+
+Both `knetsentry_enrollment_contract` and `knetsentry_enrollment_admin` are
+mandatory in all seven presets. Desktop inventories: 43/38, core-only 31/32
+(normal/sanitized). See [explicit enrollment](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Enrollment-M44).
+No additional package, real endpoint, or privileged operation is needed.
+
+## M4.5 credential lifecycle
+
+`knetsentry_credential_lifecycle` is mandatory in all seven presets. Desktop
+inventories: 44/39, core-only 32/33 (normal/sanitized). The enrollment CLI
+regression also exercises rotation and revocation. See the
+[credential lifecycle contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Credential-Lifecycle-M45).
+
+## M4.6 agent heartbeat and health
+
+`knetsentry_agent_health_contract` is mandatory in all seven presets. Desktop
+inventories: 45/40, core-only 33/34 (normal/sanitized). See the
+[agent health contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Health-M46). No new dependencies or privileges.
+
+## M4.7 desktop enrollment roster
+
+Mandatory codec and actual manager roster tests run in all seven presets.
+Current inventories: desktop 47/42, core-only 35/36 (normal/sanitized).
+The existing nonsanitized GUI runtime test verifies real roster bindings.
+See [desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47).
+
+## M4.8 authentication and transport security regressions
+
+All seven presets require `knetsentry_authentication_transport_regression`
+(48/43 desktop, 36/37 core-only, normal/sanitized). See the
+[M4.8 regression contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48).

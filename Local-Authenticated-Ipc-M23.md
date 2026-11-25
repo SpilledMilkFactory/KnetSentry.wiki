@@ -174,3 +174,9 @@ per-action authorization and new negative tests before any privilege is added.
 `HEALTH`. The original STATUS exchange and 64-byte request ceiling are retained;
 only HEALTH responses may reach 256 bytes. See [service health](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Service-Health-M24)
 for the current contract. No administrative authority is added.
+
+## M4.7 extension
+
+The [read-only AGENTS query](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47) uses the same
+peer authorization and a separate bounded response. Existing STATUS and HEALTH
+formats and administrative denial remain unchanged.

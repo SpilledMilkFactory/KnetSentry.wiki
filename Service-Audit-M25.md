@@ -123,3 +123,9 @@ M2.7's explicit systemd profile requires auditing and creates a fresh private
 session directory on each start; no previous evidence is overwritten or deleted.
 See [systemd service integration](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Systemd-Service-M27). Aggregate quota and
 retention remain deferred, and automatic restart is disabled.
+
+## M4.7 extension
+
+The read-only [agent roster query](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47) records
+`agents_authorized` before responding when the audit sink is enabled. Endpoint
+identifiers, pins and paths are excluded from records.

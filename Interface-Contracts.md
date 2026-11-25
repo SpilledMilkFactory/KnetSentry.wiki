@@ -144,3 +144,40 @@ never implicit fallback to an insecure or unvalidated mode.
 
 Any interface revision crossing `TB-01`–`TB-12` requires reviewing the threat
 register and its verification matrix, with an explicit regression test owner.
+
+## M4.1 wire contract (I-07)
+
+[KSAP 1.0](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Protocol-M41) specifies an offline bounded
+HELLO/HEARTBEAT encoding and connection-local sequencing. It does not implement
+the operational authenticated channel, source binding, enrollment or telemetry
+envelope. Those requirements and the I-08 provenance boundary remain in force.
+
+M4.2 defines the offline [identity contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Identity-M42)
+for I-07/I-08: role-bound certificate validation against an explicit trust
+anchor and independently approved public-key fingerprint. This does not
+establish proof of possession, enrollment, revocation or network authority.
+
+M4.3 implements [mutual TLS](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Tls-Transport-M43) for I-07/I-08
+with bounded in-memory ciphertext endpoints, explicit role/pin checks and
+proof of key possession. No operational network adapter, enrollment authority,
+revocation or ingestion authorization is introduced.
+
+M4.4 adds [explicit endpoint enrollment](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Enrollment-M44)
+for I-07/I-08: a local administrative ID-to-pin registry and admission check
+against a currently trusted manager-side TLS session. No peer can approve itself.
+Operational adapter, RBAC, revocation and ingestion authorization remain pending.
+
+M4.5 adds [credential lifecycle](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Credential-Lifecycle-M45)
+for explicit new-key rotation, permanent revocation, current certificate
+validity and terminal revalidation. Future operational adapters must use the
+current approved identity and revalidate before application processing.
+
+M4.6 adds [authenticated agent health](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Health-M46) for
+I-07/I-08: KSAP framing over current TLS/enrollment, explicit missing/degraded
+state and reconnect scheduling. No operational ingestion authority is granted.
+
+## M4.7 read-only agent roster (I-01 / I-23)
+
+[Desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47)
+publishes a bounded pin-free registry snapshot through authenticated local IPC.
+No operational agent session or administrative mutation interface is exposed.

@@ -8,18 +8,25 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Project status
 
-**Accepted baseline: M3.8 — LAN scope inspection.** Milestone 3 is complete
-through issue #33; the next planned development step is M4.1. This is an
-unreleased development baseline, not a v1.0.0 security qualification.
+**Accepted baseline: M4.8 — authentication and transport security regressions.**
+Milestones 0–3 are complete. M4.7's implemented read-only scope is qualified and
+merged; issue #40's remaining operational GUI capabilities remain outstanding.
+M4.8 is qualified and merged.
+This is an unreleased development baseline, not a v1.0.0 security qualification.
 
 ## Available today
 
 | Area | Implemented behavior |
 | --- | --- |
-| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health and read-only Settings scope |
-| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`), bounded health and protected audit logging |
+| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health, read-only Settings scope and Assets enrollment roster |
+| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`, `AGENTS`), bounded health and protected audit logging |
 | Deployment | Explicit development systemd deployment under a dedicated non-login identity with confinement; ordinary desktop IPC remains separate |
 | Network security | Default-deny preflight, strict IPv4/IPv6 prefixes and interface binding, Linux effective/FIB route checks, sticky authorization invalidation, optional dedicated-UID deny-all nftables profile |
+| Agent protocol | KSAP 1.0 bounded HELLO/HEARTBEAT codec and connection-local ordering; no operational transport or enrollment |
+| Cryptographic identity | Offline Ed25519 key generation, protected role-specific storage and explicit X.509 trust/role/pin validation; no issuance or enrollment |
+| TLS transport | TLS 1.3 mutual identity, explicit root and role/pin validation, bounded encrypted byte stream; no operational socket adapter |
+| Endpoint enrollment | Offline registry, TLS-backed admission, explicit rotation/revocation and live validity rechecks; explicit local read-only roster selection; no operational admission or automatic enrollment |
+| Agent health | Offline TLS-backed KSAP reporting, current enrollment rechecks, bounded health snapshots and reconnect scheduling; no deployed agent |
 | Verification | Mandatory compiled regressions, static analysis, sanitizer configurations, strict QML diagnostics, isolated dual-stack kernel firewall and topology fixtures |
 
 The policy engine does not grant operational transport authority. The manager
@@ -43,7 +50,60 @@ nine green hosted checks for the M3.8 implementation (`120840f`).
 | Core-only Release | 26/26 |
 | Core-only ASan/UBSan | 27/27 |
 
-34 structural verifiers, official REUSE, strict QML checks, installed systemd,
+The subsequent documentation refresh reported 78 PASS, 0 FAIL, 0 SKIPPED,
+0 BLOCKED and nine green hosted checks (`35574f2`); no application changes.
+
+The M4.1 maintainer acceptance (2026-11-25 UTC, working tree based on
+`35574f2`) reported 81 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, with 39/34
+desktop and 27/28 core-only CTests (normal/sanitized), 36 structural verifiers,
+and nine green hosted checks (`c1f5d0b`); manual GUI checks and merge were
+reported successful.
+
+The M4.2 maintainer acceptance (2026-11-25 UTC, corrected working tree based
+on `43a4697`) reported 84 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, desktop 40/35
+and core-only 28/29 CTests (normal/sanitized), matching OpenSSL 3.5.5 headers
+and runtime, and nine green hosted checks (`79072f9`). The maintainer reported
+manual GUI verification and merge.
+
+The M4.3 maintainer acceptance (2026-11-25 UTC, working tree based on
+`79072f9`) reported 86 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, desktop 41/36
+and core-only 29/30 CTests (normal/sanitized), matching OpenSSL 3.5.5 headers
+and runtime, and nine green hosted checks (`e2a9018`). The maintainer reported
+manual GUI verification and merge.
+
+The M4.4 maintainer acceptance (2026-11-25 UTC, working tree based on
+`e2a9018`) reported 88 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, desktop 43/38
+and core-only 31/32 CTests (normal/sanitized), and nine green hosted checks
+(`8dc778f`). The maintainer reported manual GUI and offline administrative
+verification and merge.
+
+The M4.5 maintainer acceptance (2026-11-25 UTC, working tree based on
+`8dc778f`) reported 90 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, desktop 44/39
+and core-only 32/33 CTests (normal/sanitized), matching OpenSSL 3.5.5 headers
+and runtime, and nine green hosted checks (`a1cf0b0`). The maintainer reported
+manual GUI verification and merge.
+
+The M4.6 maintainer acceptance (2026-11-25 UTC, working tree based on
+`a1cf0b0`) reported 92 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, desktop 45/40
+and core-only 33/34 CTests (normal/sanitized), and nine green hosted checks
+(`779e8a5`). The maintainer reported manual GUI verification and merge.
+
+The M4.7 follow-up maintainer acceptance (2026-11-25 UTC, working tree
+based on `931bd1b` with the follow-up changes) reported 94 PASS, 0 FAIL,
+0 SKIPPED, 0 BLOCKED, desktop 47/42 and core-only 35/36 CTests
+(normal/sanitized), strict QML and installed systemd success. The maintainer
+reported manual GUI verification and merge after nine green hosted checks
+(`8634c76`). This accepts only the implemented read-only foundation.
+
+The M4.8 maintainer acceptance (2026-11-25 UTC, working tree based on
+`8634c76` with M4.8 changes) reported 96 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED,
+desktop 48/43 and core-only 36/37 CTests (normal/sanitized), 43 structural
+verifiers, strict QML, installed systemd and isolated network checks. The
+maintainer reported manual GUI verification and merge after nine green hosted
+checks (`79c7a49`). This is composed library-level authentication evidence,
+not operational socket or release qualification.
+
+The earlier M3.8 run included 34 structural verifiers; official REUSE, strict QML checks, installed systemd,
 and the isolated M3.5–M3.7 live regressions passed. This snapshot is historical
 evidence, not an assertion about any subsequent revision or environment.
 No independent audit, release artifact qualification or comprehensive threat
@@ -58,7 +118,8 @@ and [evidence guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Verif
 | M1 — C++/Qt foundation, testing and CI | Complete |
 | M2 — manager, IPC, audit, health, systemd and desktop lifecycle | Complete |
 | M3 — LAN scope policy, firewall, isolated tests and GUI inspection | Complete through M3.8 |
-| M4–M7 — functional SIEM foundations | Planned |
+| M4 — identity, PKI and secure agent enrollment | M4.8 accepted; issue #40 remaining capabilities open |
+| M5–M7 — functional SIEM foundations | Planned |
 | M8–M12 — advanced security operations | Planned |
 | M13–M15 — qualification, packaging and v1.0.0 | Planned |
 | M16 — possible KDE community adoption | Post-v1.0 aspiration |

@@ -38,6 +38,37 @@ monitoring, or deployed end-to-end enforcement. TV-27 has partial confinement
 evidence from [systemd](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Systemd-Service-M27). No TV item is
 closed by this refresh; see [accepted baseline](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status).
 
+**M4.1 implementation:** [KSAP 1.0](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Protocol-M41) adds
+offline framing and connection-local sequence regression coverage for TV-07.
+M4.1 target acceptance passed; cross-connection replay and authenticated ingestion
+remain unqualified. No threat is closed.
+
+**M4.2 implementation:** [identity contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Identity-M42)
+adds partial TV-06 evidence for protected key storage, explicit trust roots,
+certificate purpose, validity and pinned public-key identity. Target M4.2 acceptance passed. Issuance, enrollment, rotation and revocation
+remain required. No threat is closed.
+
+**M4.3 implementation:** [mutual TLS](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Tls-Transport-M43) adds
+partial TV-06 proof-of-possession and invalid-peer handshake evidence;
+operational network binding and enrollment/revocation remain unqualified.
+Target M4.3 acceptance passed.
+
+**M4.4 implementation:** [explicit enrollment](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Enrollment-M44)
+adds partial TV-01/TV-06 evidence for administrator-approved unique ID/pin
+bindings and TLS-backed admission. Unknown or mismatched endpoints deny;
+passive discovery cannot create approvals. Production RBAC, revocation and
+network integration remain unqualified. No threat is closed.
+
+**M4.5 implementation:** [credential lifecycle](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Credential-Lifecycle-M45)
+adds partial TV-06 evidence for persistent retired pins, explicit rotation and
+revocation, established-session expiry and terminal admission revalidation.
+Production issuer, trusted time, manager trust distribution and operational
+session invalidation remain unqualified. No threat is closed.
+
+**M4.6 implementation:** [agent heartbeat and health](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Health-M46)
+adds partial TV-06/TV-07/TV-13 evidence for authenticated reports, bounded framing,
+current enrollment, missing/degraded health and retry scheduling. No threat is closed.
+
 | Test ID | Expected observable security outcome | Planned owner | Proposed evidence |
 | --- | --- | --- | --- |
 | `TV-01` | Approved segment supports agentless observation; unapproved interface/payload retention denied; passive discovery never grants management | M3.1 / M5.10 | Approved/denied scope fixture, consent and permission logs |
@@ -101,3 +132,18 @@ rather than specific attacks. The existing
 [NETWORK_SCOPE_VERIFICATION_PLAN.md](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Scope-Verification-Plan)
 provides individual `MON-*`, `CTL-*`, `INT-*` and `OPS-*` cases. Threat tests
 **supplement**, not replace, those requirements or their verification plan.
+
+## M4.7 partial interface evidence
+
+[Desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47)
+adds read-only authorization, bounded roster validation, and explicit
+unavailable-state evidence at TB-05 / I-01 / I-23, supporting TV-01, TV-06
+and TV-13 without claiming operational agent or administrative GUI qualification.
+
+## M4.8 composed authentication and transport evidence
+
+The [M4.8 regression contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48)
+adds mandatory controlled TLS, enrollment and KSAP failure tests for TV-06
+and TV-07, with health invalidation supporting partial TV-13 evidence.
+Target-host qualification is pending; operational adapters and full threat
+closure remain outside this scope.

@@ -56,6 +56,14 @@ qualification targets, not measured results.
 
 ## Development and implementation
 
+- [M4.1 — Agent communication protocol](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Protocol-M41)
+- [M4.2 — Cryptographic identity management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Identity-M42)
+- [M4.3 — Mutually authenticated TLS transport](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Tls-Transport-M43)
+- [M4.4 — Explicit endpoint enrollment](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Enrollment-M44)
+- [M4.5 — Credential lifecycle](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Credential-Lifecycle-M45)
+- [M4.6 — Agent heartbeat and health](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Agent-Health-M46)
+- [M4.7 — Desktop enrollment and agent management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47)
+- [M4.8 — Authentication and transport security regressions](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48)
 - [Benchmark Methodology and Acceptance Plan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Plan)
 - [Benchmark Evidence Template](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Result-Template)
 - [M1.1 — Build and Source Architecture](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation)
