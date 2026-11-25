@@ -1,0 +1,232 @@
+<!--
+SPDX-FileCopyrightText: 2026 Chris Sutton
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+> Published documentation mirror. [Edit the source through a repository PR](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/development/RELEASE_OBJECTIVES.md). See [Project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status).
+
+
+# KnetSentry — Release Objectives and Acceptance Strategy
+
+**Status:** Release criteria remain prospective; development is accepted through
+M3.8. See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
+implementation and repeatable evidence against the intended artifacts.
+
+## 1. Release target
+
+The first stable target is **KnetSentry v1.0.0** for **Ubuntu 26.04 LTS
+AMD64/x86-64**. Planned deliverables include a Qt 6/Kirigami desktop, a
+manager service, an agentless network-sensor capability, and an **optional**
+endpoint agent, packaged with appropriate dependencies.
+The desktop must operate under GNOME and KDE Plasma on the supported OS.
+
+M0 established documentation; M1 established the [CMake foundation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation)
+and [hardening](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Hardening-And-Analysis). M2 added the lifecycle-only manager,
+authorized local IPC, health, audit and desktop controls. M3 added tested network
+policy and isolated firewall foundations plus read-only scope inspection.
+Operational monitoring and production release qualification remain future work.
+A core-only build does not qualify the desktop or production security requirements.
+
+## 2. Roadmap stages
+
+| Stage | Milestones | Target outcome |
+| --- | --- | --- |
+| Foundation | M0–M3 | Documented requirements, Qt shell, manager, tested network boundary |
+| Functional SIEM | M4–M7 | Agentless sensor/gateway events, optional enrolled agents, storage, deterministic alerts |
+| Advanced security operations | M8–M12 | SOC dashboards, assets, correlation, incidents, optional offline AI |
+| Production qualification | M13–M15 | Security review, long-run reliability, Ubuntu packages, v1.0.0 release |
+| KDE community adoption | M16 | Separate post-v1.0 Incubation/Review effort, subject to KDE approval |
+
+## 3. Functional release criteria
+
+1. Install and operate the manager and Qt desktop on Ubuntu 26.04 AMD64;
+   validate both supported desktop environments.
+2. Approve local monitoring network/sensor scopes and ingest observable
+   network telemetry from a device **without software installed on that
+   device**. Passive identification of unknown devices within approved scope
+   is supported; optional agent enrollment remains explicitly authorized.
+3. Collect selected real network/gateway telemetry, and optional host telemetry,
+   using secured sensor transport where applicable, with source attribution,
+   device identity confidence, coverage limitations, and fault reporting.
+4. Validate, normalize, attribute, retain, search, and inspect events.
+5. Run reproducible deterministic detection rules and generate alerts linked
+   to supporting records; preserve source and confidence limitations.
+6. Correlate supported multi-host events without inventing data from devices
+   that do not provide authorized telemetry.
+7. Create an incident, attach evidence, document an investigation, and export
+   an appropriately authorized and accurate report.
+8. Repeat the core workflow **with AI disabled**; if AI is enabled, validate
+   local execution, process isolation, and visible AI attribution.
+9. Verify installation, upgrade, and removal behaviors on clean supported
+   Ubuntu systems using the exact intended release packages.
+
+The **required agentless integration demonstration** is a smart-home device or
+printer within an approved local network communicating with a simulated or
+legitimate external destination, with the traffic delivered by a configured
+sensor or gateway export and an evidence-backed behavior alert produced **with
+no software installed on the monitored device**. The GUI must show which
+networks/devices are covered and which are not. A separate optional-agent
+scenario exercises a controlled SSH authentication sequence. Neither test
+probes unrelated remote systems. Optional external-intelligence feeds must
+be separately authorized and are not required for core SIEM operation.
+
+## 4. Security release criteria
+
+- Explicit monitoring-source boundaries, authenticated LAN transport, and
+  optional provider-restricted HTTPS intelligence egress; IPv4/IPv6 and
+  host-level enforcement must fail closed for the affected operation.
+- Local monitoring must function without Internet connectivity and without
+  transmitting private evidence to external providers by default.
+- Tested enrollment, credentials, mutual authentication, authorization,
+  revocation, privilege isolation, and secure administrative IPC.
+- Bounded processing of untrusted inputs, source-attributed evidence, privacy
+  controls, retention limits, and authorized report export.
+- Relevant unit/integration tests, sanitizers, static analysis, fuzzing,
+  adversarial network checks, and dependency/supply-chain review.
+- Documented security assessment supporting the actual release candidate.
+- No unresolved release-blocking security findings at publication.
+
+## 5. Reliability and capacity planning
+
+M0.5 defines [54 traceable engineering qualification targets](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Performance-Requirements),
+[workload scenarios W-00–W-09](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Workload-Profiles), a
+[28-test benchmark plan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Plan), an
+[evidence template](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Result-Template), a
+[resource/retention capacity model](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Resource-Capacity-Model), and a
+[recovery/degradation matrix](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Reliability-Recovery-Plan).
+
+The initial v1.0.0 reference targets include 10 reporting sources (with
+at least one agentless source), 100 normalized events/s sustained for 60 min,
+1,000 events/s burst for 60 s, separate packet-capture scenarios at 2,000
+PPS sustained and 10,000 PPS burst, bounded latency/CPU/RSS, truthful loss
+reporting, and 24-hour soak testing. Administrators must be able to choose a mounted local drive for raw event
+records independently of the indexed SQLite database. The GUI must provide a
+filesystem folder browser and the manager must validate mount identity,
+permissions, raw-first durability, and failure behavior without silent fallback
+onto the OS disk. See the [storage placement contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Placement-Contract).
+
+Seven days of event retention at these
+rates can require hundreds of GiB once indexes and headroom are included;
+retention must be explicitly sized rather than universally guaranteed.
+
+**These are declared targets, not tested performance or product capabilities.**
+M14 must collect reproducible release-relevant evidence. Security, source
+attribution, privacy and network-scope requirements remain binding under load.
+
+## 6. Release deliverables
+
+Before v1.0.0 publication, require a reviewed source revision, tested Ubuntu
+packages, installation and administration guidance, third-party notices,
+license and redistribution evidence, artifact integrity hashes, dependency
+inventory/SBOM, release notes, and passing qualification checks.
+
+The release must correspond to the exact verified source and dependencies;
+no untested staging artifact should be promoted implicitly.
+
+## 7. KDE strategy and licensing
+
+Using Qt 6, Qt Quick/QML, KDE Frameworks 6, and Kirigami from the beginning
+supports KDE-style integration and GNOME compatibility, but **does not confer
+official KDE status**. Incubation, KDE Invent infrastructure, localization,
+and KDE Review are separate M16 objectives.
+
+M0.6 adopts [MIT for KnetSentry-authored application code](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Licensing-Policy)
+while retaining the unchanged root MIT license. Revised Markdown documents use
+CC-BY-SA-4.0; future CMake files use BSD-2-Clause. Per-file SPDX identifiers,
+`LICENSES/` texts and REUSE metadata make those decisions explicit; earlier MIT
+documentation grants are not revoked. [Dependency approval](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Dependency-Approval-Policy)
+and [distribution clearance](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Third-Party-Notice-Policy) remain mandatory
+for each actual version and released artifact; no external Qt module, feed or
+model is implicitly approved. [KDE integration criteria](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Kde-Compatibility-Policy)
+remain separate from official KDE adoption.
+
+## 8. Decisions to be closed by later issues
+
+- **M0.2 (defined):** First-class agentless monitoring, approved LAN sensor
+  and gateway sources, coverage/attribution limits, IPv4/IPv6 and
+  routed-local-network authorization, encrypted LAN agent transport, opt-in
+  outbound intelligence, privacy policy, and a
+  [future verification matrix](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Scope-Verification-Plan).
+  Implementation of external feed synchronization must be tracked as a
+  dedicated later issue; this documentation alone does not supply a client.
+- **M0.3 (defined):** [Initial threat model](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Threat-Model),
+  [threat register](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Threat-Register), and
+  [verification matrix](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Threat-Verification-Matrix);
+  residual risk remains unassessed pending implementation and evidence.
+- **M0.4 (defined):** [System architecture](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Architecture),
+  [component catalog](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Component-Catalog),
+  [interface contracts](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Interface-Contracts), and
+  [traceability map](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Architecture-Traceability)
+  establish proposed process boundaries, transport direction, typed envelopes,
+  storage ownership, separate public-feed egress and Qt presentation rules.
+  Interface encodings, exact privileges and implemented controls are deferred
+  to their owning issues.
+- **M0.5 (defined):** Test workloads, resource budgets, latency and capacity
+  thresholds; implementation, measurements and final baselines remain M14 work.
+- **M0.6 (defined):** Source/documentation/build licensing and dependency approval policy; actual package and redistribution audits remain future work.
+- **M0.7 (defined):** [Stage-aware secure development contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Development-Contract),
+  [planned 30-gate verification matrix](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Verification-Matrix),
+  [CI policy](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Security-Policy), and [evidence requirements](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Verification-Evidence);
+  the real CMake/Qt/CI/security tests remain future implementation work.
+- **M0.8 (defined):** [Contribution and governance rules](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Governance),
+  [vulnerability reporting](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Security), repository templates and
+  [owner setup steps](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Repository-Admin-Checklist). GitHub security intake
+  enablement, notifications and rulesets are manual/future tasks, not passed checks.
+- **M13:** Security sign-off supported by evidence.
+- **M14:** Performance and resilience qualification.
+- **M15:** Distribution verification and release publication.
+
+Any change to these objectives must be explicitly reviewed and reflected in
+its acceptance evidence, not implemented as a silent reduction in scope.
+
+## M1.4 primary navigation (implementation scope)
+
+The Qt desktop now provides a seven-section Kirigami shell with an explicit
+non-operational state and headless route-testing gate. No collected security
+telemetry, fake detections, network capture, or manager privileges are added.
+See [M1.4 navigation requirements](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Gui-Navigation).
+
+## M1.5 design foundation (development only)
+
+The seven-section Qt/Kirigami GUI gains reusable visual tokens, cards,
+platform-driven light/dark coloring, accessible semantic badges and responsive
+scrolling. [Visual design standards](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Visual-Design-System) and the offline
+verifier are defined; full Ubuntu 26.04 acceptance remains required. No SIEM
+monitoring, operational severity, or distributor approval is implied.
+
+## M1.6 initial structured diagnostics (non-authoritative)
+
+A Qt-independent, bounded JSONL diagnostic publisher with allowlisted codes,
+private-context redaction, concurrency/sink-failure checks, and an optional
+C++ desktop lifecycle integration is implemented. See
+[the M1.6 diagnostics contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Structured-Diagnostics).
+This is **not** a persistent security-event store, an authorized audit trail,
+or proof of complete privacy for raw third-party Qt diagnostics. M2.5 and M6
+remain responsible for durable, authorized audit/evidence storage controls.
+
+
+## M1.7 initial executable test suites (foundation only)
+
+The [M1.7 CTest/Qt Test plan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Test-Suite-Foundation) adds a Qt Test
+read-only navigation model, real headless CLI/QML subprocess checks,
+Qt-independent negative security units, and an executed CTest configuration
+inventory gate. These are first-party test foundations and do not verify
+SIEM runtime authorization, network monitoring, sensor coverage or durable
+audit storage. Passing core-only tests is not full desktop qualification.
+
+## M2.1 independent manager lifecycle (non-operational)
+
+The first `P-01` / `C-01` management daemon starts independently of the GUI,
+rejects root execution, exposes explicit lifecycle transitions, and exits
+cleanly after SIGTERM/SIGINT. The only output is fixed-code non-authoritative
+JSONL diagnostics. [M2.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Manager-Daemon-M21) documents its scope.
+No authenticated IPC, sensors, database, feed client, agent, privilege policy,
+background service installation or audit store exists at this stage.
+
+
+## M2.2 manager configuration foundation
+
+A strict versioned schema-v1 config reader, owner-only file gate, and
+fail-closed manager integration are implemented. They cannot activate any
+operational network or security-monitoring capability. See the
+[M2.2 configuration contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Manager-Configuration-M22).
