@@ -73,6 +73,8 @@ qualification targets, not measured results.
 - [M5.7 — Privacy and data-minimization controls](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Privacy-Minimization-M57)
 - [M5.8 — Collector verification and failure recovery](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Collector-Recovery-M58)
 - [M5.9 — Local endpoint telemetry status in the desktop](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59)
+- [M6.1 — Bounded authenticated event ingestion](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Ingestion-M61)
+- [M6.2 — OCSF-aligned event normalization](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62)
 - [Benchmark Methodology and Acceptance Plan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Plan)
 - [Benchmark Evidence Template](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Result-Template)
 - [M1.1 — Build and Source Architecture](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation)

@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **60 CTest tests**, including
+The Release desktop suite currently contains **62 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -93,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **54 CTests**, including the
+The full sanitizer suite currently contains **56 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **47 CTests**) and `linux-sanitize-core-only` for **48**.
+C++ test (currently **49 CTests**) and `linux-sanitize-core-only` for **50**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -422,3 +422,11 @@ See [M5.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemet
 status semantics, privacy limits and synthetic manual fixture. Current
 inventories: desktop 60/54, core-only 47/48 (normal/sanitized). No operational
 agent session or new privilege is required.
+
+## M6.1 bounded authenticated event ingestion
+
+See [M6.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Ingestion-M61). Run `ctest --preset linux-release -R '^knetsentry_(event_ingestion_contract|telemetry_delivery_contract)$' --verbose --no-tests=error`. M6.1 accepted inventories: desktop 61/55, core-only 48/49 (normal/sanitized). No operational receiver or new privileges.
+
+## M6.2 OCSF-aligned normalization
+
+See [M6.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62). Run `ctest --preset linux-release -R '^knetsentry_(event_normalization_contract|event_ingestion_contract|telemetry_delivery_contract)$' --verbose --no-tests=error`. Current inventories: desktop 62/56, core-only 49/50 (normal/sanitized). Synthetic evidence only; no normalized database or operational GUI event publication.
