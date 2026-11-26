@@ -147,3 +147,75 @@ adds mandatory controlled TLS, enrollment and KSAP failure tests for TV-06
 and TV-07, with health invalidation supporting partial TV-13 evidence.
 Target-host qualification is pending; operational adapters and full threat
 closure remain outside this scope.
+
+## M5.2 local journal metadata and checkpoint evidence
+
+The [M5.2 journal contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Journal-Collection-M52) introduces
+partial bounded-input, provenance, privacy and recovery evidence for the
+future TB-06/TB-07 ingestion/storage boundaries. It exercises native selected
+journal records, message exclusion, checkpoint recovery and a fixed capacity;
+this supports TV-13, TV-25 and TV-26 (including TH-033 and TH-034), not full
+coverage, disk-fault or production-storage qualification. DEP-008 introduces
+an additional TB-10/TV-24 dependency review responsibility. No operational
+TB-04 transport or authorization is introduced. Target-host acceptance is pending.
+
+## M5.3 authentication observations
+
+The [M5.3 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Collection-M53) adds partial
+evidence for TB-06/TB-07 and TV-13/TV-25/TV-26 (bounded untrusted messages,
+provenance, recovery and minimization). Classification is advisory; source
+spoofing, completeness, correlation, and production evidence integrity are
+not closed by this test. No additional privileges or external transport.
+
+## M5.4 Linux Audit observations
+
+The [M5.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Audit-Collection-M54) contributes partial
+TB-06/TB-07, TV-13/TV-25/TV-26 evidence for structured audit provenance, minimization,
+recovery and unavailable-source handling. No direct audit control, rule mutation
+or privileged helper is introduced. Complete coverage, event assembly and
+production evidence integrity remain unqualified.
+
+## M5.5 secure telemetry buffering and delivery
+
+The [M5.5 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Telemetry-Delivery-M55) adds partial
+TB-04/TB-06/TB-07, TV-06/TV-07/TV-13/TV-25/TV-26 evidence for bounded FIFO,
+current enrollment, authenticated ACK, duplicate handling, backpressure and
+protected state. No operational socket, complete ingestion or storage security
+qualification is claimed.
+
+## M5.6 initial file integrity monitoring
+
+The [M5.6 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/File-Integrity-M56) adds partial TB-06
+and TV-13/TV-25 evidence for explicit file scope, bounded untrusted filesystem
+inputs, fixed diagnostics and privacy minimization. No new privileges, raw
+content persistence or operational transport; polling and race limitations
+remain documented rather than claiming complete filesystem confinement.
+
+## M5.7 privacy and data-minimization controls
+
+The [M5.7 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Privacy-Minimization-M57) contributes
+partial TB-06/TB-07 and TV-13/TV-25/TV-26 evidence for explicit source/permit
+checks, exclusion precedence, no denied-file content access, acquisition-time
+redaction and rejection of old or differently bound state. Native auth fixture
+and actual agent tests use synthetic data. No threat is closed; independent
+policy administration, receiver-side enforcement and operational consent remain
+future qualification responsibilities.
+
+## M5.8 collector failure recovery
+
+The [M5.8 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Collector-Recovery-M58) adds partial
+TB-06/TB-07 and TV-13/TV-26 evidence for source failures, malformed and duplicate
+records, permissions, pending-file collisions, abrupt process exit and queue
+backpressure, and partial TB-04/TV-06/TV-07 evidence for failed durable TLS
+receipt/ACK transactions. Synthetic-only tests preserve TV-25 privacy controls.
+No threat closure, power-loss proof or operational delivery is claimed.
+
+## M5.9 local status presentation
+
+The [M5.9 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59) adds
+representative partial TB-06/TB-07 and TV-13/TV-25 evidence for minimized
+aggregate status and bounded validation of untrusted local reports. Descriptor
+provenance is launcher-controlled, not independently authenticated. No raw
+records or private source values are published; counts/timing may be sensitive.
+No operational I-07, independently authenticated status or threat closure is
+claimed.

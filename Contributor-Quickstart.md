@@ -12,7 +12,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 KDE Frameworks 6/Kirigami, CMake and Ninja. A GNOME session is supported;
 KDE Plasma is **not** required. This is a developer build of a **non-operational
 SIEM shell** with a lifecycle-only manager and read-only scope inspection; no
-operational capture, agent transport or event processing exists.
+operational capture, agent transport or manager-side event processing exists.
+M5.2 adds explicitly selected local journal metadata in a bounded development store.
 
 ## 1. Prepare a clean developer workstation
 
@@ -22,7 +23,7 @@ Qt Test, and analysis dependencies (no vendored runtime or containers):
 ```bash
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends \
-  build-essential cmake ninja-build python3 libssl-dev \
+  build-essential cmake ninja-build python3 libssl-dev pkg-config libsystemd-dev \
   qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools \
   extra-cmake-modules libkirigami-dev \
   qml6-module-org-kde-kirigami qml6-module-qtquick \
@@ -53,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **48 CTest tests**, including
+The Release desktop suite currently contains **60 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -74,8 +75,8 @@ whether they pass.
 ```
 
 Use the Kirigami drawer or `Ctrl+1` through `Ctrl+7` to visit Dashboard,
-Assets, Events, Detections, Alerts, Investigations, and Settings. The design
-samples and status cards are **not collected telemetry**. No need for root,
+Assets, Events, Detections, Alerts, Investigations, and Settings. Default status cards are unavailable; an explicitly attached local aggregate
+status stream may report local collector activity, not operational monitoring. No need for root,
 packet capture, live LAN devices, or an Internet connection at runtime.
 
 ## 4. Security regression and policy checks
@@ -92,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **43 CTests**, including the
+The full sanitizer suite currently contains **54 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -100,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **36 CTests**) and `linux-sanitize-core-only` for **37**.
+C++ test (currently **47 CTests**) and `linux-sanitize-core-only` for **48**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -357,3 +358,67 @@ See [desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSe
 
 Run `knetsentry_authentication_transport_regression` in all seven presets.
 See the [M4.8 regression contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48).
+
+## M5.1 endpoint-agent service
+
+The independent agent and its two mandatory lifecycle/process tests are built
+in all seven presets (50/45 desktop and 38/39 core-only, normal/sanitized).
+See [M5.1 agent startup and privilege policy](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Agent-Service-M51).
+
+## M5.2 systemd journal collection
+
+Install `libsystemd-dev` and `pkg-config` from the distro. Keep journal collection
+explicitly opt-in and run as an ordinary user; never elevate to read additional
+logs. See [M5.2 journal collection](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Journal-Collection-M52) for the private
+state directory, bounded cursor and separate live-source qualification.
+
+## M5.3 authentication and SSH collection
+
+Use the explicit authentication mode and separate protected local state described
+in [M5.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Collection-M53). Mandatory tests use synthetic data.
+
+## M5.4 Linux Audit integration
+
+Use the explicit audit mode in [M5.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Audit-Collection-M54) with a separate
+private directory. Empty selection is unknown visibility; never grant privileges
+for qualification. The mandatory regression uses synthetic native records.
+
+## M5.5 secure telemetry buffering and delivery
+
+Opt in to a separate protected outbox with `--buffer-for` as described in
+[M5.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Telemetry-Delivery-M55). Use the mandatory offline delivery CTest
+for synthetic authenticated receipts. Do not attach private state or enable
+networking to test this foundation.
+
+## M5.6 initial file integrity monitoring
+
+Use [M5.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/File-Integrity-M56) with explicitly approved disposable files.
+Run `knetsentry_file_integrity_contract` as an ordinary user; never run the
+agent as root or use actual private files in CI. No persistent FIM state or
+network delivery is introduced. M5.6 inventories were desktop 55/50, core-only
+43/44 (normal/sanitized).
+
+## M5.7 privacy and data-minimization controls
+
+All active collector CLI modes require the final `--privacy-policy` argument.
+See [M5.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Privacy-Minimization-M57) for exact syntax, explicit allow and
+deny entries, sensitive permissions, acquisition-time redaction and state
+binding. Old unbound state cannot be reused; preserve it separately. The
+mandatory `knetsentry_privacy_policy_contract` is present in all seven
+presets. M5.7 inventories: desktop 56/51, core-only 44/45 (normal/sanitized).
+
+## M5.8 collector verification and failure recovery
+
+See [M5.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Collector-Recovery-M58). Run the mandatory
+`knetsentry_collector_recovery_contract` and the extended
+`knetsentry_telemetry_delivery_contract` as an ordinary user; both use only
+synthetic fixtures. Current inventories: desktop 57/52, core-only 45/46
+(normal/sanitized). No host journal, privileged setup or operational network
+connection is required for these regressions.
+
+## M5.9 local endpoint status
+
+See [M5.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59) for the opt-in descriptor routing,
+status semantics, privacy limits and synthetic manual fixture. Current
+inventories: desktop 60/54, core-only 47/48 (normal/sanitized). No operational
+agent session or new privilege is required.

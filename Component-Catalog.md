@@ -141,3 +141,58 @@ Linux peer-credential verification. Only same UID/GID **read-only lifecycle
 status** is available; administrative roles, protected operations, multiuser
 authorization, and runtime service-identity confinement remain unimplemented.
 See [M2.3 security contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Local-Authenticated-Ipc-M23).
+
+## M5.1 endpoint-agent foundation
+
+[C-08/P-08 lifecycle](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Agent-Service-M51) is now
+implemented as an independent foreground process with no active collectors.
+C-09/P-09 and I-07/I-09 operational communication remain unimplemented.
+Production service confinement is not yet qualified.
+
+## M5.2 local journal metadata
+
+C-08/P-08 gains an opt-in, unit-filtered local journal metadata collector with
+a protected bounded development checkpoint. C-09/P-09 and I-07/I-09 remain
+undeployed. See [M5.2 journal collection](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Journal-Collection-M52).
+
+## M5.3 authentication observations
+
+C-08/P-08 adds opt-in source-specific local authentication classifications,
+without raw message persistence or operational I-07/I-09 connectivity. See
+[M5.3 authentication collection](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Collection-M53).
+
+## M5.4 journal-mediated Linux Audit
+
+C-08/P-08 gains opt-in structured audit record collection through the already
+readable local journal. No direct audit authority or operational I-07/I-09
+connection is introduced. See [M5.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Audit-Collection-M54).
+
+## M5.5 telemetry buffering and delivery
+
+C-08/P-08 gains explicit bounded persistent outbox support. A separate offline
+KSTD TLS exchange and durable bounded inbox establish the planned I-07 receipt
+contract. Neither production network authority nor manager receiver activation
+is introduced. See [M5.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Telemetry-Delivery-M55).
+
+## M5.6 initial file integrity monitoring
+
+C-08/P-08 gains opt-in bounded polling of explicitly approved individual
+local files. Memory-only SHA-256/metadata baselines, fixed category/slot
+diagnostics, safe path resolution and no operational network or new authority.
+See [M5.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/File-Integrity-M56).
+
+## M5.7 privacy and data minimization
+
+C-08/P-08 active CLI collectors require an explicit bounded startup policy with
+exact approved sources, exclusion precedence, sensitive permits and acquisition-
+time redaction. The journal state binds to the exact policy digest; no reuse
+under a changed policy. See [M5.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Privacy-Minimization-M57).
+This does not activate I-07 or confer monitoring/network authority.
+
+## M5.9 local aggregate status presentation
+
+C-08/P-08 optionally publishes minimized current collection aggregates through
+an explicitly inherited nonblocking pipe to the existing desktop model.
+Dashboard/Assets distinguish the local report from enrollment and manager
+health. No operational I-07 or remotely authenticated agent session is
+activated. See [M5.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59).

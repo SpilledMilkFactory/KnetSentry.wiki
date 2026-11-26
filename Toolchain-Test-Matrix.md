@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** M4.8 accepted; issue #40 remaining capabilities open; Ubuntu 26.04 AMD64.
+**State:** M5.9 local foundation accepted; issues #40/#46/#50 remaining capabilities open; Ubuntu 26.04 AMD64.
 Seven mandatory build/test presets and nine hosted CI checks are active. Current
-CTest inventories are 48 Release/Debug/Clazy/analysis, 43 full ASan/UBSan,
-36 core-only and 37 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+CTest inventories are 60 Release/Debug/Clazy/analysis, 54 full ASan/UBSan,
+47 core-only and 48 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -313,3 +313,66 @@ See [desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSe
 All seven presets require `knetsentry_authentication_transport_regression`
 (48/43 desktop, 36/37 core-only, normal/sanitized). See the
 [M4.8 regression contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Transport-Regressions-M48).
+
+## M5.1 endpoint-agent service
+
+Mandatory `knetsentry_agent_lifecycle_contract` and
+`knetsentry_agent_service_runtime` in all seven configurations. Current
+inventories: 50/45 desktop, 38/39 core-only (normal/sanitized). The agent
+and its test executable receive standard hardening and instrumentation.
+See [M5.1 service contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Endpoint-Agent-Service-M51).
+
+## M5.2 systemd journal collection
+
+All seven build presets require distro `libsystemd-dev` and `pkg-config`.
+The mandatory journal contract adds one CTest per preset, with isolated synthetic
+records and empty/populated native journal directories. Local authorized live
+journal verification remains distinct; see the
+[M5.2 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Journal-Collection-M52).
+
+## M5.3 authentication collection
+
+One mandatory populated native authentication fixture CTest per preset. See
+[M5.3 authentication contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Collection-M53).
+
+## M5.4 Linux Audit integration
+
+All seven presets require `knetsentry_audit_collection_contract`; see the
+[M5.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Audit-Collection-M54). Native fixture and unavailable-source
+checks do not require host audit privileges.
+
+## M5.5 secure telemetry buffering and delivery
+
+All seven presets require `knetsentry_telemetry_delivery_contract`; see the
+[M5.5 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Telemetry-Delivery-M55). Genuine encrypted in-memory TLS and
+protected synthetic outbox/inbox are exercised without operational sockets.
+
+## M5.6 initial file integrity monitoring
+
+`knetsentry_file_integrity_contract` is mandatory in all seven presets. See
+[M5.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/File-Integrity-M56). Actual agent process, synthetic authorized file
+changes and unsafe substitutions, no privileged host file access.
+
+## M5.7 privacy and data minimization
+
+All seven presets require `knetsentry_privacy_policy_contract`; see
+[M5.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Privacy-Minimization-M57). Actual-agent source/permit exclusions,
+metadata-only file monitoring, slot redaction and policy-bound state rejection;
+existing native authentication fixture verifies acquisition-time category
+redaction and restart. No host private telemetry or new privileges.
+
+## M5.8 collector verification and failure recovery
+
+All seven presets require `knetsentry_collector_recovery_contract`; the
+existing telemetry delivery regression also covers real sender and receiver
+pending-file collision failures. See [M5.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Collector-Recovery-M58).
+Run the synthetic fault scenarios as an ordinary user. CTest timeout is 75
+seconds. No production socket or power-loss qualification is claimed.
+
+## M5.9 local endpoint telemetry status
+
+See [M5.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59). Both status contract and actual
+agent runtime tests are mandatory in all seven presets. Existing Qt model and
+navigation tests exercise the read-only properties. Non-sanitized desktop
+presets also run the actual rendered synthetic-pipe status test. No new QML
+leak suppression or operational network access is introduced.
