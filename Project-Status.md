@@ -8,21 +8,22 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Project status
 
-**Accepted baseline: M6.1 — bounded authenticated KSTD ingestion foundation.**
+**Accepted baseline: M6.10 — Independently approved split-storage foundation.**
 Milestones 0–3 are complete. M4.7's implemented read-only scope is qualified and
 merged; issue #40's remaining operational GUI capabilities remain outstanding.
 M4.8 and M5.1–M5.8 are merged (M5.5 offline foundation only). M5.9 local aggregate agent status in Dashboard and Assets is qualified and merged. Multi-endpoint authenticated status integration remains outstanding (#50).
 Issue #46 operational network/manager integration remains outstanding.
 M6.1 bounded offline authenticated event ingestion is qualified and merged; operational and generic envelope integration (#51) remain outstanding.
-M6.2 adds typed OCSF-aligned normalization of the KSTD subset; target qualification is pending.
+M6.2 typed OCSF-aligned normalization of the KSTD subset is qualified and merged.
+M6.3–M6.8 storage, integrity, search, quotas, explicit cleanup and opt-in manager-mediated stored event exploration foundations are qualified and merged. M6.9 composed failure-recovery regressions are qualified and merged. M6.10 independently approved split-storage foundation is qualified and merged, including actual mount replacement and distinct local filesystem tests. Persistent cross-boot approval and operational integration remain outstanding (#148).
 This is an unreleased development baseline, not a v1.0.0 security qualification.
 
 ## Available today
 
 | Area | Implemented behavior |
 | --- | --- |
-| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health, read-only Settings scope and Assets enrollment roster; explicit local agent status in Dashboard/Assets |
-| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`, `AGENTS`), bounded health and protected audit logging |
+| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health, read-only Settings scope and Assets enrollment roster; explicit local agent status in Dashboard/Assets; bounded stored event exploration through an explicitly selected foreground manager |
+| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`, `AGENTS`, opt-in audited `EVENTS`), bounded health and protected audit logging |
 | Deployment | Explicit development systemd deployment under a dedicated non-login identity with confinement; ordinary desktop IPC remains separate |
 | Network security | Default-deny preflight, strict IPv4/IPv6 prefixes and interface binding, Linux effective/FIB route checks, sticky authorization invalidation, optional dedicated-UID deny-all nftables profile |
 | Agent protocol | KSAP 1.0 bounded HELLO/HEARTBEAT codec and separate KSTD 1.0 bounded offline telemetry/ACK exchange; no operational transport |
@@ -32,6 +33,7 @@ This is an unreleased development baseline, not a v1.0.0 security qualification.
 | Endpoint agent | Independent foreground process, strict v1 startup configuration, bounded static collector lifecycle and non-root capability checks; opt-in selected journal metadata, authentication categories and journal-mediated audit records and explicit file integrity polling under mandatory explicit privacy policy; no operational network |
 | Event ingestion | Bounded per-source authenticated KSTD receipt pipeline, canonical validation, reject/overload disposition counters; no deployed manager ingress |
 | Event normalization | OCSF 1.4.0-aligned internal projection, native provenance, explicit mapping disposition and post-commit typed result; no normalized persistence or OCSF export |
+| Event storage | Database-independent storage interface, volatile reference and transactional SQLite development backend with record integrity commitments and typed bounded search; opt-in read-only inspection of existing development stores; no operational persistence or ACK integration |
 | Telemetry delivery | Explicit protected FIFO outbox, durable bounded inbox and authenticated receipt/retry contract (offline); no running manager receiver |
 | Agent health | Offline TLS-backed KSAP reporting, current enrollment rechecks, bounded health snapshots and reconnect scheduling; no deployed agent |
 | Verification | Mandatory compiled regressions, static analysis, sanitizer configurations, strict QML diagnostics, isolated dual-stack kernel firewall and topology fixtures |
@@ -40,10 +42,82 @@ The policy engine does not grant operational transport authority. The manager
 does not publish active network approvals or network denial events. Local IPC
 rejection counters are not network incidents. The production firewall profile
 is not installed automatically; test-only positive permissions are not deployment
-rules. Monitoring is unavailable, and no operational remote telemetry transport, sensor, event database, detection,
+rules. Monitoring is unavailable, and no operational remote telemetry transport, sensor, production event database, detection,
 incident workflow, public feed client or AI inference is operational.
 
 ## Accepted verification snapshot
+
+M6.10 maintainer acceptance (2026-11-27 UTC, applied working tree based on `5518bef`) recorded 137 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 477 configured CTest executions, 62 structural verifiers, 140 repeated Release and 70 repeated sanitized executions, zero warning/error diagnostics in the analysis build section and nine green hosted checks (`148a5d9`). Actual private bind mount detachment/replacement and independent local filesystem persistence/restart passed. Synthetic raw and index files had mode 0600. Manual GUI regression and merge were reported successful. Cross-boot UUID authorization and operational integration remain outstanding (#148).
+
+M6.9 maintainer acceptance (2026-11-27 UTC, applied working tree based on `87a5c87`) recorded 134 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 470 configured CTest executions, 61 structural verifiers, 130 repeated Release and 65 repeated sanitized executions, zero warning/error diagnostics in the analysis build section, and nine green hosted checks (`5518bef`). Direct recovery, authenticated ingestion and preceding transport checks passed; manual GUI review and merge were reported successful.
+
+M6.8 maintainer acceptance (2026-11-27 UTC, applied working tree based on
+`10359f9`) recorded 132 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 456 configured
+CTest executions, 60 structural verifiers and nine green hosted checks
+(`87a5c87`). Native explorer, persistent SQLite manager, rendered GUI,
+nine prior storage/security tests, 110 repeated Release and 55 repeated sanitized
+executions passed. Analysis-build inspection found no warning/error diagnostics.
+Manual screenshots demonstrate ascending pages 1–8, 9–16, 17–20,
+filtered descending failures, selected normalized event details and disabled
+next-page controls at the end. Remaining GUI tests and merge were reported
+successful. Operational receipt-to-store integration, production roles and
+storage-volume authorization remain outstanding.
+
+M6.7 maintainer acceptance (2026-11-27 UTC, applied working tree based on
+`265058e`) recorded 130 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 438 configured
+CTest executions, 59 structural verifiers and nine green hosted checks
+(`10359f9`). Focused Release 12/12, analysis 6/6, 90 repeated Release and 45
+repeated sanitized executions passed; a further captured sanitized rerun
+also passed 45/45. Direct storage, integrity, normalization and receipt
+regressions passed. Analysis diagnostics, installed manager byte comparison,
+independent agent lifecycle and reported GUI review and merge passed.
+Production volume quotas and retention authorization remain open.
+
+M6.6 maintainer acceptance (2026-11-27 UTC, applied working tree based on
+`ad603ef`) recorded 128 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 431 configured
+CTest executions, 58 structural verifiers and nine green hosted checks
+(`265058e`). Focused Release 11/11, analysis 5/5, 80 repeated Release executions,
+and direct search, integrity, storage and receipt tests passed. The supplementary
+sanitized transcript ends during the last search repetitions (37 completed
+successful executions visible); consolidated sanitizer suites passed. Analysis
+log inspection found no warning/error diagnostics. GUI review and merge were
+reported successful. Operational query authorization and production placement remain open.
+
+M6.5 maintainer acceptance (2026-11-27 UTC, applied working tree based on
+`1f9f538`) recorded 126 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 424 CTest
+executions, 57 structural verifiers and nine green hosted checks (`ad603ef`).
+Focused Release 10/10 and analysis 3/3, 70 repeated Release executions and
+direct integrity and prior storage/receipt regressions passed. The supplementary
+sanitized transcript ends mid-run (32 completed successful executions visible);
+the consolidated sanitizer suites passed. Analysis log inspection found no
+warning/error diagnostics. GUI review and merge were reported successful. Independent integrity trust anchors and operational
+storage integration remain open.
+
+M6.4 maintainer acceptance (2026-11-27 UTC, applied working tree based on
+`0822ed2`) recorded 124 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 417 CTest
+executions and nine green hosted checks (`1f9f538`). SQLite 3.46.1, focused
+analysis 2/2 and Release 9/9, 60 repeated Release and 30 repeated sanitized
+executions, installed manager comparison and agent lifecycle passed. Analysis
+log inspection found no warning/error diagnostics. GUI review and merge were
+reported successful. Production placement and manager integration remain open.
+
+M6.3 maintainer acceptance (2026-11-26 UTC, applied working tree based on
+`77304f7`) recorded 121 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 410 configured
+CTest executions and nine green hosted checks (`0822ed2`). Eight focused tests,
+50 repeated Release and 25 repeated sanitized executions, manager comparison,
+independent agent lifecycle, GUI review and merge were successful. The analysis
+build emitted an EnumCastOutOfRange warning from the deliberate invalid-mode
+cast in the M6.2 test; M6.4 replaces that cast with checked decoding and promotes
+Clang analyzer diagnostics to errors. Corrected Ubuntu qualification passed during M6.4.
+
+
+M6.2 maintainer acceptance (2026-11-26 UTC, applied working tree based on
+`f70966f`) recorded 119 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 403 CTest
+executions, 54 structural verifiers and nine green hosted checks (`77304f7`).
+Focused seven-test verification, direct normalization/ingestion/delivery,
+40 repeated Release and 20 repeated sanitized executions, installed manager
+comparison and independent agent lifecycle passed. Maintainer reported GUI
+qualification and merge. Operational issues #40/#46/#50/#51 remain outstanding.
 
 M6.1 maintainer acceptance (2026-11-26 UTC, applied working tree based on
 `11149c3`) recorded 117 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 396 CTest
@@ -219,7 +293,7 @@ and [evidence guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Verif
 | M2 — manager, IPC, audit, health, systemd and desktop lifecycle | Complete |
 | M3 — LAN scope policy, firewall, isolated tests and GUI inspection | Complete through M3.8 |
 | M4 — identity, PKI and secure agent enrollment | M4.8 accepted; issue #40 remaining capabilities open |
-| M5–M7 — functional SIEM foundations | M6.1 KSTD ingestion accepted; M6.2 normalization pending qualification; operational integration outstanding |
+| M5–M7 — functional SIEM foundations | M6.10 split-storage foundation accepted; persistent volume approval and operational integration outstanding |
 | M8–M12 — advanced security operations | Planned |
 | M13–M15 — qualification, packaging and v1.0.0 | Planned |
 | M16 — possible KDE community adoption | Post-v1.0 aspiration |

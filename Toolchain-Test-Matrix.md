@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** M6.1 KSTD ingestion accepted; M6.2 qualification pending; issues #40/#46/#50/#51 remaining capabilities open; Ubuntu 26.04 AMD64.
+**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); issues #40/#46/#50/#51 remaining capabilities open; Ubuntu 26.04 AMD64.
 Seven mandatory build/test presets and nine hosted CI checks are active. Current
-CTest inventories are 60 Release/Debug/Clazy/analysis, 54 full ASan/UBSan,
-47 core-only and 48 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+CTest inventories are 73 Release/Debug/Clazy/analysis, 66 full ASan/UBSan,
+59 core-only and 60 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -384,3 +384,39 @@ See [M6.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Ingestion
 ## M6.2 pinned OCSF-aligned normalization
 
 See [M6.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62). The standalone normalization contract is mandatory in all seven presets and uses existing project compiler, sanitizer and binary-hardening policies. Existing TLS ingestion and delivery regressions also verify typed-result gating and original provenance.
+
+## M6.3 event storage abstraction
+
+See [M6.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Storage-M63). The standalone storage contract is mandatory in all seven presets, with existing compiler, sanitizer and ELF hardening gates. It runs through the database-independent interface without a GUI, database, filesystem fixture, network or production credentials.
+
+### M6.4 SQLite development backend
+
+The [M6.4 regression](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Sqlite-Storage-M64) is mandatory in all seven presets.
+Distro SQLite >= 3.37 is required. Synthetic dedicated private fixtures exercise
+restart, schema migration, transactional rollback, search, retention and mode
+validation. Clang analyzer diagnostics are now fatal in the analysis preset;
+no enum diagnostic is suppressed. The target inventory is 417 CTest executions.
+
+### M6.5 evidence integrity
+
+The [M6.5 regression](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Evidence-Integrity-M65) is mandatory in all seven presets. It tests digest vectors, migration origin, restart, runtime tamper rejection and retention. Accepted: 424 CTest executions, 57 structural verifiers and 126 consolidated gates.
+
+### M6.6 event search
+
+The [M6.6 regression](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Search-M66) is mandatory in all seven presets. Accepted: 431 CTest executions, 58 structural verifiers and 128 consolidated gates. It exercises known-dataset parity, bounded pagination, indexed source/time filters, v3 migration and integrity refusal.
+
+### M6.7 retention and storage quotas
+
+The [M6.7 regression](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Retention-M67) is mandatory in all seven presets. Accepted: 438 configured CTest executions, 59 structural verifiers and 130 consolidated gates.
+
+### M6.8 event explorer
+
+The [M6.8 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Explorer-M68) registers two mandatory core tests and one nonsanitized desktop runtime test. Accepted inventories: 456 CTest executions, 60 structural verifiers and 132 consolidated gates.
+
+### M6.9 ingestion and storage recovery
+
+The [M6.9 regressions](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Recovery-M69) add two mandatory native tests to all seven configurations. Target inventories: 470 CTest executions, 61 structural verifiers and 134 consolidated gates. Actual hot-journal recovery, child-local file-write limit, page exhaustion, busy-writer and migration refusal, malformed input, timestamp anomalies and test-only authenticated SQLite receipts are tested. Official Ubuntu qualification passed (M6.9 accepted).
+
+### M6.10 split storage
+
+The [M6.10 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) adds one mandatory native test across all seven presets. Target inventories: 477 CTest executions, 62 structural verifiers and 137 consolidated gates with explicit private mount fixture. Actual mount and distinct-volume tests passed on the maintainer host; production integration remains separate.

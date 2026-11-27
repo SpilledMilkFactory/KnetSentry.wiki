@@ -38,7 +38,7 @@ components are internal to the listed owner unless revised by security review.
 | `C-10` Telemetry transport receiver | TLS peer authentication, framing, rate limits; no manager-admin APIs and no SQL | `P-07` | M4.3 |
 | `C-11` Ingestion boundary | Approval, identity-to-source binding, size/schema checks, duplicate handling, reject/quarantine disposition (offline KSTD subset implemented; operational integration pending) | `P-01` | M6.1 |
 | `C-12` Normalization | OCSF 1.4.0-aligned typed KSTD projection; original provenance and timestamp separation (internal subset implemented; persistence/export pending) | `P-01` | M6.2 |
-| `C-13` Storage and retention | SQLite-backed event metadata, original-evidence references, indexes, migrations, retention and quotas | `P-01` | M6.3–M6.7 |
+| `C-13` Storage and retention | Database-independent interface, volatile reference and bounded SQLite development backend with versioned record integrity implemented; production raw/index placement, durable evidence, retention audit and quotas pending | `P-01` | M6.3–M6.7 |
 | `C-14` Deterministic detection | Rule state, alerts, suppression and traceable evidence links; no AI requirement | `P-01` | M7 |
 | `C-15` Asset/coverage intelligence | Tentative asset relationships, attribution confidence, sensor health and coverage gaps | `P-01` | M9 |
 | `C-16` Incident and response gate | Case state, human approval semantics, authorized export and narrow response requests | `P-01` | M11 |
@@ -196,3 +196,25 @@ an explicitly inherited nonblocking pipe to the existing desktop model.
 Dashboard/Assets distinguish the local report from enrollment and manager
 health. No operational I-07 or remotely authenticated agent session is
 activated. See [M5.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Telemetry-Status-M59).
+
+## M6.3 event storage abstraction
+
+C-13 has a GUI-independent contract for raw admission, indexing, retrieval,
+search, pending replay enumeration and explicit retention preview/application.
+The bounded memory reference backend is never a durable receipt sink. The
+manager does not activate it. See [M6.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Storage-M63).
+
+M6.5 adds admission-time SHA-256 commitments for immutable minimized evidence,
+explicit legacy baselining, and transactional verification in the development
+SQLite backend. See [M6.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Evidence-Integrity-M65). Independent
+trust anchors and production raw/index placement remain outstanding.
+
+M6.6 extends C-13 with bounded typed search, exact configured source filters,
+normalized categories and severity filtering, stable ID pagination and schema-v4
+indexes. No new manager or GUI query authority. See [M6.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Search-M66).
+
+M6.7 extends C-13 with immutable development storage policy, quota admission,
+aggregate pressure warnings and explicitly reviewed age-based cleanup.
+See [M6.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Retention-M67). No operational deletion authority is added.
+
+M6.8 adds an opt-in C-01/I-01 manager search adapter to C-13 and a bounded Qt event model. Only explicitly approved existing schema-v4 development stores are selected by the manager; the desktop does not receive database paths, arbitrary SQL, raw records or deletion authority. See [M6.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Explorer-M68).

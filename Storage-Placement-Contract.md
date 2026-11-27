@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # KnetSentry — Storage Placement and Raw-First Event Contract
 
 **Issue:** M0.5. **Status:** architecture and future acceptance requirements;
-no actual storage selectors, record writers, or Qt configuration UI exist yet.
+M6.3 supplies a volatile reference interface and M6.4 supplies a development SQLite backend; M6.10 adds a bounded independent raw/index library foundation, not an operational storage selector or Qt configuration UI.
 
 ## Configuration model
 
@@ -80,7 +80,7 @@ uncontrolled writer activity.
 
 ## Future ownership and acceptance
 
-- M6.3–M6.5 and proposed M6.10: secure raw store, independent indexed database, raw-first commit,
+- M6.3–M6.5 and M6.10: secure raw store, independent indexed database, raw-first commit,
   durability states, volume validation and incident evidence IDs.
 - M6.7/M14.3: per-volume retention/quota/reserve and no-silent-loss rules.
 - Proposed M8.10: Qt 6/Kirigami folder selection, mount health, permission preview and
@@ -93,3 +93,40 @@ Trace to `KS-PERF-041`–`KS-PERF-054` in
 [performance requirements](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Performance-Requirements),
 [benchmark BT-22–BT-28](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Plan), and
 [fault cases F-13–F-18](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Reliability-Recovery-Plan).
+
+## M6.3 reference boundary
+
+The [storage abstraction](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Storage-M63) separates raw
+admission from index visibility and exposes explicit durability. The reference
+backend never reports RAW_DURABLE or participates in authenticated ACKs.
+KS-PERF-041/043–046, mount/device authorization, protected durable segments,
+separate index placement, replay after restart, relocation and quotas remain
+unqualified operational requirements; no fallback path is introduced.
+
+## M6.4 development SQLite boundary
+
+The [SQLite backend](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Sqlite-Storage-M64) retains minimized
+KSTD rows and their indexed projection in one dedicated development database.
+Separate transactions exercise raw-before-index visibility and restart; this
+is not the approved independent raw-segment/index-volume deployment. The
+backend is not a ReceiptSink. No production volume configuration is activated.
+
+M6.5 adds record-level integrity metadata to the existing development SQLite
+store; it does not replace independently authorized production raw/index volumes.
+See [integrity model](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Evidence-Integrity-M65).
+
+M6.6 adds source/mode/time indexes and verifies existing evidence during schema
+migration; independent approved raw/index placement remains outstanding.
+See [search contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Search-M66).
+
+M6.7 bounds logical admission and the SQLite main-file page allocation using
+caller-supplied limits, exposes warnings and reusable pages, and preserves
+explicit retention/holds. This does not establish a total per-volume disk quota
+or independent production placement and reserve enforcement.
+See [retention contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Retention-M67).
+
+M6.8 permits explicitly selected existing schema-v4 development stores to be queried through the foreground manager. The desktop never opens SQLite. This read-only query interface does not approve production raw/index placement or implement independent filesystem-enforced read-only storage access. See [M6.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Explorer-M68).
+
+## M6.10 split-storage foundation
+
+See [M6.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610). Separate approved directories, descriptor-relative immutable raw segments and a paired bounded SQLite projection implement an opt-in library foundation. Current approvals are boot/mount scoped; actual private mount detachment and distinct-filesystem persistence/restart qualification passed. Persistent UUID validation, operational integration, retention and relocation remain outstanding.

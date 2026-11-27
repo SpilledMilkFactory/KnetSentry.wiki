@@ -23,7 +23,7 @@ Qt Test, and analysis dependencies (no vendored runtime or containers):
 ```bash
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends \
-  build-essential cmake ninja-build python3 libssl-dev pkg-config libsystemd-dev \
+  build-essential cmake ninja-build python3 libssl-dev pkg-config libsystemd-dev libsqlite3-dev \
   qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools \
   extra-cmake-modules libkirigami-dev \
   qml6-module-org-kde-kirigami qml6-module-qtquick \
@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **62 CTest tests**, including
+The Release desktop suite currently contains **73 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -93,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **56 CTests**, including the
+The full sanitizer suite currently contains **66 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **49 CTests**) and `linux-sanitize-core-only` for **50**.
+C++ test (currently **59 CTests**) and `linux-sanitize-core-only` for **60**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -429,4 +429,40 @@ See [M6.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Ingestion
 
 ## M6.2 OCSF-aligned normalization
 
-See [M6.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62). Run `ctest --preset linux-release -R '^knetsentry_(event_normalization_contract|event_ingestion_contract|telemetry_delivery_contract)$' --verbose --no-tests=error`. Current inventories: desktop 62/56, core-only 49/50 (normal/sanitized). Synthetic evidence only; no normalized database or operational GUI event publication.
+See [M6.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62). Run `ctest --preset linux-release -R '^knetsentry_(event_normalization_contract|event_ingestion_contract|telemetry_delivery_contract)$' --verbose --no-tests=error`. M6.2 accepted inventories: desktop 62/56, core-only 49/50 (normal/sanitized). Synthetic evidence only; no normalized database or operational GUI event publication.
+
+## M6.3 event storage abstraction
+
+See [M6.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Storage-M63). Run `ctest --preset linux-release -R '^knetsentry_(event_storage_contract|event_normalization_contract|event_ingestion_contract|telemetry_delivery_contract)$' --verbose --no-tests=error`. M6.3 accepted inventories: desktop 63/57, core-only 50/51 (normal/sanitized). The reference backend is volatile, synthetic-only qualification; no production persistence, raw-volume activation or GUI query authority is introduced.
+
+### M6.4 SQLite development storage
+
+Install the maintained Ubuntu `libsqlite3-dev` package (with shared
+`libsqlite3-0`); no SQLite CLI or downloaded amalgamation is required. See
+[M6.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Sqlite-Storage-M64). Run `ctest --preset linux-release -R '^knetsentry_sqlite_storage_contract$' --verbose --no-tests=error`.
+M6.4 accepted inventories: desktop 64/58, core-only 51/52 (normal/sanitized).
+Clang analyzer warnings are errors in the analysis preset, including enum casts.
+
+### M6.5 evidence integrity
+
+Run `ctest --preset linux-release -R '^knetsentry_(evidence_integrity_contract|sqlite_storage_contract)$' --verbose --no-tests=error`. See [M6.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Evidence-Integrity-M65). M6.5 accepted inventories: desktop 65/59, core-only 52/53 (normal/sanitized). No production telemetry is required. Legacy schema migration requires explicit approval.
+
+### M6.6 event search
+
+Run `ctest --preset linux-release -R '^knetsentry_(event_search_contract|evidence_integrity_contract|sqlite_storage_contract)$' --verbose --no-tests=error`. See [M6.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Search-M66). Accepted inventories: desktop 66/60, core-only 53/54 (normal/sanitized). No new dependencies or real telemetry required.
+
+### M6.7 retention and quotas
+
+Run `ctest --preset linux-release -R '^knetsentry_storage_retention_contract$' --verbose --no-tests=error`. See [M6.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Retention-M67). Accepted inventories: desktop 67/61, core-only 54/55 (normal/sanitized). Synthetic disposable stores only.
+
+### M6.8 event explorer
+
+See [M6.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Explorer-M68). Run `ctest --preset linux-release -R '^knetsentry_(event_explorer_contract|event_explorer_runtime|gui_event_explorer_runtime)$' --verbose --no-tests=error`. The installed manager needs a binary-only refresh using the existing [systemd guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Systemd-Service-M27) before installed-runtime qualification. No event store is enabled in the installed unit. M6.8 accepted inventories: desktop 70/63, core-only 56/57 (normal/sanitized).
+
+### M6.9 ingestion and storage recovery
+
+See [M6.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Recovery-M69). Run `ctest --preset linux-release -R '^knetsentry_(storage_recovery_contract|ingestion_recovery_contract)$' --verbose --no-tests=error`. Both tests use disposable synthetic fixtures, real SQLite and an isolated test-only receipt adapter; no host disk exhaustion, root or operational telemetry. Current inventories: desktop 72/65, core-only 58/59 (normal/sanitized). No production manager or service configuration change.
+
+### M6.10 split storage
+
+See [M6.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610). Run `ctest --preset linux-release -R '^knetsentry_split_storage_contract$' --verbose --no-tests=error`. Target inventories: desktop 73/66, core-only 59/60 (normal/sanitized). Explicit private mount namespace and distinct-volume fixtures are separate. No production manager binary or unit change.

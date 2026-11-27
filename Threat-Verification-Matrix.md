@@ -227,3 +227,60 @@ The [M6.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-
 ## M6.2 event normalization
 
 The [M6.2 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Normalization-M62) contributes partial TB-06/TB-07, TH-015 and TV-10/TV-25 evidence through shared canonical validation, bounded typed mapping, exact minimized evidence retention, explicit unknown/redacted states and durable-acceptance result gating. No independent schema export, storage, operational ingestion or threat closure is claimed.
+
+## M6.3 event storage abstraction
+
+The [M6.3 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Storage-M63) provides partial
+TV-10/TV-26 evidence for canonical admission, bounded capacity and query
+results, conflicting evidence rejection, explicit pending/visible separation,
+revision-checked retention, and held-evidence exclusion. TV-25 fixtures are
+synthetic. TB-07 durable storage, legal-hold authorization, mount safety,
+integrity, disk failure, persistent retention audit and threat closure remain
+unqualified. The reference backend cannot authorize a durable receipt.
+
+## M6.4 SQLite event storage
+
+The [M6.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Sqlite-Storage-M64) provides partial
+TB-07, TV-10/TV-25/TV-26 and TB-10/TV-24 evidence: controlled development
+SQLite access, strict schema validation and migration, bounded transaction
+and query processing, checked numeric mode decoding, and protected file
+activation. Production independent raw-volume durability, hostile storage
+integrity, mount-race safety, complete retention authority and threat closure
+remain outstanding.
+
+## M6.5 original evidence integrity
+
+The [M6.5 integrity model](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Evidence-Integrity-M65) contributes
+partial TB-07, TV-10/TV-25/TV-26/TV-30 evidence via immutable record commitments,
+explicit legacy baselines, bounded transactional verification, mismatch refusal
+and retention consistency. Unkeyed same-database digests do not establish
+authenticity, complete tamper resistance, anti-rollback or threat closure.
+
+## M6.6 event search
+
+The [M6.6 search contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Search-M66) contributes partial
+TB-07 and TV-10/TV-25/TV-26/TV-30 evidence for bounded typed queries, fixed SQL
+with bound values, index migration and integrity refusal even outside the
+filter. No query authorization or production throughput qualification is claimed.
+
+The [M6.7 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Retention-M67) contributes partial
+TB-07, TV-10/TV-25/TV-26/TV-30 evidence: quota refusal without eviction,
+receiver-time cleanup, holds/pending protection, revision checking, real SQLite
+page-limit and failed-cleanup-commit rollback, and integrity refusal. No threat
+closure or production volume/reserve qualification is claimed.
+
+The [M6.8 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Event-Explorer-M68) contributes partial TB-05/TB-07 and TV-10/TV-25 evidence for authenticated same-UID/GID, explicitly opted-in audited query access, bounded response validation, snapshot invalidation and integrity refusal. This is not independent analyst authorization, raw-volume isolation or operational ingestion qualification.
+
+### M6.9 ingestion and storage recovery
+
+The [M6.9 regressions](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Recovery-M69) contribute partial
+TB-04/TB-06/TB-07 and TV-06/TV-07/TV-10/TV-13/TV-25/TV-26/TV-30 evidence for
+malformed input refusal, authenticated durable acceptance and retry, source
+versus receiver time, interruption recovery, bounded allocation and migration
+rollback. All evidence is synthetic. The receipt adapter is test-only; no
+production ACK authority, physical disk-exhaustion or power-loss qualification,
+independent integrity trust anchor or threat closure is claimed.
+
+### M6.10 independently approved split storage
+
+The [M6.10 foundation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) contributes partial TB-07/TV-10/TV-25/TV-26/TV-30 evidence for boot-scoped mount identity, descriptor-relative raw publication, independent minimized projection, bounded refusal and committed-prefix validation. Real private mount detachment/replacement and distinct local filesystem qualification passed. Persistent UUID validation, independent trust anchors and operational authorization remain open.
