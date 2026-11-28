@@ -181,3 +181,31 @@ state and reconnect scheduling. No operational ingestion authority is granted.
 [Desktop enrollment management](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Desktop-Agent-Management-M47)
 publishes a bounded pin-free registry snapshot through authenticated local IPC.
 No operational agent session or administrative mutation interface is exposed.
+
+### M7.1 development boundary
+
+[I-12 development engine](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Engine-M71) consumes one minimized EventSummary from a bounded caller-selected page and explicit caller-provided trust and coverage metadata. Findings reference a store-scoped ID and rule revision; neither the engine nor its output grants I-13 persistence or response authority.
+
+### M7.2 rule configuration boundary
+
+The [versioned rule schema](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Schema-M72) requires validated metadata, supported source requirements and reachable predicates before constructing a schema-aware engine. Static diagnostics do not echo supplied content. The trusted caller retains ownership of authorization, rule history and store provenance. No operational scheduling or response authority is introduced.
+
+### M7.3 authentication pattern boundary
+
+The [authentication pattern scan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Patterns-M73) consumes a revision-bound, exact-binding and exact-source EventStore snapshot under explicit caller-established trust. It uses schema-validated predicates, bounded receiver-time windows and store-scoped evidence IDs. It does not establish account identity, authorize access, or persist alerts.
+
+### M7.4 system integrity boundary
+
+The [Audit detection scan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Integrity-M74) uses policy-approved numeric record types projected from validated stored evidence, exact endpoint scope and a revision-bound snapshot. It emits bounded evidence-linked findings without inferring operation outcome, expanding OCSF mappings, changing GUI IPC, or granting operational authority.
+
+### M7.5 scheduling boundary
+
+The [scheduler](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Scheduling-M75) composes the validated M7.2 engine with bounded exact-scope stored snapshots and a private state checkpoint. A durable pending generation is replayed until the caller acknowledges it. Scheduling does not confer store authorization, alert publication, response authority or live monitoring.
+
+### M7.6 alert lifecycle boundary
+
+The [alert ledger](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Lifecycle-M76) consumes only a committed scheduler generation and revalidates durable evidence before atomic publication. Stable keys and revisions separate analyst lifecycle changes from original evidence. Caller authorization, serial access, volume identity and operational integration remain outstanding.
+
+### M7.7 local alert interface (I-01 / I-13)
+
+See [M7.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Interface-M77). Explicitly opted-in same-UID/GID manager mediates bounded alert listing, exact evidence lookup and optional revision-checked acknowledgement. Actor and clock are manager-derived; persistent audit is required. Default denies access, read mode denies acknowledgement. No production RBAC, direct GUI ledger access or response authority.

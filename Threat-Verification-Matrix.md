@@ -284,3 +284,39 @@ independent integrity trust anchor or threat closure is claimed.
 ### M6.10 independently approved split storage
 
 The [M6.10 foundation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) contributes partial TB-07/TV-10/TV-25/TV-26/TV-30 evidence for boot-scoped mount identity, descriptor-relative raw publication, independent minimized projection, bounded refusal and committed-prefix validation. Real private mount detachment/replacement and distinct local filesystem qualification passed. Persistent UUID validation, independent trust anchors and operational authorization remain open.
+
+## M7.1 deterministic detection
+
+The [M7.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Engine-M71) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for bounded typed rule evaluation, explicit unknown handling, immutable evidence references and caller-provided trust. No rule administration, suppression authorization, operational coverage or response authority is qualified.
+
+## M7.2 rule schema
+
+The [M7.2 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Schema-M72) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for bounded rule validation, atomic refusal, static diagnostics and evidence preservation. Rule authorization, persistent history and operational activation remain outstanding. M7.2 accepted.
+
+## M7.3 authentication patterns
+
+The [M7.3 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Patterns-M73) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for bounded scoped correlation, unknown barriers, evidence linkage and snapshot refusal. Caller authorization and trust, endpoint truthfulness, operational scheduling and alert persistence remain separate. M7.3 accepted.
+
+## M7.4 privilege and system integrity
+
+The [M7.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Integrity-M74) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for exact native Audit predicates, bounded scope, evidence references and fail-closed snapshot refusal. Audit outcome, durable FIM evidence, caller authorization and operational alerting remain separate.
+
+## M7.5 scheduling and persistent state
+
+The [M7.5 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Scheduling-M75) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for scoped bounded rule scheduling, private checkpoint persistence, corruption refusal, duplicate management and historical batch replay. A trusted caller remains responsible for authorization, state and volume identity, clock, evidence revalidation and durable consumer deduplication.
+
+## M7.6 alert lifecycle
+
+The [M7.6 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Lifecycle-M76) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for private alert state, evidence revalidation, generation deduplication and bounded lifecycle updates. Caller authorization, note privacy, evidence holds and production volume identity remain outstanding.
+
+## M7.7 alert interface
+
+The [M7.7 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Interface-M77) contributes partial TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 evidence for bounded same-user IPC, persistent audit, revision-checked acknowledgement and exact evidence linkage. Production RBAC, stable mount identity and operational integration remain outstanding.
+
+## M7.8 deterministic detection and alert regressions
+
+The [M7.8 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Recovery-M78) adds composed regression evidence for existing TB-06/TB-07 and TV-10/TV-12/TV-13/TV-25/TV-26 coverage: exact evidence links, source isolation, duplicate refusal, deterministic timing and durable lifecycle replay. No trust-boundary or privilege expansion; target qualification passed for M7.8.
+
+## M7.9 technique mapping metadata
+
+The [M7.9 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Technique-Mappings-M79) extends TV-12 evidence with exact version/identity matching and explicit abstention. No new authority, evidence mutation, trust-boundary change or KS-NET-016 egress is enabled.

@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **73 CTest tests**, including
+The Release desktop suite currently contains **84 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -93,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **66 CTests**, including the
+The full sanitizer suite currently contains **76 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **59 CTests**) and `linux-sanitize-core-only` for **60**.
+C++ test (currently **69 CTests**) and `linux-sanitize-core-only` for **70**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -466,3 +466,39 @@ See [M6.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Recover
 ### M6.10 split storage
 
 See [M6.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610). Run `ctest --preset linux-release -R '^knetsentry_split_storage_contract$' --verbose --no-tests=error`. Target inventories: desktop 73/66, core-only 59/60 (normal/sanitized). Explicit private mount namespace and distinct-volume fixtures are separate. No production manager binary or unit change.
+
+### M7.1 deterministic detection
+
+See [M7.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Engine-M71). Run `ctest --preset linux-release -R '^knetsentry_detection_contract$' --verbose --no-tests=error`. Accepted M7.1 inventories: desktop 74/67, core-only 60/61 (normal/sanitized). No operational detection or GUI changes.
+
+### M7.2 rule schema
+
+See [M7.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Schema-M72). Run `ctest --preset linux-release -R '^knetsentry_(rule_schema_contract|detection_contract)$' --verbose --no-tests=error`. Accepted M7.2 inventories: desktop 75/68, core-only 61/62 (normal/sanitized). No operational or GUI changes.
+
+### M7.3 authentication patterns
+
+See [M7.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Patterns-M73). Run `ctest --preset linux-release -R '^knetsentry_authentication_patterns_contract$' --verbose --no-tests=error`. Accepted inventories: desktop 76/69, core-only 62/63 (normal/sanitized). Offline synthetic snapshots only.
+
+### M7.4 system integrity
+
+See [M7.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Integrity-M74). Run `ctest --preset linux-release -R '^knetsentry_system_integrity_contract$' --verbose --no-tests=error`. Target inventories: desktop 77/70, core-only 63/64 (normal/sanitized). Stored Audit record types only; remaining #63 scope stays open.
+
+### M7.5 rule scheduling
+
+See [M7.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Scheduling-M75). Run `ctest --preset linux-release -R '^knetsentry_scheduler_contract$' --verbose --no-tests=error` as an ordinary user. Fixtures create private temporary directories and synthetic SQLite evidence; no production state initialization is required. Target inventories: desktop 78/71, core-only 64/65 (normal/sanitized). Keep #63 and #64 remaining scope open.
+
+### M7.6 alert lifecycle
+
+See [M7.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Lifecycle-M76). Run `ctest --preset linux-release -R '^knetsentry_alerts_contract$' --verbose --no-tests=error` as an ordinary user. Synthetic SQLite fixtures and private state only. Target inventories: desktop 79/72, core-only 65/66 (normal/sanitized).
+
+### M7.7 alert interface
+
+See [M7.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Interface-M77). Run `ctest --preset linux-release -R 'knetsentry_(gui_)?alert_interface_' --verbose --no-tests=error` for actual manager and rendered desktop tests. Use only disposable fixture state. Target inventories: desktop 82/74, core-only 67/68.
+
+### M7.8 deterministic rule and alert regressions
+
+See [M7.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Recovery-M78). Run `ctest --preset linux-release -R '^knetsentry_detection_recovery_contract$' --verbose --no-tests=error`. Target inventories: desktop 83/75, core-only 68/69. No runtime or GUI changes.
+
+### M7.9 technique mappings
+
+See [M7.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Technique-Mappings-M79). Run `ctest --preset linux-release -R '^knetsentry_(technique_mappings|detection_recovery)_contract$' --verbose --no-tests=error`. Target inventories: desktop 84/76, core-only 69/70. Metadata only; no live intelligence synchronization.

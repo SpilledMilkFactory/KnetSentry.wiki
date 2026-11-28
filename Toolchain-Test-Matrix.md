@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); issues #40/#46/#50/#51 remaining capabilities open; Ubuntu 26.04 AMD64.
+**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); M7.1 detection accepted; M7.2 rule schema accepted; M7.3 authentication patterns accepted; M7.4 Audit detection foundation accepted (#63 remains open); M7.5 scheduling foundation accepted (#64 remains open); M7.6 alert ledger accepted (#65 remains open); M7.7 alert interface foundation accepted (#66 remains open); M7.8 regression accepted; M7.9 mapping qualification pending (#68); issues #40/#46/#50/#51/#148 remaining capabilities open; Ubuntu 26.04 AMD64.
 Seven mandatory build/test presets and nine hosted CI checks are active. Current
-CTest inventories are 73 Release/Debug/Clazy/analysis, 66 full ASan/UBSan,
-59 core-only and 60 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+CTest inventories are 84 Release/Debug/Clazy/analysis, 76 full ASan/UBSan,
+69 core-only and 70 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -420,3 +420,39 @@ The [M6.9 regressions](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Sto
 ### M6.10 split storage
 
 The [M6.10 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) adds one mandatory native test across all seven presets. Target inventories: 477 CTest executions, 62 structural verifiers and 137 consolidated gates with explicit private mount fixture. Actual mount and distinct-volume tests passed on the maintainer host; production integration remains separate.
+
+### M7.1 deterministic detection
+
+The [M7.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Engine-M71) adds a native test in all seven configurations. Target inventory: 484 configured CTests, 63 structural verifiers, 139 consolidated gates with all previous privileged fixtures requested.
+
+### M7.2 rule schema
+
+The [M7.2 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Schema-M72) adds a native test in all seven presets. Target inventory: 491 configured CTests, 64 structural verifiers, 141 consolidated gates with all previous privileged fixtures requested. Existing M7.1 detection behavior and compiler enforcement remain mandatory.
+
+### M7.3 authentication patterns
+
+The [M7.3 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Authentication-Patterns-M73) adds one mandatory native regression in all seven presets: 498 configured CTests, 65 structural verifiers and 143 consolidated gates with existing privileged fixtures. Target qualification passed.
+
+### M7.4 system integrity
+
+The [M7.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Integrity-M74) adds one native test across all seven presets: 505 configured CTests, 66 structural verifiers and 145 consolidated gates with existing privileged fixtures. SQLite and split-store projection regressions are extended. Target qualification passed.
+
+### M7.5 scheduler
+
+The [M7.5 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Rule-Scheduling-M75) adds one mandatory native regression in all seven presets: 512 configured CTests, 67 structural verifiers and 147 consolidated gates with all privileged fixtures requested. Actual SQLite restart, bounded scheduling, replay, acknowledgement and state security are exercised. Target qualification passed.
+
+### M7.6 alerts
+
+The [M7.6 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Lifecycle-M76) adds one mandatory native regression in all seven presets: 519 configured CTests, 68 structural verifiers and 149 consolidated gates with all privileged fixtures requested. Target qualification passed.
+
+### M7.7 alerts interface
+
+The [M7.7 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Interface-M77) adds two core tests and one non-sanitized desktop test. Accepted: 537 configured CTests, 69 structural verifiers, 151 consolidated gates with privileged fixtures. Target qualification passed.
+
+### M7.8 composed detection and alert regression
+
+The [M7.8 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Recovery-M78) adds one mandatory native regression across all seven presets. Target: 544 configured CTests, 70 structural verifiers and 153 consolidated gates with privileged fixtures. Existing M7.1–M7.7 tests remain mandatory.
+
+### M7.9 technique mappings
+
+The [M7.9 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Technique-Mappings-M79) adds one mandatory native test per preset and extends M7.8 composed coverage. Target: 551 configured CTests, 71 structural verifiers and 155 consolidated gates.

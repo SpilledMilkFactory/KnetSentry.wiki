@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Project status
 
-**Accepted baseline: M6.10 — Independently approved split-storage foundation.**
+**Accepted baseline: M7.8 — deterministic rule and alert regressions. M7.9 follow-up implementation awaits maintainer qualification.**
 Milestones 0–3 are complete. M4.7's implemented read-only scope is qualified and
 merged; issue #40's remaining operational GUI capabilities remain outstanding.
 M4.8 and M5.1–M5.8 are merged (M5.5 offline foundation only). M5.9 local aggregate agent status in Dashboard and Assets is qualified and merged. Multi-endpoint authenticated status integration remains outstanding (#50).
@@ -16,14 +16,15 @@ Issue #46 operational network/manager integration remains outstanding.
 M6.1 bounded offline authenticated event ingestion is qualified and merged; operational and generic envelope integration (#51) remain outstanding.
 M6.2 typed OCSF-aligned normalization of the KSTD subset is qualified and merged.
 M6.3–M6.8 storage, integrity, search, quotas, explicit cleanup and opt-in manager-mediated stored event exploration foundations are qualified and merged. M6.9 composed failure-recovery regressions are qualified and merged. M6.10 independently approved split-storage foundation is qualified and merged, including actual mount replacement and distinct local filesystem tests. Persistent cross-boot approval and operational integration remain outstanding (#148).
+M7.1 bounded offline deterministic rule evaluation is qualified and merged. M7.2 versioned rule schema and validation are qualified and merged. M7.3 bounded offline authentication-pattern detection is qualified and merged. M7.4 offline Audit record-type detection foundation is qualified and merged; remaining #63 scope open. M7.5 caller-driven persistent scheduling foundation is qualified and merged; remaining #64 scope open. M7.6 persistent alert lifecycle foundation is qualified and merged; remaining #65 scope open. M7.7 opt-in same-user stored alert interface, exact linked evidence inspection and explicitly authorized acknowledgement are qualified and merged; remaining #66 scope open. M7.8 composed offline detection and alert regressions are qualified and merged. M7.9 adds versioned context-only technique mappings; target qualification pending (#68). No operational detection or response authority is enabled.
 This is an unreleased development baseline, not a v1.0.0 security qualification.
 
 ## Available today
 
 | Area | Implemented behavior |
 | --- | --- |
-| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health, read-only Settings scope and Assets enrollment roster; explicit local agent status in Dashboard/Assets; bounded stored event exploration through an explicitly selected foreground manager |
-| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`, `AGENTS`, opt-in audited `EVENTS`), bounded health and protected audit logging |
+| Desktop | Seven Qt 6/Kirigami sections; global health indicator and heartbeat; owned-manager Play/Stop and cleanup; Dashboard health, read-only Settings scope and Assets enrollment roster; explicit local agent status in Dashboard/Assets; bounded stored event exploration through an explicitly selected foreground manager; opt-in stored alert inspection and acknowledgement |
+| Manager | Non-root lifecycle, strict lifecycle-only v1 configuration, opt-in same-UID/GID authenticated Unix IPC (`STATUS`, `HEALTH`, `AGENTS`, opt-in audited `EVENTS` and development `ALERTS`), bounded health and protected audit logging |
 | Deployment | Explicit development systemd deployment under a dedicated non-login identity with confinement; ordinary desktop IPC remains separate |
 | Network security | Default-deny preflight, strict IPv4/IPv6 prefixes and interface binding, Linux effective/FIB route checks, sticky authorization invalidation, optional dedicated-UID deny-all nftables profile |
 | Agent protocol | KSAP 1.0 bounded HELLO/HEARTBEAT codec and separate KSTD 1.0 bounded offline telemetry/ACK exchange; no operational transport |
@@ -36,6 +37,7 @@ This is an unreleased development baseline, not a v1.0.0 security qualification.
 | Event storage | Database-independent storage interface, volatile reference and transactional SQLite development backend with record integrity commitments and typed bounded search; opt-in read-only inspection of existing development stores; no operational persistence or ACK integration |
 | Telemetry delivery | Explicit protected FIFO outbox, durable bounded inbox and authenticated receipt/retry contract (offline); no running manager receiver |
 | Agent health | Offline TLS-backed KSAP reporting, current enrollment rechecks, bounded health snapshots and reconnect scheduling; no deployed agent |
+| Alerts | Offline single-scope durable alert ledger, evidence references, acknowledgement, resolution and bounded notes; no operational alert service |
 | Verification | Mandatory compiled regressions, static analysis, sanitizer configurations, strict QML diagnostics, isolated dual-stack kernel firewall and topology fixtures |
 
 The policy engine does not grant operational transport authority. The manager
@@ -46,6 +48,22 @@ rules. Monitoring is unavailable, and no operational remote telemetry transport,
 incident workflow, public feed client or AI inference is operational.
 
 ## Accepted verification snapshot
+
+M7.7 maintainer acceptance (2026-11-27 UTC, applied working tree based on `804035d`): 151 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 537 configured CTests, 69 structural verifiers, focused Release and analysis alert/Explorer 6/6 and composed group 15/15, 150 repeated Release and 75 repeated sanitized executions, clean Release/analysis/Clazy diagnostic inspection, installed manager equality, original evidence database unchanged across acknowledgement and restart, and nine hosted checks (`cc46b58`). Manual GUI review and merge were reported successful. Remaining #66 scope stays open.
+
+M7.8 maintainer acceptance (2026-11-28 UTC, corrected working tree based on `57de6bb`): 153 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 544 configured CTests, 70 structural verifiers, 160 repeated Release and 80 repeated sanitized executions, seven focused native analysis contracts, five repeated focused sanitized executions, six GUI/IPC regression contracts and installed manager equality. Follow-up fixture alignment qualified; nine hosted checks (`dafa816`), manual GUI review and merge reported successful.
+
+M7.6 maintainer acceptance (2026-11-27 UTC, applied working tree based on `8449e77`): 149 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 519 configured CTests, focused Release and analysis 13/13, installed manager equality, nine hosted checks (`804035d`), reported GUI verification and merge. Remaining #65 scope open.
+
+M7.5 maintainer acceptance (2026-11-27 UTC, applied working tree based on `02fca55`) recorded 147 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 512 configured CTests, 67 structural verifiers, 100 repeated Release and 50 repeated sanitized executions, focused analysis 10/10, installed manager equality and nine green hosted checks (`8449e77`). Manual GUI review and merge were reported successful. Remaining #64 scope stays open.
+
+M7.4 maintainer acceptance (2026-11-27 UTC, `02fca555ab2f3e7df7c331775891303b0969b263`) recorded 145 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 505 configured CTests, 66 structural verifiers, 90 repeated Release and 45 repeated sanitized executions, six persistent storage/Explorer regressions, clean Release/analysis diagnostic inspection, GUI independence, installed manager equality and nine green hosted checks. The initial installed binary mismatch was resolved by the documented binary-only refresh, with no source correction. Manual GUI review and merge were reported successful. Remaining #63 scope stays open.
+
+M7.3 maintainer acceptance (2026-11-27 UTC, applied working tree based on `d780fd7`) recorded 143 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 498 configured CTests, 65 structural verifiers, 80 repeated Release and 40 repeated sanitized executions, clean Release/analysis diagnostic inspection, installed manager equality, GUI independence, and nine green hosted checks (`45b01f7`). Manual GUI review and merge were reported successful.
+
+M7.2 maintainer acceptance (2026-11-27 UTC, applied working tree based on `a71d775`) recorded 141 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 491 configured CTests, 64 structural verifiers, 70 repeated Release and 35 repeated sanitized executions, clean Release/analysis diagnostic inspection, installed manager equality, GUI independence, and nine green hosted checks (`d780fd7`). Manual GUI review and merge were reported successful.
+
+M7.1 maintainer acceptance (2026-11-27 UTC, applied working tree based on `bd03c2c` with the two corrective files modified) recorded 139 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 484 configured CTest executions, 63 structural verifiers, 60 repeated Release and 30 repeated sanitized executions, clean Release/analysis-build diagnostics, GUI independence, installed manager equality, actual private mount regression and nine green hosted checks (`a71d775`). Manual GUI regression and merge were reported successful.
 
 M6.10 maintainer acceptance (2026-11-27 UTC, applied working tree based on `5518bef`) recorded 137 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED, all 477 configured CTest executions, 62 structural verifiers, 140 repeated Release and 70 repeated sanitized executions, zero warning/error diagnostics in the analysis build section and nine green hosted checks (`148a5d9`). Actual private bind mount detachment/replacement and independent local filesystem persistence/restart passed. Synthetic raw and index files had mode 0600. Manual GUI regression and merge were reported successful. Cross-boot UUID authorization and operational integration remain outstanding (#148).
 
@@ -293,7 +311,7 @@ and [evidence guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Verif
 | M2 — manager, IPC, audit, health, systemd and desktop lifecycle | Complete |
 | M3 — LAN scope policy, firewall, isolated tests and GUI inspection | Complete through M3.8 |
 | M4 — identity, PKI and secure agent enrollment | M4.8 accepted; issue #40 remaining capabilities open |
-| M5–M7 — functional SIEM foundations | M6.10 split-storage foundation accepted; persistent volume approval and operational integration outstanding |
+| M5–M7 — functional SIEM foundations | M7.8 regression accepted; M7.9 mapping qualification pending; #63/#64/#65/#66 remaining scope open; persistent volume approval and operational integration outstanding |
 | M8–M12 — advanced security operations | Planned |
 | M13–M15 — qualification, packaging and v1.0.0 | Planned |
 | M16 — possible KDE community adoption | Post-v1.0 aspiration |
