@@ -8,9 +8,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Release Objectives and Acceptance Strategy
 
-**Status:** Release criteria remain prospective. The accepted development baseline
-is M7.8; M7.9 qualification remains pending. See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status)
-for the authoritative acceptance record and outstanding operational scope. Release success requires
+**Status:** Release criteria remain prospective; development is accepted through
+M7.9 (implemented foundations; operational requirements remain open). See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
 implementation and repeatable evidence against the intended artifacts.
 
 ## 1. Release target

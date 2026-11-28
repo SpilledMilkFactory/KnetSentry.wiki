@@ -92,6 +92,7 @@ qualification targets, not measured results.
 - [M7.7 — Alerts interface](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Alert-Interface-M77)
 - [M7.8 — Deterministic rule and alert regressions](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Detection-Recovery-M78)
 - [M7.9 — MITRE ATT&CK® technique mappings](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Technique-Mappings-M79)
+- [M8.1 — Comprehensive SOC dashboard foundation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Soc-Dashboard-M81)
 - [Benchmark Methodology and Acceptance Plan](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Plan)
 - [Benchmark Evidence Template](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Benchmark-Result-Template)
 - [M1.1 — Build and Source Architecture](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation)
