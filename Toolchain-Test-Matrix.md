@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); M7.1 detection accepted; M7.2 rule schema accepted; M7.3 authentication patterns accepted; M7.4 Audit detection foundation accepted (#63 remains open); M7.5 scheduling foundation accepted (#64 remains open); M7.6 alert ledger accepted (#65 remains open); M7.7 alert interface foundation accepted (#66 remains open); M7.8 regression accepted; M7.9 mapping accepted (#68); M8.1 dashboard foundation qualification pending (#69); issues #40/#46/#50/#51/#148 remaining capabilities open; Ubuntu 26.04 AMD64.
+**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); M7.1 detection accepted; M7.2 rule schema accepted; M7.3 authentication patterns accepted; M7.4 Audit detection foundation accepted (#63 remains open); M7.5 scheduling foundation accepted (#64 remains open); M7.6 alert ledger accepted (#65 remains open); M7.7 alert interface foundation accepted (#66 remains open); M7.8 regression accepted; M7.9 mapping accepted (#68); M8.1 dashboard foundation accepted (#69 remaining scope); M8.2 visualizations accepted (#70 remaining scope); M8.3 workspace accepted (#71 remaining scope); M8.4 timeline accepted (#72 remaining scope); M8.5 motion and feedback accepted (#73 remaining scope); M8.6 search and filtering accepted (#74 remaining scope); M8.7 keyboard accessibility accepted (#75 remaining scope); M8.8 notification foundation accepted (#76 remaining scope); M8.9 bounded GUI performance accepted (#77 production scope open); M8.10 storage preview candidate (#149); issues #40/#46/#50/#51/#148 remaining capabilities open; Ubuntu 26.04 AMD64.
 Seven mandatory build/test presets and nine hosted CI checks are active. Current
-CTest inventories are 86 Release/Debug/Clazy/analysis, 77 full ASan/UBSan,
-70 core-only and 71 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+CTest inventories are 91 Release/Debug/Clazy/analysis, 79 full ASan/UBSan,
+72 core-only and 73 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -459,4 +459,83 @@ The [M7.9 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Techni
 
 ### M8.1 SOC dashboard
 
-The [M8.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Soc-Dashboard-M81) adds one native regression in all seven presets and one rendered GUI integration in the four non-sanitized desktop presets. Target: 562 configured CTests, 72 structural verifiers and 157 consolidated gates. Target qualification pending.
+The [M8.1 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Soc-Dashboard-M81) adds one native regression in all seven presets and one rendered GUI integration in the four non-sanitized desktop presets. Accepted: 562 configured CTests, 72 structural verifiers and 157 consolidated gates.
+
+### M8.2 interactive stored visualizations
+
+The [M8.2 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Security-Visualizations-M82) extends the existing dashboard native and rendered regressions without changing the configured CTest inventory. Accepted: 562 configured CTests, 73 structural verifiers and 158 consolidated gates. Full operational workload qualification remains outstanding.
+
+### M8.3 configurable workspace
+
+The [M8.3 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Workspace-M83) adds a native contract across all seven presets and a separate-process desktop regression in the four non-sanitized desktop presets. Accepted: 573 configured CTests, 74 structural verifiers and 159 consolidated gates.
+
+### M8.4 investigation timeline
+
+The [M8.4 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Investigation-Timeline-M84) adds a native test across seven presets and a rendered regression in four non-sanitized desktop presets. Accepted: 584 configured CTests, 75 structural verifiers and 160 consolidated gates.
+
+### M8.5 application animations and feedback
+
+The [M8.5 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Visual-Feedback-M85) extends the existing visual-system
+and rendered Dashboard tests without adding configured CTest registrations.
+Accepted: 584 configured CTests, 76 structural verifiers and 161 consolidated
+gates. Target-host qualification passed.
+
+### M8.6 advanced search and filtering
+
+The [M8.6 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Search-Filtering-M86) extends the existing rendered
+Events and Alerts integrations, retaining the native IPC tests. Target: 584
+configured CTests, 77 structural verifiers, 162 consolidated gates. All four
+non-sanitized desktop configurations execute the extended rendered tests.
+Target-host qualification pending.
+
+### M8.7 keyboard navigation and accessibility
+
+The [M8.7 contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Accessibility-M87) strengthens existing visual-system,
+Events, Alerts and Investigation rendered tests. Configured CTest inventories
+are unchanged. Actual Qt key events exercise list navigation and inspection;
+manual keyboard-only use and platform assistive-technology review remain
+separate. The local-only consolidated runner additionally checks exact suite
+counts, repeated regressions, compiler diagnostics, native GUI independence
+and installed manager equality without requiring repeated terminal commands.
+
+M8.7 final qualification: 177 consolidated gates and all 584 configured CTests
+passed; manual keyboard review and hosted checks reported. The reported
+light-theme record contrast defect is tracked in M8.8.
+
+### M8.8 notifications and alert presentation
+
+See [M8.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Notifications-M88). Existing rendered evidence regressions exercise
+paired row colors, generic bounded history, default denial and authorization
+audit counts. The full local runner expects 178 gates with graphical review,
+79 structural verifiers and the unchanged 584 configured CTests. Actual light
+and dark appearance and optional desktop attention remain manual checks.
+
+### M8.9 GUI performance and interaction regressions
+
+The [M8.9 development contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Gui-Performance-M89) adds a mandatory
+non-sanitized desktop CTest using the full 128-record development store. Each
+of two isolated desktop launches (device pixel ratios 1.0 and 1.5) executes 24
+explicit bounded page exchanges, 37 local navigation and 12 filter initiation
+samples, 100 selection updates, actual render-completion samples and peak RSS.
+All 60 earlier repeated rendered executions and persistence tests are retained.
+Four configured suites increase from 90 to 91 tests; total 588. The full local
+runner additionally repeats the performance scenario three times on Release.
+Full production W-05 and hardware/compositor qualification remain outstanding.
+
+### M8.10 storage preview
+
+The [storage GUI contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Gui-M810) adds one native desktop-only
+CTest in five desktop presets and one rendered integration in four non-sanitized
+desktop presets. Expected 93/93/80/93/93/72/73 configured tests (597 total);
+81 structural verifiers and 182 consolidated gates with visual review. The
+three additional rendered repetitions do not replace earlier M8.9 performance
+or M6.10 native split-storage and mount qualification.
+
+The second follow-up adds native name/magic pairs for the additional mounted
+filesystem classes, mismatch and original writer-policy denial tests, and
+synthetic removable, network, automount and ambiguous mount-selection cases.
+The rendered fixture checks the worker-reported filesystem identity against
+mount metadata or requires explicit refusal. No new CTest or acceptance gate
+is added. Per-driver positive interoperability on real additional volumes and
+shares, and all operational writer qualifications for those classes, remain
+outstanding.

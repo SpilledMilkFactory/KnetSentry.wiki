@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **86 CTest tests**, including
+The Release desktop suite currently contains **93 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -93,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **77 CTests**, including the
+The full sanitizer suite currently contains **80 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **70 CTests**) and `linux-sanitize-core-only` for **71**.
+C++ test (currently **72 CTests**) and `linux-sanitize-core-only` for **73**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -506,3 +506,109 @@ See [M7.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Technique-Mappi
 ### M8.1 SOC dashboard
 
 See [M8.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Soc-Dashboard-M81). Run `ctest --preset linux-release -R '^knetsentry_(dashboard_summary_contract|gui_dashboard_runtime)$' --verbose --no-tests=error`. Target inventories: desktop 86/77, core-only 70/71. Use disposable synthetic fixtures only; no new installed-manager authority or configuration.
+
+### M8.2 interactive stored visualizations
+
+See [M8.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Security-Visualizations-M82). Run `ctest --preset linux-release -R '^knetsentry_(dashboard_summary_contract|gui_dashboard_runtime)$' --verbose --no-tests=error`, and `python3 -B scripts/verify_m82_visualizations.py`. Existing inventories remain unchanged; inspect histogram, receiver-age bars and alert severity filters using the private synthetic fixture. No additional evidence query or deployment privilege is introduced.
+
+### M8.3 configurable workspace
+
+See [M8.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Workspace-M83). Run `ctest --preset linux-release -R '^knetsentry_(workspace_preferences_contract|gui_workspace_runtime)$' --verbose --no-tests=error`. Target inventories: desktop 88/78, core-only 71/72. Verify the default 1920 × 1080 logical-pixel windowed startup size (subject to window-manager constraints). Test workspace saves with an isolated configuration root; never publish user preferences or operational evidence.
+
+### M8.4 investigation timeline
+
+See [M8.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Investigation-Timeline-M84). Run `ctest --preset linux-release -R '^knetsentry_(investigation_timeline_contract|gui_investigation_runtime)$' --verbose --no-tests=error`. Target inventories: desktop 90/79, core-only 72/73. Verify explicit related-record navigation and revision-bound evidence inspection with the disposable M7.7 fixture only.
+
+### M8.5 application animations and feedback
+
+See [M8.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Visual-Feedback-M85). Run `ctest --preset linux-release -R
+'^knetsentry_(visual_system|gui_dashboard_runtime)$' --verbose --no-tests=error`
+(one command). Test motion opt-in, reduced-motion cancellation, actual request
+feedback and denial with the existing disposable fixture; verify KDE's instant
+animation setting prevents the new effects. Inventories remain 90/79 desktop,
+72/73 core-only. No new evidence access or persistent preference is introduced.
+
+### M8.6 advanced search and filtering
+
+See [M8.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Search-Filtering-M86). Run `ctest --preset linux-release -R
+'^knetsentry_gui_(event_explorer|alert_interface)_runtime$' --verbose --no-tests=error`
+(one command). Verify presets, one saved categorical view per interface, explicit
+submission, cross-view clearing and exact authorization counts. Test only with
+disposable synthetic fixtures. Desktop inventories remain 90/79, core-only 72/73.
+
+### M8.7 keyboard navigation and accessibility
+
+See [M8.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Accessibility-M87). Existing rendered visual, Events, Alerts and
+Investigation tests qualify text magnification, focus targets and keyboard
+record inspection. Use the maintained untracked local acceptance runner when
+available; `--full` explicitly requests all customary privileged fixtures,
+and optional `--gui-review` launches a disposable read-only visual fixture
+after successful automated qualification. Only the human visual verdict and
+hosted CI remain separate. Never run the desktop or the entire runner as root.
+
+The M8.7 follow-up runner checks strict QML lint immediately after the Release
+build and stops on lint failure rather than running the remaining lengthy
+regressions or privileged fixtures. The successful full-run inventory is
+unchanged.
+
+The second M8.7 follow-up also checks installed systemd unit readiness before
+any builds or administrator authentication when `--full` or `--systemd` is
+requested. An unsuitable unit produces a property-specific failure and stops
+qualification early; see [M2.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Systemd-Service-M27) for the approved host
+preconditions. The runner does not modify existing service state to satisfy this
+check. The mandatory live verifier repeats the preflight and retains all
+confinement checks. The expected full gate count increases by one.
+
+### M8.8 notifications and alert presentation
+
+See [M8.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Notifications-M88). Use the maintained local-only runner with
+`--full --gui-review` for all automated checks and the disposable graphical
+review. Notification history and window attention must start disabled; opt
+in, inspect only generic request notices and clear/disable them. Confirm the
+current-page alert indicator is not a global total. Inspect unselected and
+focused rows under the system's light and dark appearances. The fixture keeps
+a private writable XDG configuration and adds the ordinary user configuration
+to fallback lookup for theme discovery without copying private files. Never
+force a theme or modify the host configuration automatically.
+
+The M8.8 follow-up runs the existing 60-execution repeated rendered group
+immediately after the Release suite, before the remaining build configurations.
+A failure finalizes the report early. Notification self-test failures include
+fixed stage tokens and the subprocess exit status; no captured evidence or raw
+subprocess diagnostics are printed. The normal successful gate inventory is
+unchanged.
+
+### M8.9 GUI performance and interaction regressions
+
+See [M8.9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Gui-Performance-M89). The maintained `--full --gui-review` local
+runner retains the previous 60 rendered repetitions, runs the new capacity
+scenario three additional times on Release, and captures its aggregate metrics.
+Do not run the individual benchmark manually or copy terminal output; return
+`local_acceptance_results.log`. Expected full gate count: 180 with graphical
+review (179 without). Only inspect actual visual smoothness, resizing, text
+scaling, focus, themes and workspace presentation manually. Existing early
+systemd and strict QML gates, all security checks and hosted CI remain required.
+
+Following the initial M8.9 compiler-shadowing failure, the local runner also
+finalizes an unsuccessful report immediately after a failed Analysis or
+Release configuration, build or CTest prerequisite. Remaining presets and
+privileged fixtures are not executed on that path. All seven configurations
+and existing checks remain mandatory for successful full qualification.
+
+### M8.10 storage preview
+
+See [M8.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Storage-Gui-M810). Use the maintained local-only
+`run_local_acceptance.sh --full --gui-review` workflow. Expected successful
+full inventory: 597 configured CTests, 81 source verifiers, 182 gates with
+visual review (181 without). The new rendered storage fixture repeats three
+times early, after the M8.9 performance gate. The follow-up requires the
+sequential worker completion and cancellation recovery marker and reports
+fixed stage/outcome codes for failures without disclosing paths. The second
+follow-up fixes the index button test identifier and requires the filesystem-
+identified preview or explicit refusal marker. Native tests check expanded
+preview eligibility without changing the writer policy. No new host mounts
+or network shares are created. Actual additional-filesystem interoperability
+requires separate representative media/share qualification. Only visual
+inspection of the
+Settings storage browser and unsubmitted administrator-review draft is manual.
+Do not modify real evidence or installed manager configuration.
