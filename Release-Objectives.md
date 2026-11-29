@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # KnetSentry — Release Objectives and Acceptance Strategy
 
 **Status:** Release criteria remain prospective; development is accepted through
-M8.9 (implemented foundations; operational requirements remain open). See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
+M9.7 (offline network activity detection foundation; operational requirements remain open). See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
 implementation and repeatable evidence against the intended artifacts.
 
 ## 1. Release target

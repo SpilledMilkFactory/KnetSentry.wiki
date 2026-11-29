@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **93 CTest tests**, including
+The Release desktop suite currently contains **101 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -93,7 +93,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **80 CTests**, including the
+The full sanitizer suite currently contains **87 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +101,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **72 CTests**) and `linux-sanitize-core-only` for **73**.
+C++ test (currently **79 CTests**) and `linux-sanitize-core-only` for **80**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -612,3 +612,115 @@ requires separate representative media/share qualification. Only visual
 inspection of the
 Settings storage browser and unsubmitted administrator-review draft is manual.
 Do not modify real evidence or installed manager configuration.
+
+### UX1 inter-milestone presentation refinement
+
+See [UX1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux1). Run the maintained untracked acceptance
+runner with `--full --gui-review`; no separate terminal tests are needed.
+The expected full gate count remains 182, with 597 configured CTests and 81
+source verifiers. Inspect the synthetic Dashboard, section shortcuts, record
+inspectors, light/dark palette, compact/enlarged layouts and storage draft.
+The visual fixture contains medium alerts only; no live security coverage or
+high/critical alert is simulated by the application. Review actual performance
+metrics against the existing M8.9 budgets, without relaxing thresholds.
+
+### UX2 tabbed Dashboard
+
+See [UX2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux2). Use the same maintained local-only runner
+with `--full --gui-review`. Inspect Overview, Health, Telemetry and Workspace
+tabs; refresh the synthetic summaries explicitly; compare exact chart totals,
+ring composition, local filters, workspace preferences and compact layouts.
+Tabs do not initiate requests. No separate automated commands are needed.
+
+### UX3 structured analyst workspaces
+
+See [UX3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux3). Run the updated untracked acceptance runner
+with `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Expect 183 passing gates (182 without graphical review), with all existing
+requirements preserved. The runner provides a terminal bell before administrator
+authentication checks; terminal sound and visual bell depend on local settings.
+Only visual/keyboard inspection remains manual.
+
+### UX4 dedicated SOC Wallboard
+
+See [UX4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux4). Use the same untracked runner and command
+with `--full --gui-review`. Expected successful-path inventory remains 183 gates
+(182 without graphical review). Review Dashboard → Wallboard at the normal
+window size, optional fullscreen, compact size and scaled text. No separate
+terminal-based tests are required. Evidence refresh is manual and expiry remains
+30 seconds from request; this is not a live monitoring display yet.
+
+### UX5 shared visual and interaction polish
+
+See [UX5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux5). Replace the local-only acceptance runner with
+the UX5 version and run `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+The optional disposable fixture supports the visual review; no separate manual
+commands are required for automated qualification.
+
+### M9.1 authenticated asset inventory
+
+Use the M9.1 local-only runner and `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+The registry implementation is linked into the installed development manager.
+If the freshly built binary differs, explicitly refresh the inactive development
+manager using the documented installation procedure (see [M2.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Systemd-Service-M27)),
+or opt in to the runner's `--refresh-installed-manager` switch. The latter only
+refreshes the existing development binary after qualification of the build and
+read-only safety checks; it does not install units, enable services or change state.
+See [M9.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Asset-Inventory-M91).
+
+### M9.2 asset identification and correlation
+
+Use the M9.2 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Expect 95 CTests in each non-sanitized desktop lane, 82 CTests in the desktop
+sanitizer lane, 74 core-only and 75 sanitized core-only.
+Require 611 configured CTests, 83 structural verifiers and 189 successful gates
+with visual review (188 without). The native inventory library remains detached
+from production applications; no installed manager refresh is expected. If a
+comparison fails, investigate rather than bypass it. See [M9.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Asset-Correlation-M92).
+
+### M9.3 endpoint connection telemetry
+
+Use the M9.3 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Expect 96 CTests in each non-sanitized desktop lane, 83 in the desktop
+sanitizer lane, 75 core-only and 76 sanitized core-only (618 total).
+Require 84 structural verifiers and 192 successful gates with graphical review
+(191 without). The new native test uses only local IPv4/IPv6 loopback sockets.
+See [M9.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Connection-Telemetry-M93); no operational collection is enabled.
+
+### M9.4 authorized network-device syslog ingestion
+
+Use the M9.4 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Require 625 configured CTests, 85 structural verifiers and 195 successful gates
+with graphical review (194 without). The new test uses only ephemeral loopback
+UDP sockets; no real router, port 514, firewall change or manager installation
+is needed. See [M9.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Syslog-Ingestion-M94). No production listener is enabled.
+
+### M9.5 passive network telemetry integration
+
+Use the M9.5 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Require 632 configured CTests, 86 structural verifiers and 198 successful gates
+with graphical review (197 without). The native test uses a synthetic broker
+and no capture or network privileges. See [M9.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Passive-Sensor-M95).
+
+### M9.6 asset relationship and network visualizations
+
+Use the updated M9.6 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Inspect Assets → Relationships in the disposable visual fixture. Registry
+identities are not monitored assets; enable the isolated demonstration explicitly.
+Check all three relationship types, keyboard navigation, compact layout, themes,
+scaling, and reset after leaving Assets. See [M9.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Relationships-M96).
+
+### M9.7 suspicious network activity detections
+
+Use the M9.7 local-only runner: `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full --gui-review`.
+Require 643 configured CTests, 88 structural verifiers and 203 successful gates
+with graphical review (202 without). The new native rule fixtures use synthetic
+metadata only; no live network traffic, capture privilege or GUI change is
+required. Existing optional graphical fixture remains available. See [M9.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Activity-M97).
+
+### M9.8 network telemetry and asset-correlation tests
+
+Run the updated local-only runner with `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full`.
+Target 650 configured CTests, 89 structural verifiers and 205 successful gates
+(206 with optional graphical review). All prior repetitions remain mandatory.
+No new manual GUI inspection is required. See [M9.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Intelligence-Tests-M98).

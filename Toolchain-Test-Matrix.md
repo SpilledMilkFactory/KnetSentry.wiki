@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # KnetSentry — Toolchain, Build Presets and Test Strategy
 
-**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); M7.1 detection accepted; M7.2 rule schema accepted; M7.3 authentication patterns accepted; M7.4 Audit detection foundation accepted (#63 remains open); M7.5 scheduling foundation accepted (#64 remains open); M7.6 alert ledger accepted (#65 remains open); M7.7 alert interface foundation accepted (#66 remains open); M7.8 regression accepted; M7.9 mapping accepted (#68); M8.1 dashboard foundation accepted (#69 remaining scope); M8.2 visualizations accepted (#70 remaining scope); M8.3 workspace accepted (#71 remaining scope); M8.4 timeline accepted (#72 remaining scope); M8.5 motion and feedback accepted (#73 remaining scope); M8.6 search and filtering accepted (#74 remaining scope); M8.7 keyboard accessibility accepted (#75 remaining scope); M8.8 notification foundation accepted (#76 remaining scope); M8.9 bounded GUI performance accepted (#77 production scope open); M8.10 storage preview candidate (#149); issues #40/#46/#50/#51/#148 remaining capabilities open; Ubuntu 26.04 AMD64.
+**State:** M6.10 split-storage foundation accepted (including actual mount and distinct-filesystem tests); M7.1 detection accepted; M7.2 rule schema accepted; M7.3 authentication patterns accepted; M7.4 Audit detection foundation accepted (#63 remains open); M7.5 scheduling foundation accepted (#64 remains open); M7.6 alert ledger accepted (#65 remains open); M7.7 alert interface foundation accepted (#66 remains open); M7.8 regression accepted; M7.9 mapping accepted (#68); M8.1 dashboard foundation accepted (#69 remaining scope); M8.2 visualizations accepted (#70 remaining scope); M8.3 workspace accepted (#71 remaining scope); M8.4 timeline accepted (#72 remaining scope); M8.5 motion and feedback accepted (#73 remaining scope); M8.6 search and filtering accepted (#74 remaining scope); M8.7 keyboard accessibility accepted (#75 remaining scope); M8.8 notification foundation accepted (#76 remaining scope); M8.9 bounded GUI performance accepted (#77 production scope open); M8.10 storage preview accepted (#149 remaining scope); issues #40/#46/#50/#51/#148 remaining capabilities open; Ubuntu 26.04 AMD64.
 Seven mandatory build/test presets and nine hosted CI checks are active. Current
-CTest inventories are 91 Release/Debug/Clazy/analysis, 79 full ASan/UBSan,
-72 core-only and 73 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
+CTest inventories are 95 Release/Debug/Clazy/analysis, 82 full ASan/UBSan,
+74 core-only and 75 sanitized core-only. See [project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status) for recorded
 acceptance and the [build guide](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Build-Foundation). Historical milestone
 sections below describe earlier inventories, not today's totals.
 
@@ -539,3 +539,161 @@ mount metadata or requires explicit refusal. No new CTest or acceptance gate
 is added. Per-driver positive interoperability on real additional volumes and
 shares, and all operational writer qualifications for those classes, remain
 outstanding.
+
+### UX1 presentation refinement (accepted)
+
+The existing visual-system integration adds persistent coverage, wide-navigation
+and compact fallback checks; the Dashboard integration adds the page-scoped
+high/critical count and unavailable/clearing assertions. Existing 597 configured
+CTest executions, 81 source verifiers, and 182 full local gates (181 without
+visual review) remain unchanged. Keep all prior timing and memory budgets.
+See [UX1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux1) for manual layout qualification.
+
+### UX2 tabbed Dashboard (accepted)
+
+Extend existing rendered visual, workspace, navigation, telemetry, health and
+Dashboard tests for mutually exclusive panels, workspace preference gating,
+exact distribution totals, local tab switching and unchanged request authority.
+The existing authorized/denied fixture checks evidence invariance and exactly
+one event and one alert authorization. All 597 configured CTests, 81 source
+verifiers remain required; no performance budget is relaxed.
+The UX2 follow-up requires rendered Health and Telemetry startup markers and
+Health tab reselection on return to Dashboard, with unchanged existing deadlines.
+The second UX2 follow-up replaces the JavaScript Canvas with a bounded native
+painted item and exercises its raster and scene lifecycle in existing sanitized
+navigation. The local runner qualifies the sanitizer lane early and adds five
+repeated navigation executions (183 full gates, 182 without visual review).
+No additional LSan suppression or CTest registration is introduced.
+See [UX2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux2).
+
+### UX3 structured analyst workspaces (accepted)
+
+Preserve the seven configured lanes, 597 CTests, 81 structural verifiers, five
+repeated sanitized navigation executions and 183 consolidated gates (182 without
+visual review). Existing event, alert and timeline integrations verify actual
+visible record text, selected/unselected palette contrast and keyboard inspection.
+Events and Alerts reconstruct the original row label from visible structured cells
+(or a single compact label). No new query, authority or timing budget is introduced.
+Manual review covers wide column alignment, compact fallback, framed inspectors,
+chronological markers, registry grouping and storage browse arrangement. The local
+runner rings a best-effort terminal bell before existing administrator checks;
+no sudo policy or credential lifetime is modified. See [UX3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux3).
+
+UX3 corrective follow-up: the visible-cell traversal uses a named const Qt
+child list to avoid implicit-sharing detachment. Clazy is an early mandatory
+prerequisite after Analysis and sanitizer, before Release repetitions. No
+assertion, diagnostic, test registration or successful-path gate is removed.
+
+### UX4 dedicated SOC Wallboard (accepted)
+
+The existing rendered Dashboard test now requires Wallboard pending/denied
+states, exact active severity and unfiltered activity aggregates, filter
+independence and clearing on leaving Dashboard. Existing exact authorized query
+counts and read-only fixture invariance remain mandatory. The existing visual
+system test visits the fifth tab without issuing a request, checks wide/compact
+mode selection and checks the reusable attention component for unknown, zero
+and positive scalar input. Sanitized navigation includes Wallboard lifecycle.
+No CTest registration,
+performance budget, suppression or operational permission is changed. The local
+runner requires the new harness marker in the existing focused checks. See
+[UX4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux4) for the actual window and fullscreen visual review.
+
+UX4 corrective qualification retains all counts and existing limits. The
+rendered Dashboard test uses the bounded initial-tab readiness helper before
+refresh and again after leaving a populated Wallboard and clearing its
+snapshot. The harness requires the actual pending-state marker in both
+scenarios and reports bounded escaped child-process output on failure. The
+initial Analysis run passed 92/93 CTests; corrected runtime results remain
+pending. No production behavior or suppression is changed.
+
+### UX5 shared visual and interaction polish (accepted)
+
+Require `UX5 shared panel hierarchy and selected navigation: PASS` in the
+existing visual-system runtime and focused Analysis, Release and Clazy suites.
+Keep all seven build lanes, 597 configured CTests, 81 structural verifiers,
+183 successful-path local gates with graphical review, existing budgets and
+strict diagnostics. Inspect actual first-viewport density, theme contrast,
+keyboard focus and compact/scaled layout separately. See [UX5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux5).
+
+### M9.1 authenticated asset inventory (accepted)
+
+Require `knetsentry_asset_inventory_contract` in every configured CTest lane,
+including core-only and sanitizer lanes. Expected full inventories are 94 tests
+in Analysis, Clazy, Release and Debug, 81 in desktop sanitizer, 73 in core-only
+and 74 in sanitized core-only (604 executions). Require 82 source verifiers and
+five extra focused executions each in Release and sanitizer. Keep existing GUI,
+installed-manager equality, native independence and performance gates.
+The corrective candidate requires explicit directory reopen checks in both
+entry points and a mandatory invalid-descriptor completion marker in repeated
+native executions. Initial Analysis failed before CTest on two analyzer
+diagnostics; corrected target-host qualification passed all 186 gates and 604 CTests.
+See [M9.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Asset-Inventory-M91).
+
+### M9.2 asset identification and correlation (candidate)
+
+Require `knetsentry_asset_correlation_contract` in all seven lanes (611 configured
+CTest executions). Require 83 structural verifiers and five extra repeated
+correlation executions each in Release and sanitizer; both new runtime markers
+are mandatory. Target 189 local gates with visual review (188 without).
+No existing inventory, GUI, privilege or performance gate is removed.
+See [M9.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Asset-Correlation-M92).
+
+### M9.3 endpoint connection telemetry (accepted)
+
+Require `knetsentry_connection_telemetry_contract` in all seven lanes: 96 in
+each non-sanitized desktop lane, 83 desktop sanitizer, 75 core-only and 76
+sanitized core-only (618 configured executions). Require 84 source verifiers,
+five repeated Release and five repeated sanitized connection telemetry executions,
+both M9.3 completion markers and 192 consolidated gates with graphical review
+(191 without). The existing native independence gate includes the new executable.
+No test or compiler policy is relaxed. See [M9.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Connection-Telemetry-M93).
+
+### M9.4 authorized network-device syslog ingestion (accepted)
+
+Require `knetsentry_syslog_ingestion_contract` in all seven lanes: 97 in
+non-sanitized desktop lanes, 84 desktop sanitizer, 76 core-only and 77
+sanitized core-only (625 configured executions). Require 85 structural verifiers,
+five repeated Release and five repeated sanitized syslog executions with both
+M9.4 completion markers, and 195 consolidated gates with graphical review
+(194 without). Extend native independence to the new executable. Preserve all
+existing tests and compiler policies. See [M9.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Syslog-Ingestion-M94).
+
+### M9.5 passive network telemetry integration (accepted)
+
+Require `knetsentry_passive_sensor_contract` in all seven lanes: 98 in each
+non-sanitized desktop lane, 85 desktop sanitizer, 77 core-only and 78 sanitized
+core-only (632 configured executions). Require 86 structural verifiers, five
+additional Release and five sanitized executions with three M9.5 completion
+markers, and 198 consolidated gates with graphical review (197 without).
+Synthetic source boundary only; no live capture qualification. Preserve all
+existing tests and compiler policies. See [M9.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Passive-Sensor-M95).
+
+### M9.6 asset relationship and network visualizations (accepted)
+
+Require `knetsentry_gui_relationships_runtime` in four non-sanitized desktop
+lanes: 99 tests each; 85 desktop sanitizer, 77 core-only and 78 sanitized
+core-only (636 configured executions). Require 87 structural verifiers, five
+additional Release relationship fixture executions, and 200 consolidated gates
+with graphical review (199 without). Existing sanitizer coverage, warning
+policies and performance gates remain unchanged. The rendered fixture is
+synthetic and not operational graph qualification. See [M9.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Relationships-M96).
+
+### M9.7 suspicious network activity detections (accepted)
+
+Require `knetsentry_network_activity_contract` in all seven lanes: 100 tests
+in each non-sanitized desktop lane, 86 desktop sanitizer, 78 core-only and
+79 sanitized core-only (643 configured executions). Require 88 structural
+verifiers, five additional Release and five sanitized network detection runs
+with four completion markers, and 203 consolidated gates with graphical
+review (202 without). Extend native independence to the new executable.
+No new GUI, network acquisition or production alert publication is enabled.
+See [M9.7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Activity-M97).
+
+### M9.8 network intelligence regression qualification (candidate)
+
+Require `knetsentry_network_intelligence_contract` across all seven lanes:
+101 non-sanitized desktop, 87 desktop sanitizer, 79 core-only and 80 sanitized
+core-only (650 configured executions). Require 89 structural verifiers, five
+additional Release and five sanitized composed runs, and the extended M9.2
+and M9.6 completion markers in their existing repeated gates. Target 206
+consolidated gates with graphical review (205 without). See [M9.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Intelligence-Tests-M98).
