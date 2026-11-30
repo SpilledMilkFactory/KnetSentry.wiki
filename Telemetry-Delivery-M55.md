@@ -140,3 +140,7 @@ Invalid binding and destination substitution were rejected; the focused
 authenticated delivery regression passed. Manual GUI verification and merge
 were reported. Operational socket and manager receiver integration remain
 outstanding under issue #46.
+
+The historical offline delivery foundation is now composed into the opt-in
+foreground agent path in [LIVE6D.4.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Agent-Delivery-Live6D4-3). Default
+buffering remains offline; positive physical-network qualification is outstanding.

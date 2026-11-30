@@ -110,3 +110,12 @@ remaining operational work.
 Maintainer qualification (2026-11-29 UTC): 195 local gates, 625 configured
 CTest executions, 85 structural verifiers, nine hosted checks on `22cede8`,
 and reported manual review/merge. Remaining operational requirements are unchanged.
+
+The [LIVE6C device ingress owner](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Device-Ingress-Live6C) adds separately
+authorized socket ownership and rate limits around this unchanged receive
+adapter. Neither is activated by an installed service.
+
+The subsequent [LIVE6D.4.4 candidate](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Device-Live6D4-4)
+composes the native owner into an explicitly authorized foreground manager
+device-only lifecycle and separate typed ledger. The original native scope and
+unauthenticated UDP trust classification remain unchanged.

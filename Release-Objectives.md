@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # KnetSentry — Release Objectives and Acceptance Strategy
 
 **Status:** Release criteria remain prospective; development is accepted through
-M9.7 (offline network activity detection foundation; operational requirements remain open). See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
+LIVE5 (accepted local acquisition, passive sampling, consented aggregate evidence, deterministic local review and partial live presentation; M9.8 foundations accepted). LIVE6A is an accepted authenticated receipt integration foundation. LIVE6B.1 is an accepted connected TCP transport foundation. LIVE6B.2 outbound ownership is an accepted scoped increment; LIVE6C device ingress ownership is accepted (scoped); LIVE6D.1 background evidence execution is accepted; LIVE6D.2 bounded evidence rotation is accepted; LIVE6D.3 local review journal and acknowledgement is accepted; LIVE6D.4.1 explicit manager pending indexing is a candidate; manager ingress, executable integration and operational qualification remain required. See [current project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status). Release success requires
 implementation and repeatable evidence against the intended artifacts.
 
 ## 1. Release target
@@ -230,3 +230,42 @@ A strict versioned schema-v1 config reader, owner-only file gate, and
 fail-closed manager integration are implemented. They cannot activate any
 operational network or security-monitoring capability. See the
 [M2.2 configuration contract](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Manager-Configuration-M22).
+
+LIVE6D.4.1 indexing is accepted; [LIVE6D.4.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Ingress-Live6D4-2)
+is the scoped single-peer foreground ingress candidate, not deployed agent
+collection or complete LIVE6 qualification.
+
+### LIVE6D.4.3 explicit foreground agent delivery (scoped accepted)
+
+LIVE6D.4.2 is accepted. Require 104 structural verifiers, 682 configured CTests
+and 239 full automated gates (240 with optional GUI review). Run the private
+acceptance runner with `--full --refresh-installed-manager`; the shared journal
+library may change the qualified manager binary, and the existing guarded
+refresh only applies if it differs. The production outbound topology
+policy still rejects virtual links. The isolated fixture verifies actual agent
+refusal, not positive agent delivery. See [LIVE6D.4.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Agent-Delivery-Live6D4-3).
+
+### LIVE6D.4.4 explicit manager device ingress (maintainer-reported accepted)
+
+Device-only foreground manager mode, bounded unauthenticated UDP evidence and
+separate durable ledger. No automatic activation or authenticated device claim.
+Full acceptance uses `--full --refresh-installed-manager`: 682 configured CTests,
+105 structural verifiers and 241 expected gates. See
+[LIVE6D.4.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Device-Live6D4-4). Physical agent delivery remains open.
+
+### LIVE6D.4.5 explicit stored authentication detection (candidate)
+
+Require 106 structural verifiers, 682 configured CTests and 244 expected full
+automated gates (245 with optional GUI review). Use `--full --refresh-installed-manager`.
+The existing alert interface runtime now exercises actual manager-owned stored
+detection, partial coverage, exact replay, metadata exclusion and withdrawal.
+See [LIVE6D.4.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Detection-Live6D4-5). No deployed continuous
+remote detection or independent freshness watchdog is claimed.
+
+
+### LIVE6D.6 unified operational integration (candidate)
+
+See [LIVE6D.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Unified-Operation-Live6D6). Retain the inherited full
+qualification matrix, add composed runtime and isolated classified/device
+qualification, and use the explicit installed-manager refresh. Physical
+endpoint and endurance qualification remain separate mandatory closure evidence.

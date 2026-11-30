@@ -54,7 +54,7 @@ cmake --build --preset linux-release --parallel 2
 ctest --preset linux-release --output-on-failure
 ```
 
-The Release desktop suite currently contains **101 CTest tests**, including
+The Release desktop suite currently contains **106 CTest tests**, including
 real Qt Test, QML startup, navigation, diagnostics and binary-hardening checks.
 Do not claim qualification on a failing command or because CTest merely lists
 names. Run a version-independent command for the actual Qt Test subset:
@@ -76,8 +76,10 @@ whether they pass.
 
 Use the Kirigami drawer or `Ctrl+1` through `Ctrl+7` to visit Dashboard,
 Assets, Events, Detections, Alerts, Investigations, and Settings. Default status cards are unavailable; an explicitly attached local aggregate
-status stream may report local collector activity, not operational monitoring. No need for root,
-packet capture, live LAN devices, or an Internet connection at runtime.
+status stream may report local collector activity, not operational SIEM monitoring.
+The normal graphical launch starts the desktop-owned manager and offers session-only
+LIVE1 approval for a restricted local kernel observation view. No root, packet
+capture, remote agent, or Internet connection is needed.
 
 ## 4. Security regression and policy checks
 
@@ -93,7 +95,7 @@ reuse lint
 git diff --check
 ```
 
-The full sanitizer suite currently contains **87 CTests**, including the
+The full sanitizer suite currently contains **91 CTests**, including the
 first-party deliberate-leak negative control. Source-only verifiers are not
 proof of executable results; official REUSE lint is the licensing gate. The
 CI workflow additionally runs Debug, Clazy, clang-tidy, and separate QML lint.
@@ -101,7 +103,7 @@ See [test-suite foundation](https://github.com/SpilledMilkFactory/KnetSentry/wik
 [CI implementation](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ci-Implementation-M18).
 
 When working without Qt/KDE dependencies, use `linux-core-only` for a limited
-C++ test (currently **79 CTests**) and `linux-sanitize-core-only` for **80**.
+C++ test (currently **82 CTests**) and `linux-sanitize-core-only` for **83**.
 A core-only PASS **never** qualifies the desktop, network-monitoring, or
 release security requirements.
 
@@ -724,3 +726,161 @@ Run the updated local-only runner with `KNETSENTRY_BUILD_JOBS=8 bash run_local_a
 Target 650 configured CTests, 89 structural verifiers and 205 successful gates
 (206 with optional graphical review). All prior repetitions remain mandatory.
 No new manual GUI inspection is required. See [M9.8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Intelligence-Tests-M98).
+
+### LIVE1 local LAN observation (accepted)
+
+Install the updated local-only runner and use `KNETSENTRY_BUILD_JOBS=8 bash run_local_acceptance.sh --full`.
+The configured inventory is 661 CTests; 90 structural verifiers and 210 full
+local gates (211 including optional synthetic graphical review) are expected.
+The real local graphical review is separate: launch the ordinary desktop binary
+without arguments, select only the authorized private IPv4 LAN, approve the
+session, inspect actual observations and close the desktop. Do not publish real
+addresses or local network data. See [LIVE1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Lan-Integration-Live1).
+
+### LIVE2 passive acquisition (accepted)
+
+Require 668 configured CTests, 91 structural verifiers and 214 full local
+gates (215 with optional synthetic GUI review). The full runner exercises a
+disposable two-namespace packet fixture; no persistent privilege is installed.
+See [LIVE2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Packet-Acquisition-Live2) before provisioning the optional
+helper. Continue to launch the desktop without root.
+
+### LIVE3 local aggregate evidence (accepted)
+
+Expect 675 configured CTests, 92 structural verifiers and 217 full local
+gates (218 with optional synthetic GUI review). Repeat the native evidence
+contract five times each in Release and sanitizer lanes. Both existing isolated
+LIVE1/LIVE2 fixtures add actual aggregate persistence and reopen tests.
+See [LIVE3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Evidence-Admission-Live3) for separately consented storage
+and manual verification.
+
+### LIVE4 local deterministic review (accepted)
+
+Expect 682 configured CTests, 93 structural verifiers and 220 full local gates
+(221 with optional synthetic GUI review). Repeat the native detection contract
+five times each in Release and sanitizer lanes. The isolated LIVE1/LIVE2
+fixtures also evaluate actual newly admitted evidence. See
+[LIVE4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Detection-Live4) for rule semantics and manual verification.
+
+### LIVE5 partial live presentation (accepted)
+
+Retain 682 configured CTests, require 94 structural verifiers and 221 full
+local gates (222 with optional synthetic GUI review). Existing LIVE1 Release
+and sanitizer repeats now require numeric relationship projection coverage;
+the isolated LIVE1 fixture verifies projection of actual kernel data. The
+existing visual-system test exercises stored and local attention separation.
+See [LIVE5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Presentation-Live5) for manual qualification and limits.
+
+### LIVE6A authenticated receipt integration (accepted)
+
+Retain 682 configured CTests, require 95 structural verifiers and 224 full
+local gates (225 with optional synthetic GUI review). The existing M6.9
+`knetsentry_ingestion_recovery_contract` now also exercises the reusable
+SQLite receipt adapter with genuine TLS ciphertext and buffered delivery.
+The local runner repeats this contract five times in Release and five times
+under sanitizers, in addition to the existing qualification. No real LAN
+listener or network-device configuration is required. See
+[LIVE6A](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Endpoint-Receipt-Live6A) for boundaries and remaining work.
+
+### LIVE6B.1 connected TCP transport (accepted)
+
+Retain 682 configured CTests, 96 structural verifiers and 225 full local
+gates (226 with optional synthetic GUI review). The existing repeated M6.9 /
+LIVE6A receipt contract now also requires the LIVE6B.1 actual loopback TCP
+completion marker. No real LAN listener is installed. See
+[LIVE6B.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Endpoint-Tcp-Live6B1) for ownership and remaining scope.
+
+### LIVE6B.2 outbound connection owner (accepted scoped increment)
+
+Retain 682 configured CTests, require 97 structural verifiers and expect 226
+full local gates (227 with optional synthetic GUI review). The repeated receipt
+contract additionally requires the outbound policy, identity, scope and sticky
+denial marker. Positive physical LAN connection, separate manager ingress
+authorization, executable integration, global scheduling and operational index
+publication remain unqualified. See [LIVE6B.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Endpoint-Owner-Live6B2).
+
+### LIVE6C authorized device ingress owner (accepted scoped foundation)
+
+Retain 682 configured CTests, require 98 structural verifiers and expect 228
+full local gates (229 with optional synthetic GUI review). The existing repeated
+M9.4 syslog contract adds the LIVE6C policy/denial marker. Full qualification
+also requires actual two-namespace UDP ingress, rate limits and withdrawal via
+the isolated fixture. See [LIVE6C](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Device-Ingress-Live6C). No deployed
+listener, durable device store or authenticated manager ingress is claimed.
+
+### LIVE6D.1 bounded background local evidence (accepted)
+
+Retain 682 configured CTests; require 99 structural verifiers and 229 full
+automated gates (230 with optional visual fixture). The existing LIVE3
+Release and sanitizer repetitions additionally require the LIVE6D.1 marker.
+The existing isolated LIVE1 and LIVE2 fixtures include background append and
+reopen. See [LIVE6D.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Background-Evidence-Live6D1). Target-host
+qualification, active retention GUI review and nine hosted checks passed.
+
+### LIVE6D.2 bounded segmented evidence (accepted)
+
+Retain 682 configured CTests, require 100 structural verifiers and 230 full
+local gates (231 with optional visual fixture). Existing Release and sanitizer
+evidence repetitions additionally require the LIVE6D.2 marker. See
+[LIVE6D.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Evidence-Rotation-Live6D2). Preserve inherited fixtures;
+full target-host qualification and active retention review passed.
+
+### LIVE6D.3 durable local review journal (accepted)
+
+Retain 682 configured CTests, require 101 structural verifiers and 231 full
+local gates (232 with optional visual fixture). Existing Release and sanitizer
+evidence repetitions additionally require the LIVE6D.3 marker. See
+[LIVE6D.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Review-Journal-Live6D3). Preserve inherited fixtures;
+full target-host qualification passed; manual review/merge reported. Positive GUI acknowledgement opportunity not separately reported.
+
+### LIVE6D.4.1 manager-owned pending indexing (candidate)
+
+Retain 682 configured CTests and require 102 structural verifiers and 234 full
+local gates (235 with optional visual review). Require five repeated Release
+and five repeated sanitizer M6.8 manager runtime executions with the new
+LIVE6D.4.1 marker. See [LIVE6D.4.1](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Index-Live6D4-1).
+No ordinary GUI or installed service indexing activation; use disposable fixture
+stores. The manager executable changes, so run `--full --refresh-installed-manager`
+for the existing explicitly authorized development installation refresh.
+
+### LIVE6D.4.2 authenticated manager ingress (candidate)
+
+Require 103 structural verifiers, unchanged 682 configured CTests and 236 full
+local gates. Use the explicit installed-manager refresh option and require the
+new isolated manager ingress fixture and incomplete startup denial marker.
+See [LIVE6D.4.2](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Ingress-Live6D4-2).
+
+### LIVE6D.4.3 explicit foreground agent delivery (scoped accepted)
+
+LIVE6D.4.2 is accepted. Require 104 structural verifiers, 682 configured CTests
+and 239 full automated gates (240 with optional GUI review). Run the private
+acceptance runner with `--full --refresh-installed-manager`; the shared journal
+library may change the qualified manager binary, and the existing guarded
+refresh only applies if it differs. The production outbound topology
+policy still rejects virtual links. The isolated fixture verifies actual agent
+refusal, not positive agent delivery. See [LIVE6D.4.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Agent-Delivery-Live6D4-3).
+
+### LIVE6D.4.4 explicit manager device ingress (maintainer-reported accepted)
+
+Device-only foreground manager mode, bounded unauthenticated UDP evidence and
+separate durable ledger. No automatic activation or authenticated device claim.
+Full acceptance uses `--full --refresh-installed-manager`: 682 configured CTests,
+105 structural verifiers and 241 expected gates. See
+[LIVE6D.4.4](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Device-Live6D4-4). Physical agent delivery remains open.
+
+### LIVE6D.4.5 explicit stored authentication detection (candidate)
+
+Require 106 structural verifiers, 682 configured CTests and 244 expected full
+automated gates (245 with optional GUI review). Use `--full --refresh-installed-manager`.
+The existing alert interface runtime now exercises actual manager-owned stored
+detection, partial coverage, exact replay, metadata exclusion and withdrawal.
+See [LIVE6D.4.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Manager-Detection-Live6D4-5). No deployed continuous
+remote detection or independent freshness watchdog is claimed.
+
+
+### LIVE6D.6 unified operational integration (candidate)
+
+See [LIVE6D.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Unified-Operation-Live6D6). Retain the inherited full
+qualification matrix, add composed runtime and isolated classified/device
+qualification, and use the explicit installed-manager refresh. Physical
+endpoint and endurance qualification remain separate mandatory closure evidence.
