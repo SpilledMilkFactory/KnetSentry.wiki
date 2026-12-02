@@ -13,6 +13,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 Maintainer qualification: 183 local gates, 597 configured CTests, 81 source verifiers,
 nine hosted checks on `a3ac114`, and manual review/merge reported.
 
+[UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6) subsequently refines the shell locations while preserving
+this shared visual treatment.
+
 ## Presentation
 
 The existing seven destinations and five Dashboard tabs are preserved. Shared

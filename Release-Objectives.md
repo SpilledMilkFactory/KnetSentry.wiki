@@ -263,9 +263,104 @@ See [LIVE6D.4.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Mana
 remote detection or independent freshness watchdog is claimed.
 
 
-### LIVE6D.6 unified operational integration (candidate)
+### LIVE6D.6 unified operational integration (accepted scope)
 
 See [LIVE6D.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Unified-Operation-Live6D6). Retain the inherited full
 qualification matrix, add composed runtime and isolated classified/device
 qualification, and use the explicit installed-manager refresh. Physical
 endpoint and endurance qualification remain separate mandatory closure evidence.
+
+
+### UX6 streamlined navigation and global status controls (accepted)
+
+See [UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6). Retain all 682 configured CTests, 108 structural
+verifiers, and 247 full consolidated gates (248 with optional GUI review).
+Require `UX6 compact navigation, Settings motion and global footer controls: PASS`
+in the existing visual-system test and focused Analysis, Release and Clazy checks.
+Use the updated private runner with `--full --refresh-installed-manager`; no
+manager implementation changes or additional authorization are introduced.
+Manual rendered layout and real fullscreen behavior remain separate.
+
+### UX7 consolidated status bar and Local LAN settings (accepted)
+
+See [UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7). Retain 682 configured CTests, 109 structural
+verifiers, and 248 full consolidated gates (249 with optional GUI review).
+Require `UX7 footer observations, combined status and denied-session LAN control: PASS`
+in focused visual runs. Positive graphical Local LAN consent remains a manual
+check; no synthetic session is granted monitoring authority.
+
+### UX8 Settings storage selection and footer alignment (accepted)
+
+See [UX8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux8). Retain 682 configured CTests; require 110 structural
+verifiers and 249 full consolidated gates (250 with optional GUI review).
+Require `UX8 independent storage controls, URL refusal and preview states: PASS`
+in the repeated storage runtime and `UX8 vertically centered global footer: PASS`
+in focused visual qualification. Install `qml6-module-qtquick-dialogs` as part of the
+existing Qt desktop prerequisites. Native chooser integration, real mounted media,
+visual spacing and footer fit remain separate maintainer checks. No storage activation.
+
+### UX9 native chooser and durable desired locations (candidate)
+
+See [UX9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux9). Retain 682 configured CTests, require 111 structural
+verifiers and 250 consolidated gates (251 with optional GUI review). Require
+`UX9 saved storage locations and invalid selection refusal: PASS` in the repeated
+storage runtime. Native helper integration requires manual review; KDE users may
+install `kdialog`, GNOME users `zenity`. Saved preferences are not active manager
+storage approval or packet retention configuration.
+
+### UX10 explicit storage approval (accepted within scope)
+
+See [UX10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux10). Retain 682 configured CTests; 112 structural
+verifiers and 252 consolidated full gates (253 with optional GUI review). The private
+runner caps each named CTest at five total executions per preset and reuses
+same-run verified evidence for overlapping groups. Preserve privileged scenario
+coverage and hosted CI. Native activation is separate from operational ingestion.
+
+### UX11 authenticated split-store processing (accepted within scope)
+
+See [UX11](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux11). Retain 682 configured CTests, 113 structural
+verifiers and 254 full local gates (255 with optional GUI review). Retain five
+executions per named CTest/preset, add the split receipt marker and isolated
+manager split-storage fixture. Sustainable retention and investigation remain
+outstanding; no implicit deletion or additional capture authority.
+
+### UX12 approved split-store event investigation (accepted within scope)
+
+See [UX12](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux12). Retain 682 configured CTests, 114 structural
+verifiers and 255 standard local gates (256 with optional GUI). Reuse the
+five-execution per-test/preset budget. Extend the existing explorer CTest and
+isolated split ingress fixture with protocol, authorization, revision, restart
+and index-outage cases. No new capture or retention authority.
+
+### UX13 approved desktop storage and persistent pair identity (candidate)
+
+See [UX13](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux13). Retain 682 configured CTests, 115 structural
+verifiers and the five-execution cumulative per-preset CTest cap. Extend the
+existing M6.10 contract and isolated split-store fixture to verify pinned pair,
+prior-boot rebinding, matching saved paths, refusal and actual desktop-owned
+query/stop/restart. Full host, rendered, physical reboot and CI qualification
+remain required. Sustainable retention and independent index search remain
+mandatory before storage integration closure; no raw deletion is enabled.
+
+### UX14 automatic personal storage (accepted)
+
+See [UX14](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux14). Retain 682 configured CTests, 116 structural
+verifiers, a cumulative cap of five executions per test/preset, and 257 expected
+full local acceptance gates. Qualify independent automatic saving and clearing,
+stable icons, native personal initialization and reopening without administrator
+approval, and automatic manager reconfiguration. Preserve native evidence integrity
+and separate network authorization; sustainable retention remains outstanding.
+
+
+### UX15 storage capacity information (candidate)
+
+See [UX15](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux15). Retain 682 configured CTests, 117 structural
+verifiers and a cumulative maximum of five executions per named CTest/preset.
+Extend the existing native storage and rendered Settings tests; require
+`UX15 bounded capacity response and pressure thresholds: PASS` and
+`UX15 rendered capacity, separator and selection isolation: PASS`.
+Full qualification expectation: 258 PASS; visual and hosted CI remain separate.
+
+### UX16 numbered storage pools (candidate)
+
+See [UX16](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux16). Retain 682 configured CTests and the five-execution cumulative per-preset cap; 118 structural verifiers and 259 full acceptance gates expected. Require `UX16 ordered storage pools, legacy migration and bounds: PASS` and `UX16 rendered storage slots, primary isolation and notice history: PASS`. Preferred-primary configuration does not change the active writer; automatic rollover and cross-volume evidence queries remain outstanding.

@@ -121,3 +121,7 @@ Maintainer acceptance: 236 local gates, 103 verifiers, 682 configured CTests,
 positive isolated manager ingress, nine hosted checks on `f025eed` and reported
 manual review/merge. See [LIVE6D.4.3](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Agent-Delivery-Live6D4-3) for the
 explicit foreground agent candidate.
+
+## UX18-H extension (candidate)
+
+KSI1/KSI2 remain single-peer compatible. KSI3 explicitly lists two to four independent peer addresses, endpoint IDs, modes and units; each has a distinct enrolled pin and bounded TLS/receipt state. See [UX18-H](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-H). The original authorization and ordinary-user constraints remain applicable; no automatic discovery or additional monitoring scope is granted.

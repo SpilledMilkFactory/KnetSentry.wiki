@@ -14,9 +14,9 @@ supported system. Navigation is functional; **SIEM monitoring is not**.
 
 ## Intent and interaction contract
 
-The Kirigami `GlobalDrawer` provides seven ordered top-level destinations with
-both clickable actions and keyboard accelerators. It remains usable on GNOME
-without installing KDE Plasma. The application initially opens **Dashboard**.
+M1.4 originally provided seven destinations through the Kirigami `GlobalDrawer`.
+[UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6) replaces that drawer with responsive primary navigation
+buttons and explicit window shortcuts. The application initially opens **Dashboard**.
 
 | Destination | Shortcut | M1.4 content | Operational data |
 | --- | --- | --- | --- |
@@ -30,9 +30,11 @@ without installing KDE Plasma. The application initially opens **Dashboard**.
 
 Each selection displays a **real `Kirigami.Page`** (`SectionPage.qml`), not a
 fabricated table. Every page states that no data is collected or displayed.
-A persistent footer states monitoring is not active. The interface neither
-starts sensors nor attempts to connect to a manager. A section's description
-is a product roadmap statement, not an actual capability or health indicator.
+At this historical milestone the persistent footer stated monitoring was not
+active. [UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7) moves the current monitoring caveat and
+daemon status to the footer heartbeat tooltip and local observations into the
+footer itself; the persistent coverage band remains visible. A section's
+description is not an actual capability or health indicator.
 
 Top-level navigation uses `pageStack.replace()` rather than `push()`. This
 keeps the main page row's depth at one across repeated section changes and
@@ -85,13 +87,13 @@ must **not** be interpreted as proof of a working GUI.
 ## Manual GNOME verification
 
 1. Launch `./build/presets/linux-release/apps/desktop/knetsentry` without root.
-2. Confirm Dashboard appears by default and the global drawer can be opened.
-3. Select **all seven** destinations through the drawer; each displays a
-   distinct title and honest non-operational status.
-4. Test `Ctrl+1` through `Ctrl+7`; the same pages must appear with the drawer
-   closed. Revisit sections repeatedly to check for freezes or stack growth.
+2. Confirm Dashboard appears by default and primary navigation is visible.
+3. Select **all seven** destinations through the primary navigation buttons; each
+   displays its distinct page and truthful availability status.
+4. Test `Ctrl+1` through `Ctrl+7`; the same pages must appear. Revisit sections
+   repeatedly to check for freezes or stack growth.
 5. Resize the window to its supported minimum and back. Verify labels remain
-   readable, navigation usable, and the footer status visible.
+   readable, navigation usable, and the footer observations visible and heartbeat status accessible.
 6. Confirm no sample security events, fake device counts, credentials, network
    scans, privileged prompts, or unintended public Internet traffic appear.
 7. Confirm normal window shutdown and functional `--help`/`--version`.

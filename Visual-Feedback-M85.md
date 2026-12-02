@@ -10,7 +10,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 Issue #73. Implemented foundation qualified and merged; broader operational performance and accessibility scope remains outstanding. Presentation-only motion,
 loading feedback and non-modal status notifications. The default is reduced
-motion; the toolbar checkbox allows session-only opt-in. The preference is not
+motion; [UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6) relocates the session-only opt-in checkbox to Settings accessibility. The preference is not
 persisted and does not modify the M8.3 layout schema. Startup remains windowed
 1920 × 1080 logical pixels.
 
@@ -19,8 +19,8 @@ persisted and does not modify the M8.3 layout schema. Startup remains windowed
 The Kirigami platform short-duration hint is consulted continuously. A value
 of one millisecond or less disables first-party decorative motion even when
 the user opts in. Otherwise the navigation accent uses the lesser of the hint
-and 120 ms. A single title underline fades after successful top-level page
-replacement. The underline never contains data and is not a transition of
+and 120 ms. A decorative accent over the selected navigation underline fades after successful
+top-level page replacement (UX6; formerly the title underline). The underline never contains data and is not a transition of
 page content. Repeated navigation restarts the same animation. Turning reduced
 motion on cancels the accent and hides it immediately. Minimized or hidden
 windows do not run the added animations. A static focus/hover accent remains
@@ -33,8 +33,8 @@ chart count, availability badge or monitoring coverage state is animated.
 
 ## Operation feedback and notification
 
-The footer displays the actual daemon control status, not a synthetic success
-or alarm. One pending indicator is bound to the currently active Dashboard,
+The footer heartbeat provides the actual daemon control status, not a synthetic
+success or alarm ([UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7): hover or keyboard focus tooltip). One pending indicator is bound to the currently active Dashboard,
 Events, Alerts or Investigations model's busy property. Its text and static
 marker are available without motion. If motion is permitted, the marker rotates
 once per 900 ms while the real request is pending; it stops on completion,

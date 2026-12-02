@@ -27,7 +27,7 @@ sudo apt-get install -y --no-install-recommends \
   qt6-base-dev qt6-declarative-dev qt6-declarative-dev-tools \
   extra-cmake-modules libkirigami-dev \
   qml6-module-org-kde-kirigami qml6-module-qtquick \
-  qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+  qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-dialogs \
   clazy libomp-dev clang-tidy reuse
 ```
 
@@ -878,9 +878,58 @@ See [LIVE6D.4.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Mana
 remote detection or independent freshness watchdog is claimed.
 
 
-### LIVE6D.6 unified operational integration (candidate)
+### LIVE6D.6 unified operational integration (accepted scope)
 
 See [LIVE6D.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Unified-Operation-Live6D6). Retain the inherited full
 qualification matrix, add composed runtime and isolated classified/device
 qualification, and use the explicit installed-manager refresh. Physical
 endpoint and endurance qualification remain separate mandatory closure evidence.
+
+
+### UX6 streamlined navigation and global status controls (accepted)
+
+See [UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6). Retain all 682 configured CTests, 108 structural
+verifiers, and 247 full consolidated gates (248 with optional GUI review).
+Require `UX6 compact navigation, Settings motion and global footer controls: PASS`
+in the existing visual-system test and focused Analysis, Release and Clazy checks.
+Use the updated private runner with `--full --refresh-installed-manager`; no
+manager implementation changes or additional authorization are introduced.
+Manual rendered layout and real fullscreen behavior remain separate.
+
+### UX7 consolidated status bar and Local LAN settings (accepted)
+
+See [UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7). Retain 682 configured CTests, 109 structural
+verifiers, and 248 full consolidated gates (249 with optional GUI review).
+Require `UX7 footer observations, combined status and denied-session LAN control: PASS`
+in focused visual runs. Positive graphical Local LAN consent remains a manual
+check; no synthetic session is granted monitoring authority.
+
+### UX8 Settings storage selection and footer alignment (accepted)
+
+See [UX8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux8). Retain 682 configured CTests; require 110 structural
+verifiers and 249 full consolidated gates (250 with optional GUI review).
+Require `UX8 independent storage controls, URL refusal and preview states: PASS`
+in the repeated storage runtime and `UX8 vertically centered global footer: PASS`
+in focused visual qualification. Install `qml6-module-qtquick-dialogs` as part of the
+existing Qt desktop prerequisites. Native chooser integration, real mounted media,
+visual spacing and footer fit remain separate maintainer checks. No storage activation.
+
+### UX9 native chooser and durable desired locations (candidate)
+
+See [UX9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux9). Retain 682 configured CTests, require 111 structural
+verifiers and 250 consolidated gates (251 with optional GUI review). Require
+`UX9 saved storage locations and invalid selection refusal: PASS` in the repeated
+storage runtime. Native helper integration requires manual review; KDE users may
+install `kdialog`, GNOME users `zenity`. Saved preferences are not active manager
+storage approval or packet retention configuration.
+
+### UX14 personal storage selection
+
+See [UX14](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux14) for the current ordinary desktop storage
+workflow. Historical preview/draft instructions above are superseded. Select
+two disposable writable directories in Settings; no privileged approval is
+required. Verify automatic saving, stable icons, clearing, automatic owned
+manager reconfiguration and reopening after application restart. Use the
+maintained private runner with `--full --refresh-installed-manager` (257
+expected gates, 116 structural verifiers, 682 configured CTests, maximum five
+executions per named test/preset).

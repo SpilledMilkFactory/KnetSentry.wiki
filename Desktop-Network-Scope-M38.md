@@ -83,3 +83,7 @@ role elevation, configuration writes, a deployed firewall state query, actual
 network denial events, active monitoring, or public intelligence egress.
 Future operational policy publication must revisit the explicit lifecycle-only
 presentation and its source guard rather than infer policy from health.
+
+[UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7) places the existing desktop Local LAN session dialog
+launcher in this Settings section. Manager policy inspection remains read-only;
+the separate desktop session dialog does not change manager policy.

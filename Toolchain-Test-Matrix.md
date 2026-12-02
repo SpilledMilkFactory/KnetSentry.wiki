@@ -848,9 +848,212 @@ See [LIVE6D.4.5](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Mana
 remote detection or independent freshness watchdog is claimed.
 
 
-### LIVE6D.6 unified operational integration (candidate)
+### LIVE6D.6 unified operational integration (accepted scope)
 
 See [LIVE6D.6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Live-Unified-Operation-Live6D6). Retain the inherited full
 qualification matrix, add composed runtime and isolated classified/device
 qualification, and use the explicit installed-manager refresh. Physical
 endpoint and endurance qualification remain separate mandatory closure evidence.
+
+
+### UX6 streamlined navigation and global status controls (accepted)
+
+See [UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6). Retain all 682 configured CTests, 108 structural
+verifiers, and 247 full consolidated gates (248 with optional GUI review).
+Require `UX6 compact navigation, Settings motion and global footer controls: PASS`
+in the existing visual-system test and focused Analysis, Release and Clazy checks.
+Use the updated private runner with `--full --refresh-installed-manager`; no
+manager implementation changes or additional authorization are introduced.
+Manual rendered layout and real fullscreen behavior remain separate.
+
+### UX7 consolidated status bar and Local LAN settings (accepted)
+
+See [UX7](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux7). Retain 682 configured CTests, 109 structural
+verifiers, and 248 full consolidated gates (249 with optional GUI review).
+Require `UX7 footer observations, combined status and denied-session LAN control: PASS`
+in focused visual runs. Positive graphical Local LAN consent remains a manual
+check; no synthetic session is granted monitoring authority.
+
+### UX8 Settings storage selection and footer alignment (accepted)
+
+See [UX8](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux8). Retain 682 configured CTests; require 110 structural
+verifiers and 249 full consolidated gates (250 with optional GUI review).
+Require `UX8 independent storage controls, URL refusal and preview states: PASS`
+in the repeated storage runtime and `UX8 vertically centered global footer: PASS`
+in focused visual qualification. Install `qml6-module-qtquick-dialogs` as part of the
+existing Qt desktop prerequisites. Native chooser integration, real mounted media,
+visual spacing and footer fit remain separate maintainer checks. No storage activation.
+
+### UX9 native chooser and durable desired locations (candidate)
+
+See [UX9](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux9). Retain 682 configured CTests, require 111 structural
+verifiers and 250 consolidated gates (251 with optional GUI review). Require
+`UX9 saved storage locations and invalid selection refusal: PASS` in the repeated
+storage runtime. Native helper integration requires manual review; KDE users may
+install `kdialog`, GNOME users `zenity`. Saved preferences are not active manager
+storage approval or packet retention configuration.
+
+### UX10 explicit storage approval (accepted within scope)
+
+See [UX10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux10). Retain 682 configured CTests; 112 structural
+verifiers and 252 consolidated full gates (253 with optional GUI review). The private
+runner caps each named CTest at five total executions per preset and reuses
+same-run verified evidence for overlapping groups. Preserve privileged scenario
+coverage and hosted CI. Native activation is separate from operational ingestion.
+
+### UX11 authenticated split-store processing (accepted within scope)
+
+See [UX11](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux11). Retain 682 configured CTests, 113 structural
+verifiers and 254 full local gates (255 with optional GUI review). Retain five
+executions per named CTest/preset, add the split receipt marker and isolated
+manager split-storage fixture. Sustainable retention and investigation remain
+outstanding; no implicit deletion or additional capture authority.
+
+### UX12 approved split-store event investigation (accepted within scope)
+
+See [UX12](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux12). Retain 682 configured CTests, 114 structural
+verifiers and 255 standard local gates (256 with optional GUI). Reuse the
+five-execution per-test/preset budget. Extend the existing explorer CTest and
+isolated split ingress fixture with protocol, authorization, revision, restart
+and index-outage cases. No new capture or retention authority.
+
+### UX13 approved desktop storage and persistent pair identity (candidate)
+
+See [UX13](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux13). Retain 682 configured CTests, 115 structural
+verifiers and the five-execution cumulative per-preset CTest cap. Extend the
+existing M6.10 contract and isolated split-store fixture to verify pinned pair,
+prior-boot rebinding, matching saved paths, refusal and actual desktop-owned
+query/stop/restart. Full host, rendered, physical reboot and CI qualification
+remain required. Sustainable retention and independent index search remain
+mandatory before storage integration closure; no raw deletion is enabled.
+
+UX13.1: the inherited M8.10 preview source contract checks the current explicit
+non-activation, separate administrator approval and service-level access
+warning. Run it before builds in the private runner and again in the original
+115-verifier sweep. The full 256-gate expectation and five-execution cap remain
+unchanged; the initial UX13 run did not execute privileged qualification.
+
+### UX14 automatic personal storage (accepted)
+
+See [UX14](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux14). Retain 682 configured CTests, 116 structural
+verifiers, a cumulative cap of five executions per test/preset, and 257 expected
+full local acceptance gates. Qualify independent automatic saving and clearing,
+stable icons, native personal initialization and reopening without administrator
+approval, and automatic manager reconfiguration. Preserve native evidence integrity
+and separate network authorization; sustainable retention remains outstanding.
+
+UX14.1: Initial UX14 host acceptance stopped at the isolated desktop storage
+scenario (252 PASS, 1 FAIL, 2 SKIPPED). Correct the rendered named-child lookup
+and preserve the clear/reapply, query and refusal assertions. Report fixed
+failure-stage identifiers. The expected qualification inventory is unchanged.
+
+
+### UX15 storage capacity information (candidate)
+
+See [UX15](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux15). Retain 682 configured CTests, 117 structural
+verifiers and a cumulative maximum of five executions per named CTest/preset.
+Extend the existing native storage and rendered Settings tests; require
+`UX15 bounded capacity response and pressure thresholds: PASS` and
+`UX15 rendered capacity, separator and selection isolation: PASS`.
+Full qualification expectation: 258 PASS; visual and hosted CI remain separate.
+
+### UX16 numbered storage pools (accepted within scope)
+
+See [UX16](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux16). Retain 682 configured CTests and the five-execution cumulative per-preset cap; 118 structural verifiers and 259 full acceptance gates expected. Require `UX16 ordered storage pools, legacy migration and bounds: PASS` and `UX16 rendered storage slots, primary isolation and notice history: PASS`. Preferred-primary configuration does not change the active writer; automatic rollover and cross-volume evidence queries remain outstanding.
+
+UX16.1 corrects the Clazy range-loop-detach failure in the rendered visual
+object lookup using const iteration. The existing UX16 early source contract
+checks the corrected traversal. Initial Analysis and sanitizer suites passed;
+full qualification of the corrective revision is still required. No test or
+gate inventory, warning policy, or repetition budget is changed.
+
+UX16.2 corrects duplicate QML IDs in the raw and indexed icon delegates.
+UX16.1 target qualification passed Clazy compilation and CTests, but stopped
+at strict Release QML analysis (14 PASS, 1 FAIL, 1 SKIPPED, 0 BLOCKED).
+The UX9 tooltip contract and UX16 preflight now check the role-specific IDs
+and reject duplicate declarations in StoragePanel.qml. Strict QML analysis
+remains mandatory; the test inventory and repetition budget are unchanged.
+
+### UX17 Storage Settings visual polish (accepted)
+
+See [UX17](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux17). UX16.2 completed all 259 target gates and
+nine hosted checks. UX17 adds one structural verifier (119 total) and extends
+the existing storage GUI test with `UX17 rendered frame padding and activation dismissal: PASS`.
+Retain 682 configured CTests and the cumulative five-execution cap per named
+CTest/preset. Expect 260 full local gates; strict QML analysis and manual pointer,
+keyboard, theme and tooltip review remain mandatory.
+
+UX17 final target qualification: 260 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED (27m10s); nine hosted checks and manual review reported on `9de139a`.
+
+### UX18 native multi-volume generation candidate (incomplete)
+
+See [UX18](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18). Extend the existing split-storage test with `UX18 native generations, manifest, global retries, queries and quota rollover: PASS`. Retain 682 configured CTests and the five-execution cap per named test/preset. Expect 120 structural verifiers and 261 full acceptance gates. Actual manager handoff, UI integration, physical full-volume rollover and crash qualification remain outstanding.
+
+### UX18-A configured volume manager integration (incomplete)
+
+See [UX18-A](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-A). UX18 native baseline: 261 PASS,
+0 FAIL, 0 SKIPPED, 0 BLOCKED; nine hosted checks on `bf19575`. Extend the
+existing native split-storage regression with configured receipt, rollover and
+interrupted manifest recovery. Add one structural verifier (121 total) and
+one actual manager startup/rotation/query/restart fixture. Retain 682 configured
+CTests and the cumulative five-execution cap; expect 263 full local gates.
+Actual manager fixture and complete target qualification are required. Desktop
+integration, pending index relocation and physical qualification remain open.
+
+### UX18-B desktop-owned volume integration (incomplete)
+
+See [UX18-B](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-B). Extend existing health-client parser and role-specific manager IPC tests. Add a structural verifier and an actual disposable rendered desktop/manager integration fixture. Retain 682 CTests, five-execution cap, 122 structural verifiers and 265 full local gates. Physical qualification and remaining implementation requirements are separate.
+
+### UX18-C pending projection relocation (scoped candidate)
+
+See [UX18-C](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-C). Extend the existing split-storage native regression with pending-index rebuild, failed-candidate preservation, interrupted replacement recovery and test-only ENOSPC injection. Retain 682 CTests and five executions per test/preset; require 123 structural verifiers and 266 full gates. Positive distinct-device automatic rollover and actual ingress handoff remain outstanding.
+
+### UX18-D linked publication recovery and queued handoff (scoped candidate)
+
+See [UX18-D](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-D). Retain the 682 configured CTests and cumulative five-execution maximum per test/preset. Extend the existing native split-storage and volume reply parser contracts. Require 124 structural verifiers and 269 full gates: the extra gates are the source verifier, ordinary-user executable queued handoff, and explicitly privileged private mount fixture (native test drops to the sudo caller). The latter uses two 32 MiB disposable ext4 images and test-only ENOSPC, not physical drive exhaustion. Target-host qualification remains pending.
+
+### UX18-E durable operational handoff (closure candidate)
+
+See [UX18-E](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-E). Retain 682 CTests and five executions per named test/preset. Require 125 structural verifiers and 271 full gates, including the extra isolated authenticated manager sender across a committed handoff. Extend the existing actual-manager fixture with queued restart and ordered replay; extend the existing distinct-filesystem fixture with bounded actual allocation pressure. Native fault injection covers never-admitted initial pair establishment and durable intent. Target executable, Qt and namespace qualification remains required.
+
+
+### UX18-F storage unavailability and recovery
+
+See [UX18-F](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-F). Keep 682 configured CTests and the cumulative five-execution cap; extend the existing native storage and health-client tests. Expect 126 structural verifiers and 273 full local gates (274 with optional synthetic GUI). New privileged gate runs the actual manager and seed as the ordinary sudo caller inside a private mount namespace with four disposable 32 MiB ext4 images. It exercises read-only rollover, missing/substituted history, degraded restart, index reconstruction, full pool loss and original-media recovery. Native GCC and Clang ASan/UBSan storage regressions passed in the implementation environment. Full target compilation, Clazy/QML, executable mount qualification, GUI and hosted CI remain pending.
+
+UX18-F.1: the initial target run stopped at the native directory enumeration `fdopendir` analyzer diagnostic. Explicit failure branching and test-only `openat`/`fdopendir` fault injection extend the existing split-storage CTest and source verifier; all 273 gates and the cumulative five-execution cap remain unchanged. Full target requalification is mandatory.
+
+UX18-F.2: the second target run passed all seven builds/CTest suites and strict QML/REUSE, then failed at initial manager readiness in the new private mount fixture (270 PASS, 1 FAIL, 1 SKIPPED, 0 BLOCKED). Correct the fixture audit ancestor permission setup; preserve root ownership and private ordinary-user leaves. The same fixture now exercises actual manager audit refusal and corrected startup before mounting and emits bounded diagnostics on failure. Explicitly set the underlying mountpoint traversal bits despite umask 0077; prove the ordinary caller can access the empty substituted directory. Reconnect historical read-only raw media explicitly as read-only. Require `UX18-F.2 actual manager audit ancestor refusal and readable private fixture startup: PASS` and the unchanged full recovery marker in the existing mandatory fixture. No inventory or repetition change: 126 structural verifiers, 682 CTests, 273 full gates. Full target qualification remains mandatory.
+
+UX18-F target acceptance: 273 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; actual private mount and installed systemd checks, hosted CI and maintainer GUI review passed.
+
+### UX18-G partial transition-history qualification
+
+See [UX18-G](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-G). Extend existing split-storage and health-client CTests and the existing UX18-A actual-manager fixture. Add one structural verifier (127 total, 682 configured CTests unchanged, 274 expected full gates; 275 with optional synthetic GUI; cumulative cap remains five). Require transition migration/ceiling/corruption, wide-cursor parser and actual manager wide-cursor markers. These checks qualify the transition candidate only; generation scaling and the other outstanding UX18-G contracts must be implemented and qualified before milestone acceptance.
+
+UX18-G intermediate target qualification: 274 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 29m26s; manual GUI review reported. No milestone acceptance.
+
+UX18-G.1 extends the existing split-storage regression and structural verifier. Require `UX18-G.1 persistent generation catalog, V4 migration, radix boundary and corruption refusal: PASS` in the existing suite. The actual-manager wide cursor fixture verifies V5 catalog records before constructing its synthetic V3 history. No new CTest registration or acceptance gate: 127 structural verifiers, 682 CTests, 274 full gates (275 optional synthetic GUI), cumulative five-execution cap unchanged. The 34-generation native regression does not qualify removal of the 128-generation guard; bounded ownership, receipt/query scalability and final integration remain UX18-G.2–G.4.
+
+
+UX18-G.1 target qualification: 274 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 29m20s; manual GUI review and commit reported. No milestone acceptance.
+
+UX18-G.2 extends the existing split-storage and structural qualification. Require `UX18-G.2 legacy seal-only publication, interrupted recovery and lease release: PASS`, `UX18-G.2 131 real generations, sealed rollback refusal and bounded descriptors: PASS`, and `UX18-G.2 streamed generation-child validation beyond 4096: PASS` in the existing suites and focused split-storage gate. No extra CTest registration or acceptance gate; 127 structural verifiers, 682 configured CTests, 274 full gates (275 with optional synthetic GUI), cumulative maximum five executions per named test/preset. The 131-generation fixture enforces RLIMIT_NOFILE=32 and samples idle descriptors; a coherent rollback and lock contention must cause refusal, and original evidence restoration preserves exact IDs. The 4097-child fixture is a directory enumeration stress test, not 4097 actual handoffs. The actual-manager wide cursor fixture now accepts generation-2 seal records before constructing the synthetic V3 migration. Full target matrix and actual-manager mount qualification remain mandatory; bounded receipt/query work and end-to-end operational closure remain G.3/G.4.
+
+
+UX18-G.2 target qualification: 274 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 39m35s; manual GUI review and commit reported. No milestone acceptance.
+
+UX18-G.3 intermediate receipt-index candidate extends existing split-storage and structural qualification. Require `UX18-G.3 persistent receipt trie, targeted retry, migration and cursor revision: PASS` in the existing suite and focused split-storage gate. The fixture verifies targeted retry, root/leaf corruption refusal and recovery, legacy receipt-only interrupted publication, global cursor order and stable revision. All prior G.2 and UX18-F actual-manager checks remain required. No new CTest registration or acceptance gate: 127 structural verifiers, 682 configured CTests, 274 full gates (275 with optional synthetic GUI), cumulative cap five per named test/preset. Full target qualification remains pending. This candidate does not qualify bounded catalog memory or history-independent manager readiness/audit latency; these are unresolved software requirements within G.3.
+
+
+UX18-G.3 target qualification: 274 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED; 38m18s; manual GUI review and commit reported. No milestone acceptance.
+
+UX18-G.4 development candidate extends the existing split-storage regression with `UX18-G.4 catalog-backed ownership and combined recovery capacity: PASS`. The existing 131-generation fixture verifies success, coherent historical rollback refusal and restored recovery through the combined manager path. The existing 127 structural verifiers, 682 configured CTests, 274 full gates (275 optional synthetic GUI) and five-execution cumulative cap remain unchanged. Catalog-backed bounded working memory and one recovery audit per successful combined capacity cycle do not establish history-independent latency or actual-manager scalability closure. Target qualification and remaining engineering are required before milestone acceptance.
+
+UX18-G.4 continuation: require `UX18-G.4 streamed startup duplicate pair and path refusal: PASS`, `UX18-G.4 bounded routine scrub, sticky fault and active pending resolution: PASS`, and the extended existing executable-manager gate with `UX18-G.4 actual manager 131 generations, bounded descriptors, restart and distant recovery: PASS`. Retain all original qualification markers, 127 structural verifiers, 682 configured CTests and 274 consolidated gates, cumulative five executions per named test/preset. Optimized native and sanitizer execution passed in the implementation environment; target actual-manager and private mount qualification remain pending. The bounded routine scrub does not eliminate strict complete-history availability scans from explicit admission/query/rotation. No milestone acceptance is asserted.
+
+UX18-G.4.1 corrective qualification: the continuation target run stopped at the `linux-analysis` build (3 PASS, 1 FAIL, 2 SKIPPED, 0 BLOCKED) with two `clang-analyzer-core.NonNullParamChecker` diagnostics. Require explicit terminating catalog and history pointer guards, preserving `IntegrityFailure` and strict analysis. The existing UX18-G source verifier includes `UX18-G.4.1 explicit catalog null guards: PASS (source only)`. No new test registration or acceptance gate; retain 127 structural verifiers, 682 configured CTests, 274 full gates and the cumulative five-execution cap. All inherited runtime markers and actual-manager qualification remain required.
+
+### UX18-H concurrent authenticated delivery candidate
+
+G.4.1 target acceptance: 274 PASS, 0 FAIL, 0 SKIPPED, 0 BLOCKED (39m06s); nine hosted checks, GUI review and merge reported. H extends the existing local IPC authorization CTest with `UX18-H bounded explicit multi-peer profile and negative authorization parsing: PASS`. Adds one source verifier (128 total) and one mandatory combined private network/mount fixture (276 full gates, 682 configured CTests unchanged, five cumulative executions per test/preset). See [UX18-H](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux18-H). The full fixture requires both network and storage mount qualification and explicit administrator setup, then runs actual manager and synthetic DeliverySender binaries as the ordinary caller. Target execution is required.

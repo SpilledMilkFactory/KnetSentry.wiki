@@ -5,9 +5,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 > Published documentation mirror. [Edit the source through a repository PR](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/development/LIVE_UNIFIED_OPERATION_LIVE6D6.md). See [Project status](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status).
 
-# LIVE6D.6 — Unified operational integration candidate
+# LIVE6D.6 — Unified operational integration
 
-This is a consolidated pre-M10 candidate, not final LIVE6 acceptance. The previous
+**Status:** delivered implementation accepted and merged, not final LIVE6 acceptance.
+Maintainer qualification on 2026-11-30 UTC: 246 automated gates passed with zero
+failures, skips or blocks, including isolated classified receipt/device composition
+and composed pending indexing/detection/withdrawal; 107 source verifiers and
+682 configured CTests. Nine hosted checks on `7495e03`; manual GUI and merge
+reported. Positive physical agent qualification and extended operation remain
+outstanding. See [UX6](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux6) for the subsequent UI refinement.
+
+The previous
 LIVE6D.4.5 revision (`2f1a005`, hosted checks; applied working tree based on
 `59085c98b44e47e5e79e8a11df69faaf8ca9f915`) passed 244 automated local gates,
 zero failures/skips/blocks; manual GUI and merge were maintainer-reported. All
