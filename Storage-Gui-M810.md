@@ -29,13 +29,11 @@ NTFS (kernel `ntfs` / `ntfs3`), generic `fuseblk` (commonly NTFS-3G),
 FAT (`vfat` / `msdos`), exFAT, NFS (`nfs` / `nfs4`) and SMB/CIFS
 (`cifs` / `smb3` / legacy `smbfs`, including Samba servers). Generic FUSE
 mounts are not accepted and `fuseblk` is not proof of underlying NTFS.
-Only the original four local filesystem classes remain eligible for the
-[M6.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) production writer. Additional formats are
-preview-only; no write, durability or storage approval is implied.
+The original four local filesystem classes are qualified for the
+[M6.10](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Split-Storage-M610) production writer. UX19.1 kernel NTFS3 named publication passed actual driver qualification. The Linux 7.0 legacy `ntfs` alias is read-only when present and can report NTFS3 magic; inspection recognizes it but writer validation requires an allowed mount name as well as magic. Direct NTFS-3G remains inspection-only. An externally provisioned native container candidate is described in UX19; it does not enable generic FUSE evidence writes. Inspection is not evidence of write, durability or storage approval.
 Overlay and tmpfs are not candidate volumes. A tmpfs ancestor (e.g. /run)
 is allowed for an already-mounted removable filesystem; the root overlay
-ancestor remains a development traversal exception. Known autofs ancestors,
-ambiguous stacked mounts and remote ancestors of nested mounts are refused.
+ancestor remains a development traversal exception. Ambiguous stacked mounts and remote ancestors of nested mounts are refused. The [UX19 initial candidate](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux19) permits a verified already-mounted native descendant of an autofs mount, or one native mount stacked directly over an autofs trigger; unresolved triggers and inconsistent mount-ID ancestry remain refused.
 An automount is a mount trigger, not a storage format. Mount discovery
 reads metadata only; it never deliberately activates an unresolved autofs
 path, mounts a device, initiates a share connection or requests credentials.
@@ -183,3 +181,16 @@ integrations each passed positive eligible local-volume capacity inspection,
 filesystem identity/refusal, sequential completion and fixture invariance.
 Nine hosted checks and merge were reported successful. This does not qualify
 additional physical/network filesystems or any operational writer authority.
+
+
+### UX19.2 compatibility notice
+
+Direct FAT32/exFAT, legacy NTFS and NTFS-3G remain inspection-only. The qualified NTFS-3G alternative and candidate FAT alternatives use an externally provisioned protected native image mounted separately. Select its native directory, not the outer mount or image file. FAT32/exFAT actual container qualification is pending. See [UX19](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux19).
+
+### UX19 configured direct candidate
+
+The configured manager candidate now supports direct private vfat, exfat and block-backed fuseblk directory roles, using a separate trusted native authority. The read-only worker checks matching mount name/magic, private owner-only directory, writable access and (for fuseblk) a root-owned block source. This is candidate eligibility, not proof of durable publication, the NTFS-3G daemon or FAT32 subtype. Legacy read-only NTFS, remote filesystems and non-block FUSE remain refused. Existing native container alternatives remain supported. The first verified manager observation establishes persistent parent identity; subsequent reopen refuses media substitution. Actual target driver and desktop/manager qualification are required. See [UX19](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux19).
+
+### UX19 direct final operational qualification candidate
+
+The complete configured integration target baseline passed actual NTFS-3G, FAT32 and exFAT configured owner rotation, reconstruction and remount tests. Final qualification uses actual direct mount destinations in the existing read-only preview worker and rendered desktop-owned manager self-test: validate private direct directories without writes, refuse a now-missing unbound destination, restore the original mount, switch both primaries independently, verify committed direct authorities, history and persistence through restart. The preview remains read-only and is not a grant of persistent media identity. Applicable manual visual inspection remains separate. No GUI redesign, automatic provisioning or new production privilege is introduced. See [UX19](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Ui-Refinement-Ux19).
