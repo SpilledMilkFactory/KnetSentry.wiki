@@ -2,36 +2,36 @@
 SPDX-FileCopyrightText: 2026 Chris Sutton
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
+# KnetSentry
 
-# KnetSentry documentation
+KnetSentry is a local-first desktop network discovery and defensive monitoring project for home and small-business LANs. The first portable baseline focuses on a real device map, without a required daemon or installed endpoint agents.
 
-**Local Network Security Intelligence**
+## Build and run
 
-Welcome to the documentation for KnetSentry, a security-first, local-first SIEM
-in development for explicitly authorized local networks.
+Dependencies: CMake 3.25+, a C++23 compiler (GCC 12+ for the currently used language subset), Ninja and Qt 6.4+ Core, Network and Widgets. On Debian 12, Raspberry Pi OS Bookworm (64-bit), or Ubuntu:
 
-The application is pre-release. Scoped local observation, explicitly configured
-authenticated telemetry and opt-in local evidence retention have passed development
-qualification. Full production deployment and physical endurance remain unqualified.
-Read the current project status before interpreting older milestone guides.
+```bash
+sudo apt install g++ cmake ninja-build qt6-base-dev qt6-qpa-plugins
+cmake --preset release
+cmake --build --preset release --parallel 2
+ctest --preset release
+./build/reboot-release/knetsentry
+```
 
-## Start here
+The desktop itself runs as an ordinary user. Select your actual private IPv4 LAN, click **Discover LAN**, and approve only a network you are authorized to assess. The map fills as TCP responses and, on Linux, completed local ARP cache entries are observed. Select nodes or list entries for details; drag nodes, pan the background, zoom with the wheel and use Fit map. Stop revokes the in-memory approval; selecting another interface or exiting also stops discovery.
 
-- [Project status and acceptance evidence](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Project-Status)
-- [Build and contributor quickstart](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Contributor-Quickstart)
-- [Roadmap and release objectives](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Release-Objectives)
-- [Complete documentation index](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Documentation-Index)
+## Current scope
 
-## Technical reference
+The baseline enumerates live interfaces, runs bounded asynchronous TCP checks on six common ports, and shows discovered IPv4 addresses and observed port states. Cached ARP entries may be stale. A response is not authenticated device identity. Unanswered hosts are unknown. The map does not invent traffic links or device types. No network data is saved to disk or uploaded by this baseline. No traffic capture, persistent inventory, IPv6 discovery, threat intelligence or detection is yet implemented.
 
-- [Product vision](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Product-Vision)
-- [System architecture](https://github.com/SpilledMilkFactory/KnetSentry/wiki/System-Architecture)
-- [Network scope requirements](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Network-Scope-Requirements)
-- [Threat model](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Threat-Model)
-- [Toolchain and test matrix](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Toolchain-Test-Matrix)
+## Targets
 
-[Source repository](https://github.com/SpilledMilkFactory/KnetSentry) · [Issues](https://github.com/SpilledMilkFactory/KnetSentry/issues) · [Milestones](https://github.com/SpilledMilkFactory/KnetSentry/milestones)
+Linux AMD64 (Debian 12 ABI target, Ubuntu development), Linux AArch64 (Raspberry Pi 3B+ minimum hardware target, Pi 4/5 for increased capacity), Windows AMD64/ARM64 and macOS Intel/Apple Silicon. Target status and actual qualification are in [Project status](Project-Status). No portable release artifacts are published yet.
 
-The main repository is authoritative. Update documentation through its ordinary
-review process, then regenerate this Wiki. Documentation is CC-BY-SA-4.0;
-see the [licensing policy](https://github.com/SpilledMilkFactory/KnetSentry/wiki/Licensing-Policy).
+See [documentation](Home), [product vision](Product-Vision), [contributing](Contributing), and [security reporting](Security). Code is MIT licensed; documentation is CC-BY-SA-4.0 and CMake source is BSD-2-Clause where marked. Qt is an external dependency; redistribution will require an applicable Qt license and deployment review.
+
+## Wiki pages
+
+- [Architecture and hardware](Architecture-and-Hardware)
+- [Using the network map](User-Guide)
+- [Development approach](Development)
