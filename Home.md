@@ -4,34 +4,90 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # KnetSentry
 
-KnetSentry is a local-first desktop network discovery and defensive monitoring project for home and small-business LANs. The first portable baseline focuses on a real device map, without a required daemon or installed endpoint agents.
+KnetSentry is a local-first desktop network discovery and defensive monitoring project for home and small-business LANs. The portable desktop focuses on a real device map, without a required daemon or installed endpoint agents.
 
 ## Build and run
 
-Dependencies: CMake 3.25+, a C++23 compiler (GCC 12+ for the currently used language subset), Ninja and Qt 6.4+ Core, Network and Widgets. On Debian 12, Raspberry Pi OS Bookworm (64-bit), or Ubuntu:
+Dependencies: CMake 3.25+, a C++23 compiler (GCC 12+ for the currently used language subset), Ninja and Qt 6.4+ Core, Network and Widgets, SQLite 3 development files, and libpcap development files for the default desktop build. On Debian 12, Raspberry Pi OS Bookworm (64-bit), or Ubuntu:
 
 ```bash
-sudo apt install g++ cmake ninja-build qt6-base-dev qt6-qpa-plugins
+sudo apt install g++ cmake ninja-build qt6-base-dev qt6-qpa-plugins libpcap-dev libsqlite3-dev
 cmake --preset release
 cmake --build --preset release --parallel 2
 ctest --preset release
 ./build/reboot-release/knetsentry
 ```
 
-The desktop itself runs as an ordinary user. Select your actual private IPv4 LAN, click **Discover LAN**, and approve only a network you are authorized to assess. The map fills as TCP responses and, on Linux, completed local ARP cache entries are observed. Select nodes or list entries for details; drag nodes, pan the background, zoom with the wheel and use Fit map. Stop revokes the in-memory approval; selecting another interface or exiting also stops discovery.
+The desktop itself runs as an ordinary user. Select your actual private IPv4 LAN, click **Discover LAN**, and approve only a network you are authorized to assess. The map fills as TCP responses and, on Linux, completed local ARP cache entries are observed. Select nodes or list entries for details; drag nodes, pan the background, scroll with the mouse wheel, zoom with Ctrl+mouse wheel and use Fit map. Right-click blank map space and choose **Reset map layout and view** to restore the selected layout and default camera. **IP order** is the default six-column layout; **Gateway first** places the configured gateway above the remaining numerically ordered devices. After the first completed sweep, **Refresh LAN** retains the map. New addresses have yellow outlines; grey outlines indicate addresses not confirmed on a completed sweep, not proven offline. Stop revokes the in-memory approval; selecting another interface or exiting also stops discovery.
 
 ## Current scope
 
-The baseline enumerates live interfaces, runs bounded asynchronous TCP checks on six common ports, and shows discovered IPv4 addresses and observed port states. Cached ARP entries may be stale. A response is not authenticated device identity. Unanswered hosts are unknown. The map does not invent traffic links or device types. No network data is saved to disk or uploaded by this baseline. No traffic capture, persistent inventory, IPv6 discovery, threat intelligence or detection is yet implemented.
+The desktop enumerates live interfaces, runs bounded asynchronous TCP checks on eleven common ports, and shows IPv4 addresses, hostname and MAC hints, observed port states and conventional port names. Optional hostname resolution uses the system resolver (which may send reverse queries outside the LAN), then direct and link-local multicast mDNS PTR and direct NetBIOS node-status queries for unnamed observed devices. Uncheck **Resolve hostnames** before approval to disable all of these. Remote MAC hints currently come from Linux ARP cache snapshots; other platforms still need native remote-neighbor integration. Cached entries may be stale. A response is not authenticated device identity. Unanswered hosts are unknown. Cards show role icons, hostname, MAC registrant or MAC address, observation status and open-port count. Linux reads the selected interface’s on-link default IPv4 gateway at the beginning of each approved sweep; a route-only card is not proof of reachability. Windows and macOS currently leave the gateway unknown. Other roles are explicitly labeled hostname/open-port hints; conflicting or insufficient hints remain unknown. The map does not invent traffic links or verified device types. The latest inventory is saved to the configured SQLite pool and restored as historical data, not live reachability.
+
+For offline manufacturer hints on Debian, Ubuntu or Raspberry Pi OS, optionally install `ieee-data` (`sudo apt install ieee-data`). The app automatically reads `/usr/share/ieee-data/oui.txt` when present. Alternatively choose **Load manufacturer list…** in the upper Network controls below the interface action buttons and immediately left of DHCP, and select a local IEEE MA-L `oui.txt` file. No vendor API is used, and no registry is bundled. The MAC registrant is a hint, not necessarily the device manufacturer; locally administered/randomized or unrecognized prefixes remain unknown. IPv6 discovery is still planned. Local CVE, CPE and MITRE ATT&CK intelligence are available in the Intelligence page. Initial defensive findings are available from saved IPv4 packet metadata.
+
+Right-click a visual device card to access **Edit device alias…**, **Inspect services and CVEs…**, or **Show saved traffic**. Choose **Edit device alias…** to assign a persistent label when a valid scoped MAC association is available. Labels are local operator annotations, scoped to the interface MAC and IPv4 network/prefix plus the device MAC, and never replace automatic hostname evidence or role inference. **Inspect services and CVEs…** also offers separately approved link-local DNS-SD advertisement lookup for ten common service types, displaying only replies from the selected IPv4 address and bounded follow-up SRV/TXT endpoint and metadata claims for up to 16 discovered instances. Advertisements are claims, not verified services; advertised endpoints are never contacted automatically. The default IP-order map uses six columns. Additional greeting and HTTP Server parsing improves attribution without authentication or port-only software claims. See [device attribution](User-Guide#broader-device-and-software-attribution).
+
+## Passive traffic capture
+
+Choose the same private IPv4 LAN and click **Start traffic capture**, then approve the separate capture dialog. Capture does not start at launch. The Network page keeps its initial idle notice below the capture controls; detailed active/stopped/error reports wrap across the full width immediately above discovery progress, with the original report available on hover. You can discover devices with capture stopped or unavailable. Optional promiscuous mode is off by default; it does not overcome switched-network visibility limitations. Capture supports Ethernet-style IPv4 metadata, not IPv6, explicit VLAN attribution, monitor-mode Wi-Fi, or arbitrary link types. Observed local address pairs form temporary map links, including discovery-generated packets. Outside-subnet IP traffic contributes to in/out totals but does not create external cards. No data is sent by the capture engine. Optional raw PCAP recording is off by default. See [capture setup and limitations](User-Guide#passive-traffic-capture).
+
+For a discovery-only desktop build use `cmake --preset release -DKNETSENTRY_CAPTURE=OFF` (and explicitly turn it back ON for capture). The core-only build has no Qt or pcap dependency. Capture requires OS-provisioned access: do not run the GUI as root or grant capabilities to a mutable build-tree executable. Linux development setup stages a reviewed executable in a private portable folder under the user’s home directory, not /opt or /usr/local. The direct-process privilege tradeoff and cleanup are documented in the user guide. macOS and Windows capture need native desktop qualification; Windows requires an appropriate independently installed Npcap runtime/SDK, with no bundled driver or library.
+
+## Storage and pages
+
+The desktop has six top tabs: Dashboard (actual status and totals), Network (the existing live map), Traffic (saved packet metadata), Alerts (defensive findings), Intelligence (CVE, CPE and ATT&CK catalogs), and Settings. Its initial window targets 1920 × 1080 logical pixels, reduced to fit smaller desktop work areas. Settings has independent numbered raw and indexed storage icons, native folder selection, preferred primary and ordered fallbacks, free-space/status inspection and optional retention. Use ordinary writable mounted directories; no storage-specific elevated access or daemon is needed. Defaults and settings are portable: `KnetSentry-data/settings.ini`, `KnetSentry-data/raw/` and `KnetSentry-data/indexed/` alongside the executable (alongside the `.app` bundle on macOS). A writable installation is required; no home or temporary fallback. Settings → Accessibility offers System Default, Light and Dark themes. Raw recording must be explicitly enabled before approving capture (stop and restart any existing session). A usable location receives a real PCAP header immediately; the writer shows the actual path and flushed packet count, including zero-packet sessions: standard PCAP files rotate at about 8 MiB, with 96-byte snapshots by default or optional full captured frames up to 65,535 bytes. Payloads can be sensitive. SQLite keeps latest inventory/last capture summary snapshots in `inventory.sqlite`. The Traffic tab processes completed PCAPs into relational metadata rows in `traffic.sqlite` on the configured indexed pool; search by address, protocol or port and inspect the `packet_details` SQL view. No application payload is indexed. See [storage setup, limits and recovery](User-Guide#storage-and-retention).
+
+## Defensive findings
+
+Open **Alerts** to analyze one configured indexed location. The selected monitor IPv4 address/prefix is prefilled from Network, and can be edited for offline review. Six explainable observation rules flag TCP destination-port or LAN peer diversity, common legacy service ports, TCP port 445 crossing the selected subnet, outside-subnet destination diversity and repeated outside-subnet observations. A seventh finding correlates qualified LAN diversity patterns from the same source. Select a finding to inspect its explanation and an actual supporting indexed packet in Traffic. Dashboard and Alerts refresh analysis after index passes while visible. Findings are read-only, derived from the latest 15 minutes of retained capture time (up to 20,000 rows); they are review hints, not confirmed attacks, live IDS events, or verified service identities. See [defensive findings](User-Guide#defensive-findings).
+
+## CVE intelligence
+
+Open **Intelligence** to search a portable `KnetSentry-data/cve.sqlite` catalog offline, import saved NVD CVE API 2.0 JSON pages, explicitly fetch an individual public CVE or keyword page, or request a full catalog download. Full downloads use bounded pages, delayed retries for temporary failures, and can be stopped; a separate 30-day modification update is available. Nothing downloads automatically. No LAN data is automatically submitted to NVD. CVEs, CVSS and CPE statements are research data, not confirmed device vulnerabilities. Right-click a discovered device card in Network and choose **Inspect services and CVEs…** for separately approved targeted TCP inspection and offline, bounded product/version CPE assessment. No port-only CVE claims. No corpus is bundled in this development candidate. See [CVE intelligence](User-Guide#cve-intelligence).
+
+This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+## MITRE ATT&CK intelligence
+
+Open **Intelligence → MITRE ATT&CK**. Import official STIX 2.1 collection JSON or explicitly download the versioned Enterprise, Mobile and ICS v20.1 collections one at a time. The portable `KnetSentry-data/attack.sqlite` retains all imported object types and relationships, with source version, status, and license. Search offline by ID, name or description, filter by object type, and inspect source records and related objects. The two LAN fan-out findings and their correlation offer T1046 research context only, not confirmed technique detection. No catalog is bundled yet. See [MITRE ATT&CK intelligence](User-Guide#mitre-attck-intelligence). Data is subject to MITRE's own license (available in the application and stored catalog); no endorsement is implied.
+
+## Offline demonstration
+
+The [offline synthetic-PCAP demonstration](Offline-Demonstration) provides an isolated, repeatable negative/positive test of the original four rules and the expanded behavioral/correlation rules, packet evidence navigation, ATT&CK research and independent CVE lookup. It creates no network traffic and does not mix test captures with real monitoring data.
 
 ## Targets
 
 Linux AMD64 (Debian 12 ABI target, Ubuntu development), Linux AArch64 (Raspberry Pi 3B+ minimum hardware target, Pi 4/5 for increased capacity), Windows AMD64/ARM64 and macOS Intel/Apple Silicon. Target status and actual qualification are in [Project status](Project-Status). No portable release artifacts are published yet.
 
-See [documentation](Home), [product vision](Product-Vision), [contributing](Contributing), and [security reporting](Security). Code is MIT licensed; documentation is CC-BY-SA-4.0 and CMake source is BSD-2-Clause where marked. Qt is an external dependency; redistribution will require an applicable Qt license and deployment review.
+See [Wiki home](Home), [product vision](Product-Vision), [contributing](Contributing), and [security reporting](Security). Code is MIT licensed; documentation is CC-BY-SA-4.0 and CMake source is BSD-2-Clause where marked. Qt is an external dependency; redistribution will require an applicable Qt license and deployment review.
 
-## Wiki pages
+---
 
-- [Architecture and hardware](Architecture-and-Hardware)
-- [Using the network map](User-Guide)
-- [Development approach](Development)
+[Home](Home) · [Project Status](Project-Status) · [Architecture and Hardware](Architecture-and-Hardware) · [User Guide](User-Guide) · [Product Vision](Product-Vision) · [Contributing](Contributing) · [Security](Security) · [Development](Development) · [Offline Demonstration](Offline-Demonstration)
+
+Open **Intelligence → CPE** for the independent official NVD product dictionary (`KnetSentry-data/cpe.sqlite`). Explicitly download full paginated CPE data, fetch public keyword pages, update recent changes or import saved API 2.0 pages. Browse active/deprecated names and original source records offline. The selected-device inspector can choose a dictionary part/vendor/product without guessing the installed version; enter independently verified firmware/software version for conservative CVE assessment. No dictionary name alone establishes device identity or vulnerability. See [CPE intelligence](User-Guide#cpe-intelligence-and-dictionary-assisted-product-selection).
+
+Selected-device HTTPS inspection on 443/8443 requires successful peer validation before requesting a software header. See [[User Guide|User-Guide]].
+
+Authorized local DHCP lease snapshot attribution is a new candidate; see [User Guide](User-Guide) and [Project Status](Project-Status).
+
+Persistent historical software inventory: see [[User-Guide]] and [[Project-Status]] for private indexed `software.sqlite` history and its current qualification status.
+
+Optimized offline product-to-CVE research: explicitly prepare/refresh a resumable derived index in the local CVE database through the selected-device inspector. Ready/current coverage narrows candidate selection before the unchanged conservative version evaluator; incomplete or stale coverage falls back to the original bounded scan. See [User Guide](User-Guide#optimized-product-to-cve-lookup).
+
+
+### Expanded CPE applicability and Match Criteria research
+
+The selected-device inspector provides separate offline product-only research and exact-version assessment. Product-only research uses the literal CPE part/vendor/product and does not evaluate an installed version; every returned association has applicability undetermined. Both modes use the existing complete/current product index or bounded scan fallback. The selected candidate detail exposes relevant source match strings, matchCriteriaId UUIDs, version bounds and configuration excerpts. Source excerpts are bounded; consult the complete original CVE for context.
+
+Intelligence → Match Criteria supports explicit targeted NVD Match Criteria API 2.0 requests by public CVE ID or match UUID, or import of saved API JSON pages. The separate portable `cpe_match.sqlite` cache retains official match strings, timestamps, status, bounds, original records and associated dictionary names/UUIDs. Local cross-reference distinguishes active, deprecated, absent and conflicting dictionary records. No full-catalog mirror or automatic fetch is required. No device information is transmitted. Dictionary relationships do not establish installed software or device vulnerability.
+
+Exact-version research remains conservative: unsupported expressions, unresolved environmental conditions and uncertain version bounds require manual review. Arbitrary wildcard/escaped product identities and complete nested Boolean configuration evaluation are not supported. No confirmed-vulnerability verdict is produced.
+
+
+Evidence-supported remediation research and theme-aware operational feedback are the current candidate. See [Project Status](Project-Status) and [User Guide](User-Guide).
+
+### Configurable discovery and synchronization
+
+Network repeat intervals are configurable in minutes; CVE and CPE each have independent, explicitly authorized automatic synchronization schedules in days and a Sync now action. See [[User Guide|User-Guide]] for checkpoint migration, cancellation and scheduling.
