@@ -144,3 +144,54 @@ The generated PCAPs are ignored by Git; the reproducible generator is the public
 ---
 
 [Home](Home) · [Project Status](Project-Status) · [Architecture and Hardware](Architecture-and-Hardware) · [User Guide](User-Guide) · [Product Vision](Product-Vision) · [Contributing](Contributing) · [Security](Security) · [Development](Development) · [Offline Demonstration](Offline-Demonstration)
+
+## Separate expanded transport-rule demonstration (no network traffic)
+
+The new `--write-rule-fixture` mode of `ks_offline_demo_test` exports just one synthetic 37-record PCAP, separate from the original three-stage demo. It uses 10.77.0.0/24 and TEST-NET-1 addresses, UTC 2026-01-01 00:08:00–00:08:36, and no actual application payload. No sockets, replay or live scans.
+
+From the Release build, create a new ordinary-user portable lab without copying intelligence catalogs or production settings:
+
+```bash
+lab=$(mktemp -d "$HOME/KnetSentry-rules-demo.XXXXXXXX")
+install -m 0700 build/reboot-release/knetsentry "$lab/knetsentry"
+build/reboot-release/ks_offline_demo_test --write-rule-fixture "$lab/fixtures"
+printf '%s\n' "$lab"
+"$lab/knetsentry"
+```
+
+Do not start Network capture or discovery. In Settings verify all paths are inside this new lab, set raw/indexed retention to zero, disable raw recording and disable automatic completed recording indexing in Traffic. Use Settings → raw storage → Open data folder to locate the actual installation-specific raw directory. Copy only the fixture ending `0004.pcap` from the lab `fixtures/` directory into the lab raw directory. Click Traffic → Index saved captures and wait. Expect 37 indexed, zero skipped. Select the lab location in Alerts, use `10.77.0.1/24` with empty IPv6/additional scopes, and Analyze saved traffic. Expect five Review findings, 37 scoped / 37 examined, no correlation or partial warning. Inspect each supporting row; UDP rows must show UDP and the inbound administration row TCP port 3389. Never copy the fixture into your production data directory or replay it.
+
+| Rule | Source | Destination | Port | Count |
+| --- | --- | --- | --- | ---: |
+| UDP port diversity | 10.77.0.20 | 10.77.0.50 | Multiple | 12 |
+| UDP LAN peer diversity | 10.77.0.21 | Multiple LAN peers | 5355 | 8 |
+| UDP outside-subnet diversity | 10.77.0.22 | Multiple outside peers | Multiple | 12 |
+| UDP DNS-port diversity | 10.77.0.23 | Multiple outside peers | 53 | 4 |
+| Inbound administration port | 192.0.2.10 | 10.77.0.30 | 3389 | 1 |
+
+The independent consented DNS pattern-review GUI uses session-local parsed observations, not this PCAP. Its positive/negative synthetic tests are in `traffic_core` and `map_refresh`; do not generate large numbers of failed DNS requests merely for a rendered GUI test. In an ordinary approved session, inspect the new review button and its sample and evidence limits, then disable consent and confirm the button becomes unavailable. No matching pattern is a valid result.
+
+## Continuous detection qualification
+
+The existing `traffic_core` portable regression exercises synthetic transport threshold crossings, duplicate suppression, fixed-window separation, distinct constituent examples (including simultaneous crossings), IPv6/VLAN isolation, consented DNS response rules, lifecycle and bounded alert accounting. `map_refresh` exercises the new live alert viewer with injected in-memory observations, supporting examples and session reset; it does not start capture. The existing 37-record saved-rule fixture is unchanged and does not feed the live engine.
+
+The existing privileged `scripts/qualify_inline_bridge.sh` now adds one separate synthetic continuous-detection scenario within the same disposable gateway/client/appliance namespaces. It expects four review alerts: UDP port diversity, UDP LAN peer diversity, their correlation and a consented reported DNS base-RCODE 3 pattern. Recording and live indexing are disabled; unapproved VLAN traffic must not produce alerts. It checks two distinct constituent examples, final accepted-packet accounting and DNS consent clearing. No packets are sent to production interfaces or public addresses, and no external resolver is used. Run the ordinary private `--full-inline` acceptance once; no repeated CTests or real LAN scanning are required. Physical deployment remains a separate checkpoint.
+
+## Persistent alert history: isolated file-only demonstration
+
+After qualifying the Release build, close the normal installation. From the repository:
+
+```bash
+lab=$(mktemp -d "$HOME/KnetSentry-history-demo.XXXXXXXX")
+install -m 0700 build/reboot-release/knetsentry "$lab/knetsentry"
+build/reboot-release/ks_storage_db_test --write-history-fixture "$lab/fixtures"
+mkdir -m 0700 "$lab/KnetSentry-data"
+install -m 0600 "$lab/fixtures/alert_history.sqlite" "$lab/KnetSentry-data/alert_history.sqlite"
+"$lab/knetsentry"
+```
+
+The fixture uses three actual synthetic detector emissions (UDP port diversity, UDP peer diversity, correlation), a synthetic session UUID, fictional private endpoints and no sockets. It creates a new fixture directory only; do not copy it into a real installation. No sudo/capture capability needed. Open Alerts → history; expect three Alert only rows, newest correlation with constituent IDs 1 and 2 and distinct accepted ordinals. Open, investigate, resolve, reopen and resolve that incident. Verify active deletion protection and five transitions; close/relaunch the lab and verify state persists and retention is unchecked. Delete one resolved or alert-only row with confirmation; verify the remaining rows survive. Optionally use the prune control in the lab only. A read-only `PRAGMA integrity_check; PRAGMA foreign_key_check;` against the lab database should return `ok` and no foreign-key rows. The existing `storage_db`, `traffic_core`, `map_refresh`, `storage_pool` and privileged worker fixture extend deterministic coverage without new named CTests.
+
+## File-only vulnerability context qualification
+
+In a disposable ordinary-user portable laboratory (not the normal installation), run `ks_storage_db_test --write-correlation-fixture NEW_DIRECTORY` and `ks_applicability_test --write-correlation-catalog NEW_DIRECTORY`. These generate three synthetic history alerts, prior/later historical SSH claims and two synthetic CVE records; no sockets, replay, scan or egress. Place the generated alert_history.sqlite and cve.sqlite inside the laboratory KnetSentry-data root. Launch the laboratory once to establish its isolated indexed storage, close it and copy the generated software.sqlite to the installation-specific indexed data folder. Retention must be zero for this deterministic historical fixture. Select the newest correlated UDP history row and open local vulnerability context: exactly one prior OpenSSH 9.2p1 address candidate, not the later 9.3p1 claim. Product-only research returns synthetic CVE-2025-99001 and CVE-2025-99002; historical version comparison returns only synthetic CVE-2025-99001 as an upstream lead. No verified installed version, service association or exploitation is established. Select source criteria/remediation; verify incident state is unchanged. Do not copy these synthetic stores into a real installation.
