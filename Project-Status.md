@@ -324,3 +324,54 @@ Persistent alert history candidate adds separate default-off transport history c
 PR #334 (`34e0431`) merged per maintainer, 7/7 hosted checks; supplied full-inline log 2026-12-13T10:05:51Z–10:08:38Z confirms 16/16 Release and 16/16 sanitizer CTests and worker history handoff. HISTORY-01/02 accepted: rendered three-row history, five lifecycle transitions, reopen for active protection and explicit deletion/pruning; production SQLite integrity OK and all six session accounting checks pass. The laboratory SQL transcript is incomplete; rendered evidence and automated regression establish the positive lifecycle. HISTORY-03 remains physical. 113/113 public baseline files matched.
 
 New candidate: operator-selected local vulnerability context from packet, saved/live defensive evidence and persistent incident history. Bounded prior historical address candidates, explicit scoped key and storage provenance, no automatic identity or confirmed applicability. Product-only vs historical upstream-version research through existing read-only CVE engine, criteria and remediation; tagged IPv6/VLAN/unknown-time and decoded DNS-alert context unsupported. No new schema or production privilege; no research persisted or transmitted. Optimized and leak-enabled standalone SQLite storage and applicability regressions pass; full-shadow syntax gate passes; file-only synthetic stores integrity OK. Portable CMake Release build was interrupted before final test executable linked; no portable CTest PASS claimed for this candidate. Qt6 SDK unavailable; native GUI integration and full-inline/hosted acceptance pending. Next after merge: sustained operational qualification on Raspberry Pi 3B+ and larger systems.
+
+## RECLAIM-01 — portable architecture, policy and configuration
+
+PR #335 (`d426824`) merged per maintainer. Supplied baseline full-inline log 2026-12-13T17:09:00Z–17:11:34Z: 16/16 Release and 16/16 sanitizer, full-shadow and isolated worker fixtures PASS. Seven hosted jobs and VULNCTX-01/02 accepted; three synthetic SQLite integrity checks OK. Continuous monitoring implementation milestones 1–13 complete; sustained physical hardware qualification is deferred to the private SUSTAIN campaign. Maintainer adopted fixed RECLAIM-01–12 before resuming public M10–M14.
+
+RECLAIM-01 candidate: current portable policy, platform/resource/dependency and retirement register, threat model and verification matrix, shared schema-v1 settings validation and valid legacy migration, fail-closed startup and invalid scheduled-NVD preference refusal. No database migration, new capture path, privilege, dependency or CTest names. New config and schedule tests extend existing storage_pool/map_refresh. Portable-core Release and ASan/UBSan 3/3 each passed in development (Qt-free regression only); Qt6 SDK missing, native desktop configuration blocked, new Qt tests and manual/hosted/inline qualification pending. Next RECLAIM-02 only after actual acceptance.
+
+RECLAIM-01 corrective candidate (same PR): initial workstation Release build, full-shadow and isolated inline fixtures passed; Release CTests 15/16, `storage_pool` failed at repeated malformed-settings refusal (line 96), sanitizer preset not reached. Qt shared INI cache/per-instance parse status is the likely failure mechanism; exact failed fixture was not logged. Added independent bounded byte validation and named repeated-refusal/recovery regressions. Corrective native acceptance, CFG-01/02 and hosted CI remain pending.
+
+
+## RECLAIM-02 — OCSF-aligned normalization
+
+PR #336 accepted (32/32 local CTests, seven hosted jobs, CFG-01/02 PASS). RECLAIM-02 candidate delivered; portable Release and leak-enabled ASan/UBSan 3/3 each, full-shadow PASS. Qt GUI/export runtime, full local acceptance, NORM-01/02 and hosted jobs pending. RECLAIM-03 next after acceptance.
+
+RECLAIM-02 corrective candidate: the initial workstation Release build stopped at the saved-asset preview callback in `window.cpp:1168` (`-Werror=misleading-indentation`). The callback now uses explicit braces and separate statements with unchanged behavior; strict warnings remain enabled. No CTests, inline fixtures or sanitizer preset were reached in the failed run. Corrective acceptance, NORM-01/02 and hosted CI remain pending.
+
+
+## RECLAIM-03: operational audit and evidence integrity
+
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+
+
+## RECLAIM-04: Scoped asset observations and relationships
+
+The portable application adds a separate opt-in `asset_history.sqlite` with 4096 observations / 30 days, 200 rows per page and bounded batches. Discovery interface claims, authorized DHCP imports, saved software references and sampled capture flow edges retain their own exact acquisition scope and observed times. IPv6/tagged edges have no inferred MAC; routed endpoints are never attributed to a gateway MAC. Event-time queries exclude later claims and preserve expiry and conflict; one candidate is not verified identity. No automatic merging, product attribution or extra traffic. Consent defaults off at launch and requires separate existing operation approvals. No historical backfill. See repository `docs/ASSET_HISTORY.md` for policy, source limitations and resource budgets. Existing physical campaign remains deferred.
+
+RECLAIM-03 accepted (PR #338): 32/32 local, AUDIT-01–03 passed; six hosted successes and macos-15 queued, maintainer accepted runner availability exception. RECLAIM-04 candidate; desktop acceptance and hosted CI pending.
+
+RECLAIM-04 corrective candidate: initial workstation Release build, shadow checks and isolated bridge passed; 15/16 Release CTests, stopped at stale four-action device-menu assertion. Corrective five-action regression covers mouse, keyboard, direct menu, scoped history navigation, no implicit consent and reassignment refusal. Full corrective acceptance, manual qualification and hosted CI remain pending.
+
+
+## RECLAIM-05 — Authorized local log ingestion
+
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+
+
+## RECLAIM-06 — rule registry and policy
+
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+
+
+### Unified event explorer
+
+See [[Unified-Event-Explorer]] for bounded local search, exact source recheck, partial source coverage and private page export.
+
+See [[Notification Center|Notification-Center]] for local notice history, privacy, and optional desktop attention.
+
+RECLAIM-08 accepted (#343; all three manual tests and seven hosted checks). RECLAIM-09 candidate adds the [[SOC Dashboard and Wallboard]]; workstation and CI qualification pending.
+
+
+RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.

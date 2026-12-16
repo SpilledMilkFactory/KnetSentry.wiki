@@ -195,3 +195,20 @@ The fixture uses three actual synthetic detector emissions (UDP port diversity, 
 ## File-only vulnerability context qualification
 
 In a disposable ordinary-user portable laboratory (not the normal installation), run `ks_storage_db_test --write-correlation-fixture NEW_DIRECTORY` and `ks_applicability_test --write-correlation-catalog NEW_DIRECTORY`. These generate three synthetic history alerts, prior/later historical SSH claims and two synthetic CVE records; no sockets, replay, scan or egress. Place the generated alert_history.sqlite and cve.sqlite inside the laboratory KnetSentry-data root. Launch the laboratory once to establish its isolated indexed storage, close it and copy the generated software.sqlite to the installation-specific indexed data folder. Retention must be zero for this deterministic historical fixture. Select the newest correlated UDP history row and open local vulnerability context: exactly one prior OpenSSH 9.2p1 address candidate, not the later 9.3p1 claim. Product-only research returns synthetic CVE-2025-99001 and CVE-2025-99002; historical version comparison returns only synthetic CVE-2025-99001 as an upstream lead. No verified installed version, service association or exploitation is established. Select source criteria/remediation; verify incident state is unchanged. Do not copy these synthetic stores into a real installation.
+
+
+## RECLAIM-02 — OCSF-aligned normalization
+
+Reuse the isolated 37-record rule PCAP and three-alert history fixture for normalization preview; inspect the 4001 and 2004 class mappings, derived alert time and base incident transition. Export only synthetic retained rows and validate JSON. No network generation or production fixture import.
+
+
+## RECLAIM-04: Scoped asset observations and relationships
+
+The portable application adds a separate opt-in `asset_history.sqlite` with 4096 observations / 30 days, 200 rows per page and bounded batches. Discovery interface claims, authorized DHCP imports, saved software references and sampled capture flow edges retain their own exact acquisition scope and observed times. IPv6/tagged edges have no inferred MAC; routed endpoints are never attributed to a gateway MAC. Event-time queries exclude later claims and preserve expiry and conflict; one candidate is not verified identity. No automatic merging, product attribution or extra traffic. Consent defaults off at launch and requires separate existing operation approvals. No historical backfill. See repository `docs/ASSET_HISTORY.md` for policy, source limitations and resource budgets. Existing physical campaign remains deferred.
+
+Generate ten isolated synthetic rows using `ks_storage_db_test --write-asset-fixture <empty-directory>`, then view in a disposable portable application data folder. No network activity.
+
+
+## RECLAIM-06 — rule registry and policy
+
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.

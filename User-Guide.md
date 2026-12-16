@@ -426,3 +426,48 @@ History retains up to 4096 rows; at capacity a new batch is refused rather than 
 In Traffic, select a saved or live packet and choose **Research selected packet vulnerability context...**. In Alerts, select a saved finding, continuous transport alert, or persistent history row and choose **Research local vulnerability context...**. A dialog shows the evidence identity, reference UTC, endpoints and observed VLAN. It lists up to 20 prior historical TCP-inspection product claims at the exact supplied endpoint addresses (up to 30 days earlier, indexed retention still applies). Only untagged IPv4 is supported by the old inventory schema; the dialog explains unsupported, missing or partial evidence. DNS-derived live alerts do not enable this action. Different scoped MAC keys or locations are shown separately. No current-device or alert-time identity is established, no port-to-product inference, and historical software may have changed.
 
 Select a specific historical row; the observation ID, reported product/version, scoped key and original local store are shown. Choose **Research selected product (any version)** for product associations or **Compare historical reported version** for existing upstream CPE-version leads. Select a CVE to view retained source criteria, or choose **Research selected CVE remediation locally...**. The existing current local catalog is required; import/sync separately if unavailable. Continue a partial catalog pass, stop research, or close the dialog. Selection changes discard previous results. No scans, network requests, automatic incident changes or saved research results. No match is not a clean-device or clean-network guarantee. The current local catalog is not a historical catalog snapshot. Use independent firmware/version and device identity evidence before declaring applicability.
+
+## Versioned portable configuration and recovery
+
+Settings displays the schema and supported operating-mode distinction. On first launch with no INI, KnetSentry creates schema v1. A valid pre-v1 settings.ini is stamped on launch, preserving the UUID, storage pools, aliases and preferences; the previously effective reserve floor remains 16 MiB. There is no database migration. Raw recording preferences persist, but capture and discovery require fresh approval; live Traffic, decoded metadata and history retention do not automatically enable. Previously approved scheduled CVE/CPE sync may resume with valid settings/checkpoint. The [portable policy](Architecture-and-Hardware#current-portable-policy) documents allowed fields, security constraints and platform capabilities.
+
+Close KnetSentry before backing up, editing or restoring its INI. Keep a private copy of `KnetSentry-data/settings.ini` with the existing data and external volume configuration. Do not delete an INI to fix an error: losing its original ID can orphan its role directories. Unsupported versions, malformed security settings, nonregular/redirected or oversized INIs refuse normal startup and show a plain-text diagnostic. Restore a known-good compatible file (same original ID and storage locations) while the app is closed, or correct the invalid field with the documented range; never overwrite existing databases. Do not turn off filesystem safeguards or run the GUI with sudo. No alternate home/tmp settings are used. Use an isolated disposable portable directory to test malformed settings, not your actual installation.
+
+RECLAIM-01 configuration recovery: close KnetSentry before restoring a known-good settings.ini. If interrupted validation left a private `.settings-check-*.ini` scratch file, it may be removed while the application is closed; do not remove the authoritative settings.ini or evidence folders.
+
+
+## RECLAIM-02 — OCSF-aligned normalization
+
+Preview normalized packet, flow, protocol, finding, retained alert, transition, saved asset/software or capture checkpoint through existing views. Eligible retained summaries can be individually exported to a chosen directory; live and computed observations are preview only. See [mapping contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/EVENT_NORMALIZATION.md).
+
+
+## RECLAIM-03: operational audit and evidence integrity
+
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+
+
+## RECLAIM-04: Scoped asset observations and relationships
+
+The portable application adds a separate opt-in `asset_history.sqlite` with 4096 observations / 30 days, 200 rows per page and bounded batches. Discovery interface claims, authorized DHCP imports, saved software references and sampled capture flow edges retain their own exact acquisition scope and observed times. IPv6/tagged edges have no inferred MAC; routed endpoints are never attributed to a gateway MAC. Event-time queries exclude later claims and preserve expiry and conflict; one candidate is not verified identity. No automatic merging, product attribution or extra traffic. Consent defaults off at launch and requires separate existing operation approvals. No historical backfill. See repository `docs/ASSET_HISTORY.md` for policy, source limitations and resource budgets. Existing physical campaign remains deferred.
+
+
+## RECLAIM-05 — Authorized local log ingestion
+
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+
+
+## RECLAIM-06 — rule registry and policy
+
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+
+
+### Unified event explorer
+
+See [[Unified-Event-Explorer]] for bounded local search, exact source recheck, partial source coverage and private page export.
+
+See [[Notification Center|Notification-Center]] for local notice history, privacy, and optional desktop attention.
+
+See [[SOC Dashboard and Wallboard]] for bounded local live/retained charts, aggregate-only display, independent pause and acquisition/privacy limits.
+
+
+RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.

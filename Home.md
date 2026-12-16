@@ -146,3 +146,44 @@ Traffic → Protocol metadata... → Review DNS patterns... performs a one-time,
 ### Local vulnerability context from network observations
 
 Traffic packet selection (saved or live), saved findings, continuous transport alerts and retained incidents now offer local vulnerability context research. Review bounded historical address candidates, explicitly select a scoped software claim, then research any version or compare the reported historical version against the current local CVE catalog. This is not automatic device identity, a verified installed version, confirmed applicability or exploitation. Tagged VLAN and IPv6 associations are unsupported by the existing software-history schema; no scans or public requests are made by this path.
+
+## Current portable policy (RECLAIM-01)
+
+See [portable architecture, platform capabilities and configuration schema](Architecture-and-Hardware#current-portable-policy) and [current threat model and verification matrix](Security#current-threat-model). Valid legacy settings migrate in place to schema v1 without replacing the installation ID, pools or databases. Malformed security-sensitive settings or unsupported versions block startup; retain a known-good INI backup. Capture/discovery and separate session metadata/history consent are not restored as active monitoring. Previously explicitly approved NVD schedules remain supported. RECLAIM-01–12 precede public M10–M14; prolonged physical Pi qualification is deferred until the feature set is ready.
+
+
+## RECLAIM-02 — OCSF-aligned normalization
+
+RECLAIM-02 adds OCSF-aligned normalized evidence previews and individually approved local export for eligible retained summaries. The projection is partial, not upstream-conformant OCSF JSON.
+
+
+## RECLAIM-03: operational audit and evidence integrity
+
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+
+
+## RECLAIM-04: Scoped asset observations and relationships
+
+The portable application adds a separate opt-in `asset_history.sqlite` with 4096 observations / 30 days, 200 rows per page and bounded batches. Discovery interface claims, authorized DHCP imports, saved software references and sampled capture flow edges retain their own exact acquisition scope and observed times. IPv6/tagged edges have no inferred MAC; routed endpoints are never attributed to a gateway MAC. Event-time queries exclude later claims and preserve expiry and conflict; one candidate is not verified identity. No automatic merging, product attribution or extra traffic. Consent defaults off at launch and requires separate existing operation approvals. No historical backfill. See repository `docs/ASSET_HISTORY.md` for policy, source limitations and resource budgets. Existing physical campaign remains deferred.
+
+
+## RECLAIM-05 — Authorized local log ingestion
+
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+
+
+## RECLAIM-06 — rule registry and policy
+
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+
+
+### Unified event explorer
+
+See [[Unified-Event-Explorer]] for bounded local search, exact source recheck, partial source coverage and private page export.
+
+See [[Notification Center|Notification-Center]] for local notice history, privacy, and optional desktop attention.
+
+See [[SOC Dashboard and Wallboard]] for bounded local live/retained charts, aggregate-only display, independent pause and acquisition/privacy limits.
+
+
+RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.

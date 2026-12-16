@@ -106,3 +106,91 @@ Separate default-off history consent is sampled before each approved capture. It
 ## Observation vulnerability context boundary
 
 Local observation research is read-only and operator initiated. Exact address equality with a retained software claim is a weak lead, never a MAC/host identity assertion, service verification, installed version verification, CVE exploitation or automatic incident decision. Only untagged IPv4 and a known positive reference time are supported; tagged VLAN/IPv6 and DNS-derived alerts do not receive automatic historical attribution. Reject noncanonical scoped keys, malformed products and claims outside the preceding 30 days or indexed retention. Distinct scoped identities and stores remain separate. No DNS names or payloads are read for this correlation. Existing SQLite path/NOFOLLOW controls and cooperative bounds apply; interrupted/offline/limited lookup is marked partial. The existing read-only CVE assessment displays product associations or historical upstream-version leads; current catalog data may postdate the event. No reference URL is opened automatically, no external request or remediation execution, no database mutation or new persistence. This is maintainer self-review, not an independent security audit.
+
+## Current threat model
+
+Supersedes the distributed threat-model assumptions of historical [M0.3 #3](https://github.com/SpilledMilkFactory/KnetSentry/issues/3) and [PR #146](https://github.com/SpilledMilkFactory/KnetSentry/pull/146). Reclaim protected assets, boundaries, abuse cases, risk tracking and verification ownership; the old agent/daemon trust boundaries are not active. This is a maintainer engineering assessment, not independent audit, formal assurance, or release sign-off. See [portable policy](Architecture-and-Hardware#current-portable-policy) for concrete platform, configuration and resource requirements. IDs below use the current `TB-P*`/`TH-P*` namespace; historical IDs remain in Git and are not silently reassigned.
+
+### Assets and adversaries
+
+Protect scope/authorization and configuration, capture availability, local evidence (raw PCAP, packet index, session provenance, software history, transport alerts/incident transitions), memory-only observations and names, local intelligence catalogs and their provenance, operator decisions, executable/dependency integrity, and network forwarding availability. Protect confidentiality, integrity and availability separately. Untrusted LAN endpoints, spoofed traffic and hostile peers can supply crafted headers, false identities and high volume. An operator can accidentally authorize the wrong input, type private data into a public search, enable retention or delete evidence. Imported local files/catalogs may be crafted or stale. A malicious local user/process or removable-media provider may replace writable settings, databases or paths; administrator/OS compromise is outside the application's ability to contain. A malicious upstream, DNS/proxy, CA compromise or dependency update may affect source trust. Power/network loss and full/slow storage need not be malicious. Future logs, event export and AI add trust boundaries only when implemented.
+
+### Trust boundaries
+
+| ID | Boundary and data flow | Enforcement / residual |
+|---|---|---|
+| TB-P01 | Operator → scope, capture/discovery and independent consent | Explicit confirmation; in-memory authorization, no silent resume; operator error remains possible |
+| TB-P02 | Network/NIC → libpcap → accepted metadata | BPF plus structural and exact scope/VLAN parsing; no packet injection; spoofing and incomplete visibility remain |
+| TB-P03 | Acquisition → bounded memory/recording/history consumers | Bounded queues, separate counters and joined shutdown; same process, no privilege separation |
+| TB-P04 | Portable INI/local storage → application | Version/shape/range/path validation, per-volume identity, prepared SQL; no hostile-local-writer or concurrent-replacement guarantee |
+| TB-P05 | Explicitly selected evidence/import → local parser/index | Bounds, source identity and read-only paths where applicable; input is not proof of capture authorization |
+| TB-P06 | Public NVD/MITRE → TLS/import → catalogs | Explicit authorization, fixed providers, bounded import, no automatic private evidence egress; trust store and upstream content untrusted |
+| TB-P07 | Historical/derived data → UI, clipboard and operator | Source/uncertainty labels, consent boundaries; clipboard/screenshots and operator choices can disclose data |
+| TB-P08 | OS, administrator, binary and dependencies → whole process | Ordinary user, reviewed fixed executable, external access provisioning; no daemon sandbox, full process retains capability |
+| TB-P09 | Physical Linux bridge → gateway/LAN forwarding | Read-only topology and input validation; kernel forwarding independent of app but not power/hardware loss |
+| TB-P10 | Future explicit logs/normalization/export/AI → data and UI | Not implemented here; require bounded parsing, provenance, privacy and separate review in assigned milestones |
+
+### Risks and verification ownership
+
+Status is for the **accepted PR #335 baseline** or the new candidate as stated. Existing CTests/fixtures are mapped to evidence, not a claim of exhaustive adversarial coverage. All new desktop tests and the full native run are pending maintainer qualification. Physical IDs refer to the private ledger, not public network details.
+
+| Threat ID / boundary | Abuse case | Mitigation / invariant | Verification owner and evidence | Remaining risk / tracking |
+|---|---|---|---|---|
+| TH-P01 / TB-P01,04 | Corrupt, oversized or future-version configuration silently activates retention, recording, schedule or new identity | Reject unsupported security settings before normal startup; preserve valid ID/pools and legacy approvals | RECLAIM-01 `storage_pool`, `map_refresh`, CFG-01/02; new tests pending desktop | Qt codec and local writer trust; no authenticated configuration or live reload |
+| TH-P02 / TB-P01,02 | Unauthorized probe or out-of-scope capture, incorrect tag/family | Active scope validation, source binding, selected input/topology and independent passive classification | `discovery_core`, `loopback_probe`, `pcap_filter`, `traffic_core`, full-inline; baseline accepted | OS route selection, address spoofing and topology races; SUSTAIN-02, M13 |
+| TH-P03 / TB-P02,03 | Crafted Ethernet/IPv4/IPv6/TCP/UDP/DNS or truncated headers | Structural length checks, bounded extension parsing, unsupported data unknown, no reassembly/injection | `traffic_core`, `packet_index`, `pcap_filter`, isolated DNS and sanitizer fixtures | Parser defects, encrypted traffic and new formats; M13 fuzz/adversarial review |
+| TH-P04 / TB-P02,07 | Spoofed addresses, banners or historical identity cause false attribution | Scope separation, weak claims labeled, version and product evidence separated | `identity_core`, `cve_applicability`, `storage_db`, `map_refresh`; VULNCTX-01/02 | Event-time MAC/VLAN/IPv6 binding missing; RECLAIM-04, M10 |
+| TH-P05 / TB-P03,09 | Flood exhausts CPU/RAM/queues, blocks forwarding or hides detection pressure | Collection bounds, refusal/drop/eviction counters; one approved capture handle; kernel forwards independently | `traffic_core` pressure/concurrency, isolated forwarding/loss; baseline accepted | Not hard total RSS/latency/throughput limits; SUSTAIN-02/03/05/06, public M14 |
+| TH-P06 / TB-P04 | Changed mount, symlink, wrong database, full disk or partial write | Private portable root, per-role device/root checks, reserve, SQLite prepared transactions and schema checks | `storage_pool`, `storage_db`, `packet_index`, `offline_demo` | TOCTOU, local tampering, sudden disconnect and OS ACL differences; RECLAIM-03, SUSTAIN-04/06/07 |
+| TH-P07 / TB-P04,05,07 | Retained artifact tampered/deleted or false provenance inferred | Original IDs/time and explicit missing/partial evidence; current database integrity checks | `storage_db`, `packet_index`, history and observation tests | No cryptographic custody guarantee; RECLAIM-03, public M11 |
+| TH-P08 / TB-P01,03,07 | Sensitive payloads/names/alerts retained or disclosed without consent | Separate recording/full frame/live metadata/history controls; memory-only DNS clearing and no DNS-derived history | `traffic_core`, `storage_db`, `map_refresh`, inline worker history fixture | Memory not securely erased, raw headers may contain data; clipboard and backups; RECLAIM-02/03/08, M13 |
+| TH-P09 / TB-P06,07 | Private data sent to intelligence provider or malicious redirect/record execution | Explicit public terms/dates/offsets, no automatic device-to-feed join, manual redirects and plain-text source refs | `cve_intelligence`, `cpe_intelligence`, `cve_applicability`, `attack_intelligence`, `map_refresh` | Operator may type sensitive search; system reverse DNS and public HTTPS proxy/CA risks; M13 |
+| TH-P10 / TB-P04,06 | Corrupt/stale/untrusted catalogs or unsupported version interpreted as confirmed exploit | Bounded transactional imports, source provenance, explicit product/version interpretation | `cve_intelligence`, `cpe_intelligence`, `cve_applicability`, `attack_intelligence`; VULNCTX-01 | Catalog freshness, backports/configurations and external trust; M13 |
+| TH-P11 / TB-P03,04,07 | Repeated events or overlapping correlation cause false incident or stale state overwrite | Bounded deduplication, exact scope, distinct examples; operator-managed incidents and version checks; protect active incidents | `traffic_core`, `defensive_findings`, `storage_db`, `map_refresh`, inline fixture | Fixed thresholds/windows, false negatives/positives; RECLAIM-06, public M10/M11 |
+| TH-P12 / TB-P03,04,09 | Abrupt exit, hardware failure, topology change or storage loss drops evidence or disrupts LAN | Worker stop/join/drain, checkpoint, pending diagnostics, topology refusal; no automatic bridge modification | `loopback_probe`, `storage_pool`, `map_refresh`, full-inline; DETECT-02 | Crash/power failure and physical inline availability not certified; SUSTAIN-04/06 |
+| TH-P13 / TB-P08 | Local privilege misuse or compromised supply chain | Normal-user GUI, administrator-installed root-owned capture executable, no agent/daemon/NET_ADMIN; pinned checkout, strict builds | Existing CI, manual capability/hash identity, security review | Process-level raw access, package/driver/ABI/license review outstanding; M13/M15 |
+| TH-P14 / TB-P05,10 | Malformed imported logs or normalized events, export/notification leak, later AI injection | Not implemented; require explicit local import, typed source/unknowns, bounded export, consent and adversarial fixtures before release | RECLAIM-02/03/05/07/08, M12/M13 (planned) | Do not claim protections for unimplemented features |
+| TH-P15 / TB-P07,09 | Quiet/no-match or green status mistaken for secure network or full coverage | Explicit unavailable/partial/observed labels; no exploit verdict | Existing saved/live viewer and GUI regressions; RECLAIM-09/10/11/12 future | Human interpretation and unobservable paths; SUSTAIN-02/05 |
+
+### Verification gates
+
+Every implementation PR preserves existing strict warnings, named CTest inventory, isolated namespace fixture, negative consent/scope behavior, privacy and source evidence labels. Full-inline runs use early sudo only for the disposable Linux namespace fixture; never scan the production LAN to manufacture a positive alert. Reuse the one execution of each named CTest per preset in one acceptance run. Qualification must distinguish portable-core Windows/macOS jobs from native desktop and physical tests. Record exact source revision, tested executable bytes, actual observed results, unexecuted tests and failures. Evidence for RECLAIM-01 requires existing 16+16 desktop CTests including config and schedule regressions, isolated fixture, rendered CFG-01/02, seven hosted jobs; sustained physical performance remains explicitly deferred. Independent audit and adversarial fuzzing remain public M13 rather than a claim of present verification. No new security feature is accepted merely by documenting an intended mitigation.
+
+RECLAIM-01 correction: malformed INI validation is independent of the Qt filename cache; a bounded owner-only scratch snapshot in the portable settings directory is removed after parsing. Unchanged bytes reuse a SHA-256-keyed verdict; interrupted processes may leave private scratch files. The original settings are not rewritten by validation. Corrective native tests pending.
+
+
+## RECLAIM-02 — OCSF-aligned normalization
+
+Normalized data preserves provenance/uncertainty and does not include raw payload or passive DNS names. Temporary sources are preview only. Retained export requires separate explicit approval, unique local file and directory selection. Exports may contain private identifiers; no automatic retention, encryption or integrity guarantee. See [mapping contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/EVENT_NORMALIZATION.md).
+
+
+## RECLAIM-03: operational audit and evidence integrity
+
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+
+
+## RECLAIM-04: Scoped asset observations and relationships
+
+The portable application adds a separate opt-in `asset_history.sqlite` with 4096 observations / 30 days, 200 rows per page and bounded batches. Discovery interface claims, authorized DHCP imports, saved software references and sampled capture flow edges retain their own exact acquisition scope and observed times. IPv6/tagged edges have no inferred MAC; routed endpoints are never attributed to a gateway MAC. Event-time queries exclude later claims and preserve expiry and conflict; one candidate is not verified identity. No automatic merging, product attribution or extra traffic. Consent defaults off at launch and requires separate existing operation approvals. No historical backfill. See repository `docs/ASSET_HISTORY.md` for policy, source limitations and resource budgets. Existing physical campaign remains deferred.
+
+
+## RECLAIM-05 — Authorized local log ingestion
+
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+
+
+## RECLAIM-06 — rule registry and policy
+
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+
+
+### Unified event explorer
+
+See [[Unified-Event-Explorer]] for bounded local search, exact source recheck, partial source coverage and private page export.
+
+See [[Notification Center|Notification-Center]] for local notice history, privacy, and optional desktop attention.
+
+See [[SOC Dashboard and Wallboard]] for bounded local live/retained charts, aggregate-only display, independent pause and acquisition/privacy limits.
+
+
+RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.
