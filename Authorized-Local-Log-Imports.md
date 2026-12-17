@@ -29,4 +29,7 @@ File I/O is synchronous but bounded by record/byte limits; slow media may still 
 
 ## RECLAIM-06 — rule registry and policy
 
-See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. RECLAIM-06 accepted (PR #341; workstation, RULEPOL-01–03 and all seven hosted checks passed). Native non-Linux desktop and physical qualification remain separate.
+
+
+Qualification history and current limitations: [Project Status](Project-Status#current-checkpoint-after-reclaim-12).

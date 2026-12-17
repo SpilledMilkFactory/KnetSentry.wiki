@@ -31,3 +31,6 @@ Choose an exact record from the selector beneath the edge table. The read-only n
 Select either original endpoint from the context selector and choose Research software claims by IP or Research retained alerts by IP. This opens the unified explorer with the source and IP prefilled; press Search / refresh there. These are explicit, address-only contextual searches across scopes and time, not identity, vulnerability applicability or causal attribution. Review source scope and time before interpreting results. For historical identity, use the existing scoped asset history. No graph export, arbitrary query language, remote UI or external research request.
 
 Local path, endpoint and scope details are private; unlike the SOC wallboard this view is not redacted. Only use it where displaying private evidence is appropriate. Source queries use the existing bounded read-only paths with cooperative cancellation; slow/unavailable filesystem operations may delay cancellation or closing. Physical responsiveness and rendered cross-platform behavior require qualification.
+
+
+Qualification history and current limitations: [Project Status](Project-Status#current-checkpoint-after-reclaim-12).

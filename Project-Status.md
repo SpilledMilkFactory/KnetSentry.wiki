@@ -4,6 +4,58 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Project status
 
+**Status note (2026-12-16 local / 2026-12-17 UTC):** RECLAIM-12 is maintainer-qualified; see [Project Status](Project-Status#current-checkpoint-after-reclaim-12). Earlier candidate descriptions, test counts and planned increments below are historical development records, not current availability or outstanding acceptance gates. Current portable policy and threat model take precedence.
+
+## Current checkpoint after RECLAIM-12
+
+**Implementation and qualification accepted:** RECLAIM-01–12. The final increment, [PR #347](https://github.com/SpilledMilkFactory/KnetSentry/pull/347) (feature commit `b59b556`), reclaims portable workspace, visual feedback and accessibility. The maintainer confirmed all three manual GUI tests passed, including repeated steps not separately screenshotted. At the recorded qualification checkpoint PR #347 was open, with seven successful checks and no merge conflicts. The qualification record does not establish a subsequent merge.
+
+| Increment | PR | Qualified capability |
+| --- | --- | --- |
+| RECLAIM-01 | #336 | Portable versioned configuration, threat model, retirement policy |
+| RECLAIM-02 | #337 | OCSF-aligned normalized event preview and export |
+| RECLAIM-03 | #338 | Operational journal, evidence integrity and protected retention |
+| RECLAIM-04 | #339 | Scoped historical asset claims and relationships |
+| RECLAIM-05 | #340 | Authorized minimized local log import |
+| RECLAIM-06 | #341 | Versioned defensive rule registry and temporary policy |
+| RECLAIM-07 | #342 | Bounded unified event explorer and exact recheck |
+| RECLAIM-08 | #343 | Local notification center and optional desktop attention |
+| RECLAIM-09 | #344 | SOC Dashboard and aggregate wallboard |
+| RECLAIM-10 | #345 | Directed observed communication and asset relationships |
+| RECLAIM-11 | #346 | Investigative timeline and explicit evidence navigation |
+| RECLAIM-12 | #347 | [Workspace and Accessibility](Workspace-and-Accessibility); presentation-only adaptive layout |
+
+### Final qualification evidence
+
+| Gate | Result |
+| --- | --- |
+| Ubuntu workstation acceptance, 2026-12-17 02:58:45–03:03:19 UTC | PASS, `--full-inline`; Release 26/26, ASan/UBSan 26/26 (52 named test executions overall), targeted full-shadow diagnostic and isolated bridge/worker fixtures PASS. |
+| Rendered GUI | WORKSPACE-01, WORKSPACE-02 and WORKSPACE-03 PASS by maintainer report; see [Workspace and Accessibility](Workspace-and-Accessibility). Screenshots corroborate timeline, filtering, status, source relationships and pane behavior. |
+| Hosted checks on PR #347 | 7/7 PASS: Debian 12 desktop AMD64 and ARM64, Linux sanitizers, macOS Intel and ARM portable core, Windows x64 and ARM portable core. No runner-availability exception was needed at this checkpoint. |
+| Isolated file-backed qualification, 2026-12-17 04:41:57 UTC | Seven source fixture SHA-256 checks and six SQLite integrity checks PASS; 37 packets, 1,048 IP bytes and 26 directed packet edges; three asset communication claims/four directions; two incident decisions with clock rollback, two software claims, a checkpoint and three imported log claims (one unknown occurrence UTC); original fixtures and history preserved. |
+| Populated offscreen timeline fixture | Release 597 µs; sanitizer 1,069 µs. These are observed fixture render timings, not sustained throughput, capture latency or physical Pi measurements. |
+| Installed development executable | Maintainer verified byte equality with qualified Release executable and matching SHA-256 `800e6f323fa231a597db5351f9441bc305b9a1455511335cdb6c64b3976e34aa`; Linux raw capability `cap_net_raw=ep`; ordinary-user launch. |
+
+No new software deferral or further RECLAIM coding increment is created. The existing physical qualification ledger remains separate: ASSET-03A (real authorized DHCP export), SUSTAIN-01–08 (Pi 3B+, larger-system and actual native OS/resource/storage/recovery tests), and other still-applicable recorded physical tests. Native Windows/macOS desktop/capture is not certified by portable-core CI. No independent audit, real-world full LAN coverage, lossless capture or sustained physical performance claim is made.
+
+## Public milestone re-entry
+
+The maintainer's stated next phase is the existing public M10–M14 issue sequence. The archived RECLAIM reconciliation register maps 88 legacy issue IDs to accepted portable functionality, intentional retirement or later/deferred work, using the archived roadmap and repository source. It does not establish a fresh review of every live GitHub issue body. Before editing public issue descriptions or beginning M10 implementation, verify current issue bodies, milestone titles/IDs and acceptance criteria, reconcile against the portable baseline and obtain maintainer approval for any necessary scope changes. Do not reopen historical closed issues merely to recreate retired architecture. The remaining review is a planning/documentation gate, not RECLAIM-13.
+
+| Public milestone | Portable direction to reconcile with actual issue bodies |
+| --- | --- |
+| M10 | Advanced analysis: bounded, explainable evidence and correlation, supported rule import and explicit uncertainty. |
+| M11 | Investigation/case management: local evidence references, operator decisions, bounded reports and playbooks, explicit missing/changed evidence. |
+| M12 | Optional offline AI: opt-in, evidence-grounded, bounded local processing; no dependency for ordinary monitoring. |
+| M13 | Security qualification: adversarial inputs, privilege/authorization, storage and independent verification. |
+| M14 | Reliability/recovery: portable backup/restore, failure behavior and consolidated physical qualification. |
+
+M15 packaging and M16 optional KDE/community work remain later. These are roadmap directions, not newly implemented features or verified live issue titles. The current [portable policy](Architecture-and-Hardware#current-portable-policy) and [threat model](Security#current-threat-model) govern re-entry.
+
+## Historical development and acceptance record
+
+The chronological entries below retain earlier candidate and corrective checkpoints, including failures subsequently resolved. They describe the status at each historical revision, not open qualification tasks at the current checkpoint.
+
 Portable baseline commit `6d0b2c3` (PR #296) received seven successful hosted checks and user-reported successful visible LAN discovery. Debian 12 AMD64/ARM64 desktop, Ubuntu sanitizer, Windows/macOS AMD64/ARM64 core jobs passed on that revision. The archive supplied for this update contains the historical pre-reboot acceptance log, not a new portable acceptance log. No independent physical Debian 12 or Pi performance claim.
 
 Discovery enrichment commit `a831478` (PR #297): user confirms successful manual GUI verification and seven hosted checks. Supplied routine acceptance log from 2026-12-06 07:01:46Z to 07:02:07Z shows all four tests passed in Release and sanitizer presets (eight executions, zero failures). The screenshot shows PR open; merge was not independently verified. Physical Debian 12/Pi performance remains unverified.
@@ -375,3 +427,13 @@ RECLAIM-08 accepted (#343; all three manual tests and seven hosted checks). RECL
 
 
 RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.
+
+
+### Investigative timeline
+
+See [Investigative timeline](Investigative-Timeline) for bounded chronological lanes, exact evidence navigation and independent clocks. RECLAIM-10 accepted (PR #345); RECLAIM-11 candidate pending desktop and hosted qualification.
+
+RECLAIM-11 accepted and merged (PR #346, f521085); 26/26 each local preset, six hosted checks passed and macos-15 unavailable/queued accepted exception. TIMELINE-01–03 maintainer-confirmed PASS, fixture databases and installed binary identity verified.
+
+
+RECLAIM-12: implementation and workstation/GUI/hosted qualification accepted; see the current checkpoint above.

@@ -4,6 +4,14 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # KnetSentry
 
+**Status note (2026-12-16 local / 2026-12-17 UTC):** RECLAIM-12 is maintainer-qualified; see [Project Status](Project-Status#current-checkpoint-after-reclaim-12). Earlier candidate descriptions, test counts and planned increments below are historical development records, not current availability or outstanding acceptance gates. Current portable policy and threat model take precedence.
+
+## Current development checkpoint
+
+The portable continuous-monitoring implementation and all twelve reclamation increments have passed their agreed workstation qualification. RECLAIM-12 adds [Workspace and Accessibility](Workspace-and-Accessibility), completing the configurable presentation, accessible investigation controls and aggregate wallboard refinements. The final workstation acceptance passed 26/26 Release and 26/26 sanitizer CTests, all three manual GUI qualifications and all seven hosted jobs. See [Project Status](Project-Status#current-checkpoint-after-reclaim-12) for precise evidence, status and remaining limitations.
+
+The agreed RECLAIM-01–12 implementation and workstation qualification sequence is complete. Public M10–M14 are the next development phase, subject to the legacy issue-body and active issue review described in [Project Status](Project-Status#public-milestone-re-entry). Sustained Pi and native desktop/capture qualification remain outstanding; this is not a release or complete hardware certification.
+
 KnetSentry is a local-first desktop network discovery and defensive monitoring project for home and small-business LANs. The portable desktop focuses on a real device map, without a required daemon or installed endpoint agents.
 
 ## Build and run
@@ -77,7 +85,7 @@ Open **Intelligence → CPE** for the independent official NVD product dictionar
 
 Selected-device HTTPS inspection on 443/8443 requires successful peer validation before requesting a software header. See [[User Guide|User-Guide]].
 
-Authorized local DHCP lease snapshot attribution is a new candidate; see [User Guide](User-Guide) and [Project Status](Project-Status).
+Authorized local DHCP lease snapshot attribution is implemented; see [User Guide](User-Guide) and [Project Status](Project-Status).
 
 Persistent historical software inventory: see [[User-Guide]] and [[Project-Status]] for private indexed `software.sqlite` history and its current qualification status.
 
@@ -93,7 +101,7 @@ Intelligence → Match Criteria supports explicit targeted NVD Match Criteria AP
 Exact-version research remains conservative: unsupported expressions, unresolved environmental conditions and uncertain version bounds require manual review. Arbitrary wildcard/escaped product identities and complete nested Boolean configuration evaluation are not supported. No confirmed-vulnerability verdict is produced.
 
 
-Evidence-supported remediation research and theme-aware operational feedback are the current candidate. See [Project Status](Project-Status) and [User Guide](User-Guide).
+Evidence-supported remediation research and theme-aware operational feedback are implemented. See [Project Status](Project-Status) and [User Guide](User-Guide).
 
 ### Configurable discovery and synchronization
 
@@ -101,9 +109,9 @@ Network repeat intervals are configurable in minutes; CVE and CPE each have inde
 
 ## Traffic heading and table copying
 
-The Traffic heading includes its existing description inline. Right-click a data cell in any application table (including device-inspection/history dialogs) to copy the clicked cell or its row as plain text; left-click row selection is unchanged. Rows copy visible columns in displayed order as tab-separated data. See the [user guide](docs/USER_GUIDE.md#copying-table-data).
+The Traffic heading includes its existing description inline. Right-click a data cell in any application table (including device-inspection/history dialogs) to copy the clicked cell or its row as plain text; left-click row selection is unchanged. Rows copy visible columns in displayed order as tab-separated data. See the [user guide](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/USER_GUIDE.md#copying-table-data).
 
-Settings → Accessibility also offers portable 100%, 125% and 150% application scaling (applies on relaunch), immediate colorblind status colors with textual/map cues, and an in-place keyboard guide. Main tabs, device actions and table clipboard menus can be reached with keyboard shortcuts; see [accessibility controls and keyboard-only navigation](docs/USER_GUIDE.md#accessibility-controls-and-keyboard-only-navigation).
+Settings → Accessibility also offers portable 100%, 125% and 150% application scaling (applies on relaunch), immediate colorblind status colors with textual/map cues, and an in-place keyboard guide. Main tabs, device actions and table clipboard menus can be reached with keyboard shortcuts; see [accessibility controls and keyboard-only navigation](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/USER_GUIDE.md#accessibility-controls-and-keyboard-only-navigation).
 
 ## Compact service inspector
 
@@ -111,7 +119,7 @@ The Services and CVE applicability inspector groups history beside inspection co
 
 ### Capture-session provenance and appliance direction
 
-Dashboard → **View recent capture sessions…** displays the local checkpoint history. Completed PCAPs are associated by basename with the session UUID in `capture_sessions.sqlite`. Coverage remains unverified. The self-contained Pi appliance candidate supports an existing transparent two-interface Linux bridge without a mandatory external TAP/mirror, endpoint agent or per-device DNS change. Select the bridge master and explicitly approve its gateway-facing member for bidirectional capture. Kernel forwarding is administrator-provisioned and independent of the GUI. See [inline setup and qualification](docs/USER_GUIDE.md#inline-bridge-setup-and-qualification); physical coverage and performance remain unverified. See the [architecture](docs/ARCHITECTURE.md) and [product vision](PRODUCT_VISION.md).
+Dashboard → **View recent capture sessions…** displays the local checkpoint history. Completed PCAPs are associated by basename with the session UUID in `capture_sessions.sqlite`. Coverage remains unverified. The self-contained Linux inline monitoring mode supports an existing transparent two-interface Linux bridge without a mandatory external TAP/mirror, endpoint agent or per-device DNS change. Select the bridge master and explicitly approve its gateway-facing member for bidirectional capture. Kernel forwarding is administrator-provisioned and independent of the GUI. See [inline setup and qualification](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/USER_GUIDE.md#inline-bridge-setup-and-qualification); physical coverage and performance remain unverified. See the [architecture](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/ARCHITECTURE.md) and [product vision](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/PRODUCT_VISION.md).
 
 ## Scoped IPv6 passive monitoring
 
@@ -124,7 +132,7 @@ Completed-PCAP indexing supports mixed IPv4/IPv6 metadata in the existing SQLite
 Additional authorized VLAN and subnet scope: see the updated User Guide section on VLAN-aware and explicitly authorized multi-subnet monitoring. Next: dedicated capture worker and bounded queues, then opt-in live traffic indexing.
 
 
-**Optional live Traffic view:** enable **Index Live Traffic** to browse a bounded in-memory index of authorized packet metadata while capture runs, with exact address/protocol/port/VLAN filters. Default off; no implicit capture or recording. Durable evidence still comes from completed-PCAP SQLite indexing; live-only observations are not saved. See [User Guide](docs/USER_GUIDE.md).
+**Optional live Traffic view:** enable **Index Live Traffic** to browse a bounded in-memory index of authorized packet metadata while capture runs, with exact address/protocol/port/VLAN filters. Default off; no implicit capture or recording. Durable evidence still comes from completed-PCAP SQLite indexing; live-only observations are not saved. See [User Guide](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/USER_GUIDE.md).
 
 
 Stateful flow tracking: see [[User-Guide#stateful-network-flow-tracking]] and [[Architecture-and-Hardware#stateful-network-flow-tracking]].
@@ -149,7 +157,7 @@ Traffic packet selection (saved or live), saved findings, continuous transport a
 
 ## Current portable policy (RECLAIM-01)
 
-See [portable architecture, platform capabilities and configuration schema](Architecture-and-Hardware#current-portable-policy) and [current threat model and verification matrix](Security#current-threat-model). Valid legacy settings migrate in place to schema v1 without replacing the installation ID, pools or databases. Malformed security-sensitive settings or unsupported versions block startup; retain a known-good INI backup. Capture/discovery and separate session metadata/history consent are not restored as active monitoring. Previously explicitly approved NVD schedules remain supported. RECLAIM-01–12 precede public M10–M14; prolonged physical Pi qualification is deferred until the feature set is ready.
+See [portable architecture, platform capabilities and configuration schema](Architecture-and-Hardware#current-portable-policy) and [current threat model and verification matrix](Security#current-threat-model). Valid legacy settings migrate in place to schema v1 without replacing the installation ID, pools or databases. Malformed security-sensitive settings or unsupported versions block startup; retain a known-good INI backup. Capture/discovery and separate session metadata/history consent are not restored as active monitoring. Previously explicitly approved NVD schedules remain supported. The agreed RECLAIM-01–12 implementation and workstation qualification sequence is complete. Public M10–M14 are the next development phase, subject to the legacy issue-body and active issue review described in [Project Status](Project-Status#public-milestone-re-entry). Prolonged physical Pi qualification remains deferred until the feature set is ready.
 
 
 ## RECLAIM-02 — OCSF-aligned normalization
@@ -159,7 +167,7 @@ RECLAIM-02 adds OCSF-aligned normalized evidence previews and individually appro
 
 ## RECLAIM-03: operational audit and evidence integrity
 
-Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-03 accepted (PR #338; workstation and AUDIT-01–03 passed; hosted runner-availability exception recorded). Physical SUSTAIN campaign remains deferred.
 
 
 ## RECLAIM-04: Scoped asset observations and relationships
@@ -169,12 +177,12 @@ The portable application adds a separate opt-in `asset_history.sqlite` with 4096
 
 ## RECLAIM-05 — Authorized local log ingestion
 
-Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 accepted (PR #340; LOG-01–03 passed; hosted runner-availability exception recorded). Physical campaign unchanged.
 
 
 ## RECLAIM-06 — rule registry and policy
 
-See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. RECLAIM-06 accepted (PR #341; workstation, RULEPOL-01–03 and all seven hosted checks passed). Native non-Linux desktop and physical qualification remain separate.
 
 
 ### Unified event explorer
@@ -186,4 +194,13 @@ See [[Notification Center|Notification-Center]] for local notice history, privac
 See [[SOC Dashboard and Wallboard]] for bounded local live/retained charts, aggregate-only display, independent pause and acquisition/privacy limits.
 
 
-RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.
+RECLAIM-09 accepted (PR #344). RECLAIM-10 accepted (PR #345; GRAPH-01–03 and seven hosted checks passed). See [[Observed Communication Graph|Observed-Communication-Graph]] for directional, bounded relationship visualization and evidence limitations.
+
+
+### Investigative timeline
+
+See [Investigative timeline](Investigative-Timeline) for bounded chronological lanes, exact evidence navigation and independent clocks. RECLAIM-11 accepted (PR #346; TIMELINE-01–03 passed; six hosted checks and the maintainer-approved macos-15 runner exception).
+
+## Portable workspace and accessibility
+
+See [Workspace and Accessibility](Workspace-and-Accessibility) for layout presets, panel collapse/reset, separate aggregate wallboard and scrollable investigation.

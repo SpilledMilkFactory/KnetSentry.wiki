@@ -4,6 +4,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Security policy
 
+**Status note (2026-12-16 local / 2026-12-17 UTC):** RECLAIM-12 is maintainer-qualified; see [Project Status](Project-Status#current-checkpoint-after-reclaim-12). Earlier candidate descriptions, test counts and planned increments below are historical development records, not current availability or outstanding acceptance gates. Current portable policy and threat model take precedence.
+
 KnetSentry is pre-release software, without a production support SLA. Report vulnerabilities privately via [GitHub Security Advisories](https://github.com/SpilledMilkFactory/KnetSentry/security/advisories) if private reporting is available. If it is unavailable, request a confidential contact method without disclosing exploit details publicly. Never post live LAN data or credentials in issues or CI artifacts.
 
 Run the desktop as a normal user, never as root. Only approve networks you own or have permission to assess. The baseline restricts discovery destinations to a selected private IPv4 interface subnet and binds each connection to its selected source address. The OS still controls routing; use an isolated or trusted LAN and avoid overlapping VPN routes. Ordinary discovery sends no application payloads. A separate explicitly approved selected-device inspection reads bounded greetings and sends a fixed HTTP HEAD on four conventional HTTP ports only; no authentication attempts, arbitrary payloads or exploitation. Optional hostname lookup uses the system resolver (which may transmit reverse DNS queries outside the LAN), then direct and link-local multicast mDNS and direct NetBIOS queries; disable it before approval for LAN-only discovery traffic. Manufacturer lookup is offline from an optional local file, not an external API. Do not run the GUI as root. The optional Linux development capture setup grants a raw-socket capability to a fixed root-owned executable, not a mutable checkout. That privilege applies to the entire process; this is not privilege isolation. See the user guide for setup, limitations and cleanup.
@@ -132,11 +134,11 @@ Protect scope/authorization and configuration, capture availability, local evide
 
 ### Risks and verification ownership
 
-Status is for the **accepted PR #335 baseline** or the new candidate as stated. Existing CTests/fixtures are mapped to evidence, not a claim of exhaustive adversarial coverage. All new desktop tests and the full native run are pending maintainer qualification. Physical IDs refer to the private ledger, not public network details.
+The matrix originates from the **accepted PR #335 baseline** and RECLAIM-01 verification plan. All twelve RECLAIM increments subsequently passed workstation qualification; see [Project Status](Project-Status#current-checkpoint-after-reclaim-12). CTests and fixtures remain mapped evidence, not exhaustive adversarial coverage; native Windows/macOS capture and physical qualification remain outstanding. Physical IDs refer to the private ledger, not public network details.
 
 | Threat ID / boundary | Abuse case | Mitigation / invariant | Verification owner and evidence | Remaining risk / tracking |
 |---|---|---|---|---|
-| TH-P01 / TB-P01,04 | Corrupt, oversized or future-version configuration silently activates retention, recording, schedule or new identity | Reject unsupported security settings before normal startup; preserve valid ID/pools and legacy approvals | RECLAIM-01 `storage_pool`, `map_refresh`, CFG-01/02; new tests pending desktop | Qt codec and local writer trust; no authenticated configuration or live reload |
+| TH-P01 / TB-P01,04 | Corrupt, oversized or future-version configuration silently activates retention, recording, schedule or new identity | Reject unsupported security settings before normal startup; preserve valid ID/pools and legacy approvals | RECLAIM-01 `storage_pool`, `map_refresh`, CFG-01/02; CFG-01/02 and desktop regression passed (PR #336) | Qt codec and local writer trust; no authenticated configuration or live reload |
 | TH-P02 / TB-P01,02 | Unauthorized probe or out-of-scope capture, incorrect tag/family | Active scope validation, source binding, selected input/topology and independent passive classification | `discovery_core`, `loopback_probe`, `pcap_filter`, `traffic_core`, full-inline; baseline accepted | OS route selection, address spoofing and topology races; SUSTAIN-02, M13 |
 | TH-P03 / TB-P02,03 | Crafted Ethernet/IPv4/IPv6/TCP/UDP/DNS or truncated headers | Structural length checks, bounded extension parsing, unsupported data unknown, no reassembly/injection | `traffic_core`, `packet_index`, `pcap_filter`, isolated DNS and sanitizer fixtures | Parser defects, encrypted traffic and new formats; M13 fuzz/adversarial review |
 | TH-P04 / TB-P02,07 | Spoofed addresses, banners or historical identity cause false attribution | Scope separation, weak claims labeled, version and product evidence separated | `identity_core`, `cve_applicability`, `storage_db`, `map_refresh`; VULNCTX-01/02 | Event-time MAC/VLAN/IPv6 binding missing; RECLAIM-04, M10 |
@@ -156,7 +158,7 @@ Status is for the **accepted PR #335 baseline** or the new candidate as stated. 
 
 Every implementation PR preserves existing strict warnings, named CTest inventory, isolated namespace fixture, negative consent/scope behavior, privacy and source evidence labels. Full-inline runs use early sudo only for the disposable Linux namespace fixture; never scan the production LAN to manufacture a positive alert. Reuse the one execution of each named CTest per preset in one acceptance run. Qualification must distinguish portable-core Windows/macOS jobs from native desktop and physical tests. Record exact source revision, tested executable bytes, actual observed results, unexecuted tests and failures. Evidence for RECLAIM-01 requires existing 16+16 desktop CTests including config and schedule regressions, isolated fixture, rendered CFG-01/02, seven hosted jobs; sustained physical performance remains explicitly deferred. Independent audit and adversarial fuzzing remain public M13 rather than a claim of present verification. No new security feature is accepted merely by documenting an intended mitigation.
 
-RECLAIM-01 correction: malformed INI validation is independent of the Qt filename cache; a bounded owner-only scratch snapshot in the portable settings directory is removed after parsing. Unchanged bytes reuse a SHA-256-keyed verdict; interrupted processes may leave private scratch files. The original settings are not rewritten by validation. Corrective native tests pending.
+RECLAIM-01 correction: malformed INI validation is independent of the Qt filename cache; a bounded owner-only scratch snapshot in the portable settings directory is removed after parsing. Unchanged bytes reuse a SHA-256-keyed verdict; interrupted processes may leave private scratch files. The original settings are not rewritten by validation. Corrective workstation tests and CFG-01/02 passed (PR #336).
 
 
 ## RECLAIM-02 — OCSF-aligned normalization
@@ -166,7 +168,7 @@ Normalized data preserves provenance/uncertainty and does not include raw payloa
 
 ## RECLAIM-03: operational audit and evidence integrity
 
-Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-02 accepted; RECLAIM-03 candidate pending workstation and hosted qualification; physical SUSTAIN campaign deferred.
+Dashboard → View operational journal and evidence integrity opens bounded local operational history, finalized PCAP SHA-256 baselines and catalog import receipts. Journal is on for persistent installations (4096 rows/30 days at append); no payload, DNS names or credentials. Explicit raw protection is limited to 128 files/512 MiB baseline sizes. Open/investigating incidents conservatively hold automatic raw deletion; index rows are not individually pinned. Reserve/fallback may pause recording. Verification is point-in-time, not authenticity or tamper-proof assurance. Read the [current operational audit contract](https://github.com/SpilledMilkFactory/KnetSentry/blob/main/docs/OPERATIONAL_AUDIT.md) for queue bounds, missed writes, recovery and privacy. RECLAIM-03 accepted (PR #338; workstation and AUDIT-01–03 passed; hosted runner-availability exception recorded). Physical SUSTAIN campaign remains deferred.
 
 
 ## RECLAIM-04: Scoped asset observations and relationships
@@ -176,12 +178,12 @@ The portable application adds a separate opt-in `asset_history.sqlite` with 4096
 
 ## RECLAIM-05 — Authorized local log ingestion
 
-Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 workstation and hosted qualification pending. Physical campaign unchanged.
+Dashboard → Import and review authorized local logs... provides explicit file selection and minimized preview for bounded RFC 3164/5424 subsets and endpoint security TSV v1. Separate retention approval; reported sender, time and outcomes are claims. Private `local_logs.sqlite` stores at most 4096 rows / 30 days by import time, with SHA-256 file and record provenance, no raw message or account details. No collector, listener, agent or added privileges. See [Authorized local log imports](Authorized-Local-Log-Imports) for exact formats, limits and privacy. RECLAIM-04 accepted (PR #339, 32/32 local and 7/7 CI); ASSET-03A remains deferred for an actual authorized DHCP export; ASSET-03B and remaining manual tests maintainer-confirmed. RECLAIM-05 accepted (PR #340; LOG-01–03 passed; hosted runner-availability exception recorded). Physical campaign unchanged.
 
 
 ## RECLAIM-06 — rule registry and policy
 
-See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. RECLAIM-06 accepted (PR #341; workstation, RULEPOL-01–03 and all seven hosted checks passed). Native non-Linux desktop and physical qualification remain separate.
 
 
 ### Unified event explorer
@@ -193,4 +195,16 @@ See [[Notification Center|Notification-Center]] for local notice history, privac
 See [[SOC Dashboard and Wallboard]] for bounded local live/retained charts, aggregate-only display, independent pause and acquisition/privacy limits.
 
 
-RECLAIM-09 accepted (PR #344). See [[Observed Communication Graph|Observed-Communication-Graph]] for RECLAIM-10 directional, bounded relationship visualization and evidence limitations. Desktop qualification pending.
+RECLAIM-09 accepted (PR #344). RECLAIM-10 accepted (PR #345; GRAPH-01–03 and seven hosted checks passed). See [[Observed Communication Graph|Observed-Communication-Graph]] for directional, bounded relationship visualization and evidence limitations.
+
+
+### Investigative timeline
+
+See [Investigative timeline](Investigative-Timeline) for bounded chronological lanes, exact evidence navigation and independent clocks. RECLAIM-11 accepted (PR #346; TIMELINE-01–03 passed; six hosted checks and the maintainer-approved macos-15 runner exception).
+
+RECLAIM-11 requalifies TB-P04/P05/P07 and TH-P04/P05/P07/P08/P11: scope-bound references, bounded layout and exact recheck; clock reversals are not corrected and never establish causation.
+
+
+## RECLAIM-12 presentation boundary
+
+[Workspace and Accessibility](Workspace-and-Accessibility) changes visible panels and preferred layout, not permissions, acquisition scope, data retention, evidence identity or query semantics. The ordinary workspace may still display private evidence; only the explicit aggregate wallboard is designed to omit identifiers. All three rendered GUI checks, both local presets and all seven hosted checks passed. This does not qualify hostile desktop environments or certify complete privacy against OS-level screen capture. Independent security qualification remains public M13.

@@ -33,3 +33,8 @@ Retained packet charts query the selected available Traffic index, honoring the 
 ## Qualification limits
 
 Known fixture bucket totals, session reset/gap handling, bounded sample sizes and GUI integration are regression targets. Real desktop geometry, graphics, capture and responsiveness require maintainer GUI qualification; sustained Raspberry Pi 3B+ and other physical performance testing remains outstanding. Read-only sampling is not an independent audit, and cannot guarantee visibility of all LAN traffic or completeness of retained evidence.
+
+RECLAIM-12: wallboard top spacing revised and extra height allocated to charts, with presentation profiles and toggles documented in [Workspace and Accessibility](Workspace-and-Accessibility).
+
+
+Qualification history and current limitations: [Project Status](Project-Status#current-checkpoint-after-reclaim-12).

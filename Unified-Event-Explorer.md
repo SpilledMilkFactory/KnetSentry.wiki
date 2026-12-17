@@ -15,3 +15,16 @@ Searches snapshot authorized memory and configured paths, then read bounded pers
 Select a row to inspect its OCSF-aligned normalized JSON. Recheck selected source reruns the applied query and compares the exact source identity and normalized contents. A changed, unavailable, removed or now out-of-sample record is refused, never replaced by a nearby record. Saved packets can open the exact indexed row in Traffic; the recheck also reports raw PCAP location availability, not content authenticity. Other sources use exact normalized recheck/preview; use their specialized views for editing or investigation actions. Source snapshots can become stale after a check, and no authenticity claim follows from matching bytes or metadata.
 
 Export eligible rows on this page requires separate explicit approval and selection of a directory. Only previously eligible retained normalized types are exported, in a newly created private NDJSON file; temporary/derived/imported claim/scoped observation/journal rows are excluded. All eligible rows must match a fresh bounded sample or export is refused. Files contain private endpoint/source information, are not encrypted or uploaded, and are separate from original evidence. No raw packet content or unconsented DNS names are copied. Filesystem checks are not a guarantee against hostile concurrent filesystem replacement. Existing database schemas and retention policies are unchanged.
+
+
+### Investigative timeline
+
+See [Investigative timeline](Investigative-Timeline) for bounded chronological lanes, exact evidence navigation and independent clocks. RECLAIM-11 accepted (PR #346; TIMELINE-01–03 passed; six hosted checks and the maintainer-approved macos-15 runner exception).
+
+
+## Workspace and accessibility
+
+See [Workspace and Accessibility](Workspace-and-Accessibility) for the qualified RECLAIM-12 presentation presets, panel visibility/reset, shared split controls, all eight timeline lanes and aggregate wallboard. Presentation settings persist independently of monitoring consent; no acquisition or retention starts from layout changes. See [Project Status](Project-Status#current-checkpoint-after-reclaim-12) for qualification evidence.
+
+
+Qualification history and current limitations: [Project Status](Project-Status#current-checkpoint-after-reclaim-12).

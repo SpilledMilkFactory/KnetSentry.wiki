@@ -211,4 +211,9 @@ Generate ten isolated synthetic rows using `ks_storage_db_test --write-asset-fix
 
 ## RECLAIM-06 — rule registry and policy
 
-See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. Native qualification pending.
+See [[Defensive-Rule-Registry-and-Policy]]. Versioned shared rule metadata, temporary bounded policy controls, separate retained endpoint outcome review and normalized evidence. RECLAIM-06 accepted (PR #341; workstation, RULEPOL-01–03 and all seven hosted checks passed). Native non-Linux desktop and physical qualification remain separate.
+
+
+## RECLAIM-12 laboratory closeout
+
+The isolated workspace laboratory was qualified by the maintainer: source fixture hashes and six SQLite integrity checks passed; 37 packets, 1,048 IP bytes, 26 packet edges; three asset communication claims/four directions; clock rollback, historical software, capture checkpoint and imported-log claims preserved. The one-time RECLAIM helper scripts have been removed from the maintainer working directory; the tracked fixtures and test executables remain the basis for reproducible isolated demonstrations. See [Project Status](Project-Status#current-checkpoint-after-reclaim-12).
